@@ -4,1371 +4,293 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>aarav singh</title>
-<meta name="description" content="aarav singh — developer and photographer. ai tooling, autonomous agents, and hardware that beeps at you." />
-<meta name="theme-color" content="#08080a" />
-
-<!-- No <link rel=preload> for these fonts, deliberately. Two 48KB faces
-     preloaded ahead of the document competed with the HTML for bandwidth
-     under Lighthouse's simulated 4G: the document itself arrived later, and
-     FCP and TBT both got worse. font-display:swap already lets text paint
-     immediately in the fallback, so preloading bought nothing and cost
-     ~4 points of performance score. Measured, not assumed. -->
-
+<meta name="description" content="aarav singh. developer and photographer. ai tooling, autonomous agents, and hardware that beeps at you." />
+<meta name="theme-color" content="#1f2be0" />
 <link rel="icon" href="./pfp.jpg" />
-<!-- hint.css is tiny and only styles one element. Inlined into the main
-     stylesheet instead of loaded async, because async loading made it land
-     after first paint and shift the hero (CLS 0.029 -> 0.065). -->
-<link rel="stylesheet" href="./hint.css" />
-<style>
-/* fonts.css */
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(./fonts/Inter-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 700;
-  font-display: swap;
-  src: url(./fonts/Inter-700-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'Inter';
-  font-style: normal;
-  font-weight: 900;
-  font-display: swap;
-  src: url(./fonts/Inter-900-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: 'JetBrains Mono';
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url(./fonts/JetBrainsMono-400-latin.woff2) format('woff2');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-/* css/base.css */
-/* ─────────────────────────────────────────────────────────────
-   base — tokens, reset, canvas, cursor, nav, loader
-   ───────────────────────────────────────────────────────────── */
-
-:root {
-  /* palette */
-  --bg:        #08080a;
-  --bg-2:      #0d0d11;
-  --bg-3:      #131318;
-  --line:      rgba(255, 255, 255, 0.09);
-  --line-2:    rgba(255, 255, 255, 0.16);
-  --fg:        #f2f2f4;
-  --fg-2:      #a8a8b0;
-  /* #6a6a74 failed WCAG AA against #08080a. #8b8b95 is the lightest grey that
-     clears 4.5:1 while still reading as tertiary. */
-  --fg-3:      #8b8b95;
-  --accent:    #ff4d2e;
-  --accent-2:  #7c5cff;
-  --leclerc:   #ff2800;
-  --banana:    #e0b3ff;   /* was #ffd426 — the yellow is gone */
-
-  /* type */
-  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
-
-  /* motion */
-  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
-  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
-  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
-  /* Round 55. Three curves were doing every job on the site, which is why the
-     motion read as one long gesture instead of a sequence. These are named for
-     what they are for, so each kind of movement gets its own character —
-     the way joshwcomeau.com uses 17 distinct curves. */
-  --ease-glide:  cubic-bezier(0.22, 1, 0.36, 1);   /* long travel, long settle */
-  --ease-exit:   cubic-bezier(0.55, 0, 1, 0.45);  /* leaving, accelerating away */
-  --ease-enter:  cubic-bezier(0.16, 1, 0.3, 1);   /* arriving, decisive then rest */
-  --ease-track:  cubic-bezier(0.33, 0, 0.15, 1);  /* following something */
-
-  /* layout */
-  --pad: clamp(1.25rem, 4vw, 4.5rem);
-  --maxw: 1680px;
-}
-
-*, *::before, *::after { box-sizing: border-box; }
-
-html {
-  background: var(--bg);
-  -webkit-text-size-adjust: 100%;
-}
-
-body {
-  margin: 0;
-  font-family: var(--sans);
-  background: var(--bg);
-  color: var(--fg);
-  overflow-x: hidden;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  text-rendering: optimizeLegibility;
-}
-
-body.is-loading { overflow: hidden; }
-
-body.cursor-heavy,
-body.cursor-heavy * { cursor: none !important; }
-
-/* selection */
-::selection { background: var(--accent); color: #fff; }
-
-/* ── the WebGL canvas ─────────────────────────────────────── */
-#gl {
-  position: fixed;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 0;
-  display: block;
-  pointer-events: none;
-}
-
-/* ── film grain + vignette ────────────────────────────────── */
-#grain {
-  position: fixed;
-  /* -200% made this layer 25x the viewport, and the compositor had to blend
-     all of it over the WebGL canvas every frame. -4% is enough to hide the
-     seams when it jitters, and is roughly 60x cheaper to composite. */
-  inset: -4%;
-  z-index: 2;
-  pointer-events: none;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 0.7s steps(3) infinite;
-  will-change: transform;
-}
-@keyframes grain {
-  0%   { transform: translate(0, 0); }
-  33%  { transform: translate(-1%, 1%); }
-  66%  { transform: translate(1%, -1%); }
-  100% { transform: translate(0, 0); }
-}
-
-#vignette {
-  position: fixed;
-  inset: 0;
-  z-index: 2;
-  pointer-events: none;
-  /* Round 71. The radial half of this was a CSS vignette layered on top of the
-     shader's own — and back when it was written the shader's vignette was
-     inert (its domain never reached its falloff, fixed in round 65b). So the
-     corners were being darkened twice, by two mechanisms, one of which had
-     been dead for most of the project's life. The shader handles the falloff
-     properly now; only the top and bottom scrim is left, which is not a
-     vignette and is not done anywhere else. */
-  background:
-    linear-gradient(to bottom, rgba(8,8,10,0.5) 0%, transparent 18%, transparent 82%, rgba(8,8,10,0.6) 100%);
-}
-
-/* ── loader ───────────────────────────────────────────────── */
-#loader {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: var(--bg);
-  display: grid;
-  place-items: center;
-  /* the curtain lifts and is gone: accelerate away, do not linger */
-  transition: opacity 0.7s var(--ease-exit), visibility 0.7s;
-}
-#loader.done { opacity: 0; visibility: hidden; }
-
-.loader-inner { width: min(420px, 70vw); text-align: left; }
-
-.loader-name {
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
-  font-weight: 800;
-  letter-spacing: -0.04em;
-  margin-bottom: 1.25rem;
-  overflow: hidden;
-}
-
-.loader-bar {
-  height: 2px;
-  background: var(--line);
-  overflow: hidden;
-  border-radius: 2px;
-}
-.loader-bar span {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--banana));
-  transition: width 0.3s var(--ease-track);
-}
-
-.loader-pct {
-  margin-top: 0.75rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  color: var(--fg-3);
-  letter-spacing: 0.1em;
-}
-
-/* ── nav ──────────────────────────────────────────────────── */
-#nav {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 1.1rem var(--pad);
-  mix-blend-mode: difference;
-  transform: translateY(-110%);
-  transition: transform 0.8s var(--ease-glide) 0.2s;
-}
-#nav.ready { transform: translateY(0); }
-#nav.hidden { transform: translateY(-110%); }
-
-.nav-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-weight: 700;
-  font-size: 0.95rem;
-  letter-spacing: -0.02em;
-  text-decoration: none;
-  color: inherit;
-}
-.nav-logo img {
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 1px solid var(--line-2);
-  transition: transform 0.5s var(--ease-back);
-}
-.nav-logo:hover img { transform: rotate(-12deg) scale(1.08); }
-
-.nav-links {
-  display: flex;
-  gap: clamp(1rem, 2.5vw, 2.25rem);
-}
-.nav-links a {
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: inherit;
-  text-decoration: none;
-  position: relative;
-  padding: 0.2rem 0;
-  letter-spacing: -0.01em;
-}
-.nav-links a::after {
-  content: '';
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 1px;
-  width: 100%;
-  background: currentColor;
-  transform: scaleX(0);
-  transform-origin: right;
-  /* underline grows out from the word: follow-through */
-  transition: transform 0.45s var(--ease-track);
-}
-.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
-
-.nav-clock {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  letter-spacing: 0.08em;
-  opacity: 0.7;
-  white-space: nowrap;
-}
-.nav-clock em { font-style: normal; opacity: 0.5; }
-
-@media (max-width: 720px) {
-  .nav-clock, .nav-links a:nth-child(3) { display: none; }
-}
-
-/* ── custom cursor ────────────────────────────────────────── */
-#cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 300;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: #fff;
-  transform: translate3d(-100px, -100px, 0);
-  display: none;
-}
-@media (hover: hover) and (pointer: fine) {
-  #cursor { display: block; }
-  body.cursor-heavy { cursor: none; }
-  body.cursor-heavy a,
-  body.cursor-heavy button { cursor: none; }
-}
-#cursor .cur-label {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: #000;
-  opacity: 0;
-  white-space: nowrap;
-  /* was left to the browser default, which is a generic curve matching
-     none of the named movements */
-  transition: opacity 0.25s var(--ease-enter);
-}
-#cursor.grow { width: 78px; height: 78px; }
-#cursor.grow .cur-label { opacity: 1; }
-
-/* ── scroll progress ──────────────────────────────────────── */
-#scroll-progress {
-  position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 2px;
-  z-index: 101;
-  background: transparent;
-  pointer-events: none;
-}
-#scroll-progress i {
-  display: block;
-  height: 100%;
-  width: 0%;
-  background: linear-gradient(90deg, var(--accent), var(--leclerc), var(--banana));
-  transform-origin: left;
-}
-
-/* ── shared section shell ─────────────────────────────────── */
-.section {
-  position: relative;
-  z-index: 3;
-  max-width: var(--maxw);
-  margin: 0 auto;
-  padding: clamp(5rem, 14vh, 11rem) var(--pad);
-}
-
-.sec-head {
-  display: flex;
-  align-items: baseline;
-  gap: clamp(0.75rem, 2vw, 1.5rem);
-  flex-wrap: wrap;
-  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
-  padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.sec-num {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-}
-
-.sec-title {
-  margin: 0;
-  font-size: clamp(1.9rem, 5.5vw, 4.25rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 0.95;
-  flex: 1;
-}
-
-.sec-note, .sec-count {
-  font-family: var(--mono);
-  font-size: 0.7rem;
-  color: var(--fg-3);
-  letter-spacing: 0.1em;
-  text-transform: lowercase;
-}
-
-.sec-count {
-  color: var(--fg-2);
-  font-variant-numeric: tabular-nums;
-}
-
-/* ── reveal-on-scroll primitive ───────────────────────────── */
-.rv {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
-  transition-delay: var(--d, 0ms);
-  will-change: opacity, transform;
-}
-.rv.in { opacity: 1; transform: none; }
-
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-  .rv { opacity: 1; transform: none; }
-  #grain { display: none; }
-}
-/* css/sections.css */
-/* ─────────────────────────────────────────────────────────────
-   sections — hero, work, hidden work, about, timeline, shots,
-              now, contact
-   ───────────────────────────────────────────────────────────── */
-
-/* ─────────────────────────────  HERO  ───────────────────────────── */
-.hero {
-  position: relative;
-  z-index: 3;
-  min-height: 100svh;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: clamp(5.5rem, 12vh, 9rem) var(--pad) clamp(1.5rem, 4vh, 3rem);
-  max-width: var(--maxw);
-  margin: 0 auto;
-}
-
-/* On a phone the three hero blocks stack tightly; `space-between` then opens
-   a large dead gap in the middle. Let them sit as a normal flow instead. */
-@media (max-width: 760px) {
-  .hero {
-    justify-content: flex-start;
-    gap: clamp(1.5rem, 5vh, 3rem);
-  }
-  .hero-title-wrap { margin: 0; }
-  .hero-bio { margin-top: 0; }
-}
-
-.hero-meta {
-  display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.hero-meta span { position: relative; padding-left: 1rem; }
-.hero-meta span::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  top: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--accent);
-  transform: translateY(-50%);
-}
-
-.hero-title-wrap { margin: auto 0; padding: clamp(1rem, 3vh, 2rem) 0; }
-
-.hero-title {
-  margin: 0;
-  font-size: clamp(2.75rem, 11.5vw, 9.5rem);
-  font-weight: 900;
-  text-transform: lowercase;
-}
-.hero-title .line { display: block; overflow: hidden; }
-.hero-title .line.accent {
-  color: transparent;
-  -webkit-text-stroke: 1.5px var(--fg);
-  /* Matches the shader palette: ferrari -> banana -> ferrari. The old ramp
-     still carried violet, which put a purple "singh" on a magenta field. */
-  background: linear-gradient(100deg, var(--leclerc), var(--banana) 48%, var(--leclerc));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  animation: hue 9s linear infinite;
-}
-@keyframes hue {
-  to { background-position: 300% 0; }
-}
-.hero-intro {
-  margin: clamp(0.85rem, 2vh, 1.4rem) 0 0;
-  max-width: 46ch;
-  font-size: clamp(0.92rem, 1.35vw, 1.08rem);
-  line-height: 1.6;
-  color: var(--fg-2);
-  text-transform: none;      /* the formal line is properly cased */
-  letter-spacing: -0.005em;
-  text-wrap: pretty;
-}
-.hero-intro::before {
-  content: '';
-  display: block;
-  width: 42px;
-  height: 1px;
-  margin-bottom: 1.1rem;
-  background: linear-gradient(90deg, var(--accent), transparent);
-}
-
-
-/* per-char split */
-.hero-title .ch {
-  display: inline-block;
-  transform: translateY(105%) rotate(6deg);
-  opacity: 0;
-  /* letters dropping in, staggered: long travel */
-  transition: transform 1.05s var(--ease-glide), opacity 0.7s var(--ease-enter);
-  transition-delay: var(--d, 0ms);
-}
-.hero-title.in .ch { transform: none; opacity: 1; }
-
-.hero-sub {
-  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
-  font-size: clamp(1rem, 2.3vw, 1.6rem);
-  font-weight: 400;
-  color: var(--fg-2);
-  letter-spacing: -0.02em;
-  /* Two lines reserved so the typewriter never clips or reflows the layout. */
-  min-height: 3.2em;
-  max-width: 40ch;
-  overflow: hidden;
-}
-.caret {
-  color: var(--accent);
-  animation: blink 1.05s steps(2) infinite;
-  margin-left: 2px;
-}
-@keyframes blink { 50% { opacity: 0; } }
-
-.hero-foot {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  align-items: end;
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-}
-
-.scroll-cue {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.scroll-line {
-  display: block;
-  width: 64px;
-  height: 1px;
-  background: var(--line-2);
-  overflow: hidden;
-}
-.scroll-line i {
-  display: block;
-  width: 40%;
-  height: 100%;
-  background: var(--fg);
-  animation: sweep 2.2s var(--ease-in-out) infinite;
-}
-@keyframes sweep {
-  0%   { transform: translateX(-100%); }
-  100% { transform: translateX(250%); }
-}
-
-.hero-bio {
-  margin: 0;
-  font-size: clamp(0.9rem, 1.5vw, 1.05rem);
-  line-height: 1.6;
-  color: var(--fg-2);
-  max-width: 46ch;
-}
-
-.hero-badge {
-  position: relative;
-  width: clamp(84px, 10vw, 118px);
-  aspect-ratio: 1;
-  display: grid;
-  place-items: center;
-  text-align: center;
-  flex-shrink: 0;
-}
-.badge-ring {
-  position: absolute;
-  inset: 0;
-  border: 1px solid var(--line-2);
-  border-radius: 50%;
-  transition: transform 0.6s var(--ease-back), border-color 0.4s;
-}
-.badge-ring::after {
-  content: '🍌';
-  position: absolute;
-  top: -6px;
-  left: 50%;
-  transform: translateX(-50%);
-  font-size: 0.95rem;
-  animation: spin 8s linear infinite;
-}
-@keyframes spin { to { transform: translateX(-50%) rotate(360deg); } }
-.hero-badge:hover .badge-ring { transform: scale(1.12) rotate(90deg); border-color: var(--leclerc); }
-.badge-txt {
-  font-family: var(--mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  line-height: 1.5;
-}
-.badge-txt b { color: var(--leclerc); font-weight: 600; letter-spacing: 0.08em; }
-
-@media (max-width: 900px) {
-  .hero-foot { grid-template-columns: 1fr; align-items: start; }
-  .hero-badge { display: none; }
-}
-
-.hero-marquee {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  z-index: 4;
-  padding: 0.5rem 0;
-  background: var(--leclerc);
-  color: #fff;
-  overflow: hidden;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: lowercase;
-  transform: translateY(100%);
-  /* rises from below the fold over a long distance */
-  transition: transform 0.9s var(--ease-glide) 0.6s;
-  pointer-events: none;
-}
-.hero-marquee.in { transform: none; }
-.mq-track {
-  display: flex;
-  gap: 3rem;
-  white-space: nowrap;
-  animation: mq 32s linear infinite;
-  width: max-content;
-}
-@keyframes mq { to { transform: translateX(-50%); } }
-.hero-marquee b { font-weight: 700; }
-
-/* ─────────────────────────────  WORK  ───────────────────────────── */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 380px), 1fr));
-  gap: clamp(1rem, 2vw, 1.75rem);
-}
-
-.card {
-  position: relative;
-  padding: clamp(1.5rem, 2.4vw, 2.25rem);
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  background: linear-gradient(180deg, rgba(255,255,255,0.035), rgba(255,255,255,0.008));
-  overflow: hidden;
-  min-height: 300px;
-  display: flex;
-  flex-direction: column;
-  /* lift on hover: follow-through */
-  transition: border-color 0.5s var(--ease-track), transform 0.5s var(--ease-track);
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-.card::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ac) 22%, transparent), transparent 65%);
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-enter);
-  pointer-events: none;
-}
-.card:hover::before { opacity: 1; }
-.card:hover { border-color: color-mix(in srgb, var(--ac) 55%, transparent); }
-
-.card-num {
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  color: var(--fg-3);
-  letter-spacing: 0.14em;
-}
-
-.card-name {
-  margin: auto 0 0.5rem;
-  font-size: clamp(1.5rem, 3.2vw, 2.35rem);
-  font-weight: 800;
-  letter-spacing: -0.045em;
-  line-height: 1;
-  text-transform: lowercase;
-  transition: color 0.4s var(--ease-track);
-}
-.card:hover .card-name { color: var(--ac); }
-
-.card-blurb {
-  margin: 0 0 1.25rem;
-  font-size: 0.95rem;
-  line-height: 1.55;
-  color: var(--fg-2);
-  max-width: 42ch;
-}
-
-.card-body {
-  margin: 0 0 1.5rem;
-  font-size: 0.875rem;
-  line-height: 1.65;
-  color: var(--fg-2);
-  max-height: 0;
-  opacity: 0;
-  overflow: hidden;
-  /* the card opens: content arriving */
-  transition: max-height 0.7s var(--ease-enter), opacity 0.5s var(--ease-enter), margin 0.7s var(--ease-enter);
-}
-.card.open .card-body { max-height: 320px; opacity: 1; }
-
-.card-foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: auto;
-  padding-top: 1rem;
-  border-top: 1px solid var(--line);
-}
-
-.tag-row { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.tag {
-  font-family: var(--mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.1em;
-  text-transform: lowercase;
-  padding: 0.3rem 0.55rem;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  color: var(--fg-3);
-  white-space: nowrap;
-  transition: color 0.3s var(--ease-track), border-color 0.3s var(--ease-track);
-}
-.card:hover .tag { color: var(--fg-2); border-color: var(--line-2); }
-
-.card-open {
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  background: none;
-  border: 0;
-  padding: 0.4rem 0;
-  white-space: nowrap;
-  transition: color 0.3s var(--ease-track);
-}
-.card-open:hover { color: var(--ac); }
-.card-open svg { transition: transform 0.4s var(--ease-back); vertical-align: -2px; }
-.card.open .card-open svg { transform: rotate(45deg); }
-
-.card.hidden-card { display: none; }
-
-.hero-marquee {
-  position: absolute;
-  bottom: 0;
-  left: var(--pad);
-  right: var(--pad);
-  z-index: 4;
-  padding: 0.5rem 0;
-  /* #ff2800 with white text fails AA (2.4:1). #b31c00 keeps the Ferrari red
-     identity and clears 4.5:1. */
-  background: #b31c00;
-  color: #fff;
-  overflow: hidden;
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.18em;
-  text-transform: lowercase;
-  border-radius: 6px;
-  transform: translateY(140%);
-  opacity: 0;
-  transition: transform 0.9s var(--ease-glide) 0.5s, opacity 0.6s var(--ease-enter) 0.5s;
-  pointer-events: none;
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-.hero-marquee.in { transform: none; opacity: 1; }
-.mq-track {
-  display: flex;
-  gap: 3rem;
-  white-space: nowrap;
-  animation: mq 32s linear infinite;
-  width: max-content;
-  padding-left: 3rem;
-}
-@keyframes mq { to { transform: translateX(-50%); } }
-.hero-marquee b { font-weight: 700; }
-.btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.85rem 1.6rem;
-  background: transparent;
-  border: 1px solid var(--line-2);
-  border-radius: 100px;
-  color: var(--fg);
-  font-size: 0.7rem;
-  letter-spacing: 0.14em;
-  text-transform: lowercase;
-  transition: background 0.4s, border-color 0.4s, transform 0.4s var(--ease-back);
-}
-.btn-ghost:hover {
-  background: var(--fg);
-  color: var(--bg);
-  border-color: var(--fg);
-  transform: translateY(-2px);
-}
-
-/* ─────────────────────────────  HIDDEN WORK  ───────────────────────────── */
-.hw-list { display: flex; flex-direction: column; }
-
-.hw-row {
-  display: grid;
-  grid-template-columns: 4rem 1fr 1.4fr;
-  gap: clamp(1rem, 3vw, 3rem);
-  align-items: baseline;
-  padding: clamp(1.5rem, 3.5vw, 2.75rem) 0;
-  border-bottom: 1px solid var(--line);
-  position: relative;
-  overflow: hidden;
-}
-.hw-row::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, rgba(255,77,46,0.09), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.5s var(--ease-enter);
-}
-.hw-row:hover::after { opacity: 1; }
-
-.hw-n { font-family: var(--mono); font-size: 0.65rem; color: var(--fg-3); letter-spacing: 0.14em; }
-.hw-t {
-  font-size: clamp(1.15rem, 2.4vw, 1.9rem);
-  font-weight: 700;
-  letter-spacing: -0.035em;
-  line-height: 1.15;
-  text-transform: lowercase;
-  transition: transform 0.5s var(--ease-track), color 0.4s;
-}
-.hw-row:hover .hw-t { transform: translateX(12px); color: var(--fg); }
-.hw-d { font-size: 0.9rem; line-height: 1.65; color: var(--fg-2); margin: 0; }
-
-@media (max-width: 820px) {
-  .hw-row { grid-template-columns: 1fr; gap: 0.5rem; }
-  .hw-n { display: none; }
-}
-
-/* ─────────────────────────────  ABOUT  ───────────────────────────── */
-.about-grid {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: clamp(2rem, 5vw, 5rem);
-  align-items: start;
-}
-
-.about-copy p {
-  font-size: clamp(1rem, 1.6vw, 1.18rem);
-  line-height: 1.72;
-  color: var(--fg-2);
-  margin: 0 0 1.4rem;
-  max-width: 58ch;
-  text-wrap: pretty;
-}
-.about-copy .lead {
-  font-size: clamp(1.35rem, 3vw, 2.35rem);
-  line-height: 1.28;
-  color: var(--fg);
-  font-weight: 600;
-  letter-spacing: -0.035em;
-  margin-bottom: 1.75rem;
-}
-
-.about-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  background: linear-gradient(180deg, rgba(255,255,255,0.035), transparent);
-  position: sticky;
-  top: 6rem;
-}
-.spec-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.7rem 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 0.82rem;
-}
-.spec-row:last-child { border-bottom: 0; }
-.spec-row span { color: var(--fg-3); font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.12em; text-transform: uppercase; flex-shrink: 0; }
-.spec-row b { font-weight: 500; text-align: right; text-transform: lowercase; }
-.spec-row.rig b { color: var(--fg-3); font-family: var(--mono); font-size: 0.65rem; line-height: 1.5; }
-
-@media (max-width: 900px) {
-  .about-grid { grid-template-columns: 1fr; }
-  .about-card { position: static; }
-}
-
-.stack-block { margin-top: clamp(3rem, 8vw, 6rem); }
-.stack-block h3 {
-  font-size: 0.7rem;
-  font-family: var(--mono);
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-  font-weight: 400;
-  margin: 0 0 1.75rem;
-}
-.stack-bars { display: flex; flex-direction: column; gap: 0.85rem; max-width: 720px; }
-.stack-row { display: grid; grid-template-columns: 8.5rem 1fr 2.5rem; gap: 1rem; align-items: center; }
-.stack-name { font-size: 0.9rem; font-weight: 500; }
-.stack-track { height: 3px; background: var(--line); border-radius: 3px; overflow: hidden; }
-.stack-fill {
-  display: block;
-  height: 100%;
-  width: 0;
-  border-radius: 3px;
-  background: linear-gradient(90deg, var(--accent), var(--banana));
-  /* a bar filling over a long draw */
-  transition: width 1.3s var(--ease-track);
-  transition-delay: var(--d, 0ms);
-}
-.stack-pct { font-family: var(--mono); font-size: 0.68rem; color: var(--fg-3); text-align: right; font-variant-numeric: tabular-nums; }
-
-@media (max-width: 560px) {
-  .stack-row { grid-template-columns: 6rem 1fr 2rem; gap: 0.6rem; }
-  .stack-name { font-size: 0.78rem; }
-}
-
-/* ─────────────────────────────  TIMELINE  ───────────────────────────── */
-.tl-track { display: flex; flex-direction: column; gap: 0; }
-
-.tl-row {
-  display: grid;
-  grid-template-columns: 10rem 1fr 1fr;
-  gap: clamp(1rem, 3vw, 3rem);
-  padding: clamp(1.75rem, 3.5vw, 2.5rem) 0;
-  border-bottom: 1px solid var(--line);
-  position: relative;
-  align-items: baseline;
-}
-.tl-when {
-  font-family: var(--mono);
-  font-size: 0.68rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--fg-3);
-}
-.tl-what {
-  font-size: clamp(1.05rem, 2vw, 1.55rem);
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  text-transform: lowercase;
-  line-height: 1.2;
-}
-.tl-note { font-size: 0.9rem; color: var(--fg-2); line-height: 1.6; margin: 0; }
-
-@media (max-width: 820px) {
-  .tl-row { grid-template-columns: 1fr; gap: 0.4rem; }
-}
-
-
-
-/* The camera section was a bare spec list with nothing around it. One line of
-   prose gives the specs something to be about. */
-.shots-lede {
-  max-width: 46ch;
-  margin: 0 0 1.6rem;
-  font-size: clamp(0.98rem, 1.5vw, 1.12rem);
-  line-height: 1.65;
-  color: var(--fg-2);
-}
-
-/* ─────────────────────────────  NOW  ───────────────────────────── */
-.now-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: clamp(0.75rem, 1.6vw, 1.25rem);
-  margin-bottom: clamp(3rem, 7vw, 5rem);
-}
-.now-card {
-  border: 1px solid var(--line);
-  border-radius: 14px;
-  padding: clamp(1.25rem, 2vw, 1.75rem);
-  transition: border-color 0.4s, background 0.4s, transform 0.4s var(--ease-track);
-}
-.now-card:hover {
-  border-color: var(--line-2);
-  background: rgba(255,255,255,0.022);
-  transform: translateY(-4px);
-}
-.now-card h3 {
-  margin: 0 0 0.75rem;
-  font-family: var(--mono);
-  font-size: 0.62rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--accent);
-  font-weight: 500;
-}
-.now-card p { margin: 0; font-size: 0.95rem; line-height: 1.55; color: var(--fg); text-transform: lowercase; }
-
-.tidbits { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-.tidbit {
-  padding: 0.65rem 1.1rem;
-  border: 1px solid var(--line);
-  border-radius: 100px;
-  font-size: 0.83rem;
-  color: var(--fg-2);
-  text-transform: lowercase;
-  transition: border-color 0.35s, color 0.35s, transform 0.35s var(--ease-back);
-}
-.tidbit:hover { border-color: var(--fg-2); color: var(--fg); transform: rotate(-1.5deg) scale(1.03); }
-
-/* ─────────────────────────────  CONTACT  ───────────────────────────── */
-.contact { text-align: center; padding-bottom: clamp(2rem, 5vh, 4rem); }
-
-.contact-title { margin: 0 0 2.5rem; }
-.contact-title a {
-  font-size: clamp(2rem, 8vw, 6.5rem);
-  font-weight: 900;
-  letter-spacing: -0.055em;
-  line-height: 0.95;
-  text-transform: lowercase;
-  color: var(--fg);
-  text-decoration: none;
-  display: inline-block;
-  /* Red-led. Starting the ramp on violet made this read as a different
-     site's palette from the rest of the page. */
-  background: linear-gradient(100deg, var(--leclerc) 0%, #ff7a3d 26%, var(--banana) 50%, var(--leclerc) 76%, #ff7a3d 100%);
-  background-size: 260% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: hue 7s linear infinite;
-  transition: transform 0.5s var(--ease-track);
-}
-.contact-title a:hover { transform: scale(1.03); }
-
-.contact-links {
-  display: flex;
-  gap: clamp(1rem, 3vw, 2.5rem);
-  justify-content: center;
-  margin-bottom: clamp(4rem, 10vh, 7rem);
-}
-.contact-links a {
-  font-family: var(--mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.12em;
-  color: var(--fg-2);
-  text-decoration: none;
-  transition: color 0.3s var(--ease-track);
-}
-.contact-links a:hover { color: var(--accent); }
-
-.foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: wrap;
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--line);
-  font-family: var(--mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.1em;
-  color: var(--fg-3);
-  text-transform: lowercase;
-}
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Grandstander:wght@700;900&display=swap" />
+<link rel="stylesheet" href="./css/home.css" />
 </head>
-
 <body>
-<canvas id="gl" aria-hidden="true"></canvas>
-<div id="grain" aria-hidden="true"></div>
-<div id="vignette" aria-hidden="true"></div>
+<a class="skip" href="#work">skip to the projects</a>
 
-<div id="loader">
-  <div class="loader-inner">
-    <div class="loader-name">aarav singh</div>
-    <div class="loader-bar"><span id="loader-fill"></span></div>
-    <div class="loader-pct"><span id="loader-pct">0</span>%</div>
-  </div>
-</div>
-
-<header id="nav">
-  <a class="nav-logo" href="#top" aria-label="aarav singh — back to top">
-    <img src="./pfp.jpg" alt="" width="32" height="32" />
-    <span>aarav</span>
-  </a>
-  <nav class="nav-links">
+<header class="bar">
+  <a class="me" href="#top"><img src="./pfp.jpg" alt="" width="36" height="36" />aarav</a>
+  <nav aria-label="sections">
     <a href="#work">work</a>
     <a href="#about">about</a>
     <a href="#shots">camera</a>
     <a href="#now">now</a>
-    <a class="nav-link--demos" href="/site-v4/">demos<i aria-hidden="true">↗</i></a>
+    <a href="#demos">worlds</a>
   </nav>
-  <div class="nav-clock"><span id="clock">--:--</span> <em>mumbai</em></div>
+  <p class="clock">it's <time id="clock">late</time> in mumbai</p>
 </header>
 
 <main id="top">
 
-  <!-- ─────────────────────────────  HERO  ───────────────────────────── -->
-  <section class="hero" id="hero">
-    <div class="hero-meta">
-      <span>mumbai</span>
-      <span>mumbai</span>
-      <span>india</span>
+<section class="hero">
+  <h1 class="sr">hi, i'm aarav singh. developer and photographer.</h1>
+  <canvas id="lcd" aria-hidden="true"></canvas>
+  <div class="hero-foot">
+    <p class="hello">i build things that probably shouldn't work at 14. mostly ai tooling, autonomous agents, and hardware that beeps at you. also a photographer with a canon eos 750d 🍌</p>
+    <form class="knobs" id="lcd-form">
+      <label>write on my screen
+        <input id="lcd-text" type="text" maxlength="60" autocomplete="off" placeholder="go on, anything" />
+      </label>
+      <label>contrast
+        <input id="lcd-contrast" type="range" min="10" max="100" value="82" />
+      </label>
+    </form>
+    <p class="leclerc"><span>f1</span><b>charles leclerc</b></p>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true"><div id="ticker"><span>baku: 4 poles</span><span>still no win</span><span>i am stupid. i am stupid.</span><span>750d</span><span>rtx 4050m</span><span>ferrari red</span><span>nets</span><span>14</span><span>f1</span><span>🍌</span><span>luffy</span><span>patrick jane</span><span>typewriter at 2am</span><span>baku: 4 poles</span><span>still no win</span><span>i am stupid. i am stupid.</span><span>750d</span><span>rtx 4050m</span><span>ferrari red</span><span>nets</span><span>14</span><span>f1</span><span>🍌</span><span>luffy</span><span>patrick jane</span><span>typewriter at 2am</span></div></div>
+
+<section class="tally">
+  <p>so far i've shipped <b>20 repos</b> <small>(13 public, 7 private)</small>, pushed <b>1,389 commits</b> <small>across everything</small>, used <b>4 languages</b> <small>(ts, js, c++, c#)</small> and actually finished <b>5 things</b> <small>out of a lot that were not.</small></p>
+</section>
+
+<section id="work" class="work" aria-labelledby="work-h">
+  <header class="head"><h2 id="work-h">things i've built</h2><p>seven of them. you can poke every one.</p></header>
+
+  <article class="proj juliet">
+    <div class="say">
+      <h3>OpenJuliet</h3>
+      <p class="what">a coding agent that does the whole job on your own laptop</p>
+      <p>it runs on your machine. no cloud, no account, nothing phoned home. it reads the repo, plans a change, edits the files, runs the tests, looks at what broke, and then goes round again trying something else on its own. 429 tests passing across 20 files. i built it because i did not want my code sitting on somebody else's disk.</p>
+      <ul class="nums"><li><b>429</b> tests passing</li><li><b>27</b> commits</li><li><b>1.1MB</b> typescript</li></ul>
+      <p class="with">ai agent, 2026. typescript, electron, react, sqlite.</p>
     </div>
-
-    <!-- A little formality before the lowercase voice takes over. -->
-    <p class="hero-intro rv">
-      Good evening. My name is Aarav Singh. I build software, and I take
-      photographs. This page is the record of both.
-    </p>
-
-    <!-- v5: the demos are a real destination, so they get offered here rather
-         than only in the nav. Everything else on this page is v1, untouched. -->
-    <p class="hero-demos rv">
-      <a class="hero-demos__btn" href="/site-v4/">
-        <b>Ten worlds, and a desktop to open them in</b>
-        <span>Ten businesses, each a complete website with its own type, palette
-        and motion — none built from a shared template.</span>
-      </a>
-    </p>
-
-    <div class="hero-title-wrap">
-      <h1 class="hero-title">
-        <span class="line" data-split="aarav"></span>
-        <span class="line accent" data-split="singh"></span>
-      </h1>
-      <p class="hero-sub">
-        <span class="type-line"></span><span class="caret">▌</span>
-      </p>
+    <div class="toy">
+      <canvas id="tests" role="img" aria-label="a grid of 429 squares, one per test"></canvas>
+      <div class="ctl"><button type="button" id="tests-go">break something</button><p id="tests-say" role="status">all 429 passing. for now.</p></div>
     </div>
+  </article>
 
-    <div class="hero-foot">
-      <div class="scroll-cue">
-        <span>scroll</span>
-        <span class="scroll-line"><i></i></span>
+  <article class="proj proxy">
+    <div class="say">
+      <h3>the free model proxy</h3>
+      <p class="what">a frontier model, free, behind anything that already talks openai</p>
+      <p>anything that speaks the openai protocol can be pointed at a frontier model instead, as long as you let it find a different base url somewhere else. it works. then it has to stay up, which is where i actually lost the time, because nobody is paying for the tokens and the traffic still shows up anyway.</p>
+      <ul class="nums"><li><b>55</b> commits</li><li><b>1.4MB</b> javascript</li><li><b>MIT</b> licensed</li></ul>
+      <p class="with">infrastructure, 2026. javascript, api, cloudflare.</p>
+    </div>
+    <div class="toy">
+      <pre id="swap" class="code" data-on="0"><code>client = OpenAI(
+  <mark>base_url="<span id="swap-url">the expensive one</span>"</mark>
+)
+
+client.chat("hi")</code></pre>
+      <div class="ctl"><button type="button" id="swap-go" aria-pressed="false">change one line</button><p id="swap-say" role="status">that'll be some money please.</p></div>
+    </div>
+  </article>
+
+  <article class="proj gate">
+    <div class="say">
+      <h3>the multi-region gateway</h3>
+      <p class="what">three relay transports, each one breaks differently</p>
+      <p>ai traffic goes out across three transports, and they fail in different ways on purpose. it tracks budget per request, pins every session to a stable address so a client keeps the same one between calls, and ships an admin console that tells you what every call cost.</p>
+      <ul class="nums"><li><b>3</b> independent transports</li><li><b>31</b> commits</li><li><b>0</b> single points of failure</li></ul>
+      <p class="with">infrastructure, 2026. javascript, cloudflare, failover.</p>
+    </div>
+    <div class="toy">
+      <div class="pipes"><canvas id="pipes" role="img" aria-label="three pipes carrying requests from left to right"></canvas>
+        <div class="relays"><button type="button" aria-pressed="false">cut relay 1</button><button type="button" aria-pressed="false">cut relay 2</button><button type="button" aria-pressed="false">cut relay 3</button></div>
       </div>
-      <p class="hero-bio">
-        i build things that probably shouldn't work at 13. mostly ai tooling,
-        autonomous agents, and hardware that beeps at you. also a photographer
-        with a canon eos 750d 🍌
-      </p>
-      <div class="hero-badge" data-tilt>
-        <span class="badge-ring"></span>
-        <span class="badge-txt">f1<br /><b>charles<br />leclerc</b></span>
+      <div class="ctl"><button type="button" id="pipes-go">send requests</button><p id="pipes-say" role="status">cut a relay, then send some.</p></div>
+    </div>
+  </article>
+
+  <article class="proj door">
+    <div class="say">
+      <h3>the security terminal</h3>
+      <p class="what">an rfid door terminal on a breadboard</p>
+      <p>an arduino and a door. the rfid reader scans a card, a 4x4 keypad takes the code, a 16x2 lcd says what is going on, a servo swings the door, and a buzzer with two leds covers the cases where it should stay shut. card data sits in a hand-computed byte map in eeprom, so a power cut does not wipe the cards you already added to it. designed and simulated in Breadboard. roughly seven and a half hours.</p>
+      <ul class="nums"><li><b>952</b> lines of c++</li><li><b>17</b> firmware states</li><li><b>7.5h</b> to build</li></ul>
+      <p class="with">hardware, 2026. c++, arduino, rfid, embedded.</p>
+    </div>
+    <div class="toy rig">
+      <div class="unit">
+        <canvas id="door-lcd" aria-hidden="true"></canvas>
+        <div class="leds" aria-hidden="true"><i class="bad"></i><i class="ok"></i></div>
+        <div class="pad" role="group" aria-label="keypad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="A" class=r>A</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="B" class=r>B</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="C" class=r>C</button><button type="button" data-k="*" class=r>*</button><button type="button" data-k="0">0</button><button type="button" data-k="#" class=r>#</button><button type="button" data-k="D" class=r>D</button></div>
       </div>
-    </div>
-
-    <div class="hero-marquee" aria-hidden="true">
-      <div class="mq-track" id="mq-track"></div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────  WORK  ───────────────────────────── -->
-  <section class="section work" id="work">
-    <ul class="stat-strip rv" id="stat-strip"></ul>
-    <div class="sec-head">
-      <span class="sec-num">(01)</span>
-      <h2 class="sec-title">things i've built</h2>
-      <span class="sec-count" id="work-count">0</span>
-    </div>
-
-    <div class="work-grid" id="work-grid"></div>
-
-    <div class="more-toggle">
-      <button id="more-btn" class="btn-ghost">
-        <span>show everything</span>
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
-          <path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
-        </svg>
-      </button>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────  HIDDEN WORK  ───────────────────────────── -->
-  <section class="section hidden-work" id="hidden">
-    <div class="sec-head">
-      <span class="sec-num">(02)</span>
-      <h2 class="sec-title">the ones i don't put on github</h2>
-      <span class="sec-note">private · described by what they do</span>
-    </div>
-    <div class="hw-list" id="hw-list"></div>
-  </section>
-
-  <!-- ─────────────────────────────  ABOUT  ───────────────────────────── -->
-  <section class="section about" id="about">
-    <div class="sec-head">
-      <span class="sec-num">(03)</span>
-      <h2 class="sec-title">about me</h2>
-    </div>
-
-    <div class="about-grid">
-      <div class="about-copy">
-        <p class="lead">
-          i'm aarav. i'm 13. i teach myself things at 2am and then i go to school
-          and pretend i slept.
-        </p>
-        <p>
-          i got into software because i wanted to automate things and then never
-          stopped. i've shipped ai agents, api gateways, a c++ terminal that
-          controls a door with an rfid reader, and one project that sends files
-          across a room using nothing but light.
-        </p>
-        <p>
-          the honest version is that i'm mostly self taught. github taught me more
-          than any tutorial did — reading code somebody better than me wrote is
-          the fastest way to learn. i don't have a degree yet. i've got a github
-          with real things in it, which i think counts for something.
-        </p>
-        <p>
-          when i'm not coding i'm shooting on a 750d, watching f1 for the leclerc
-          story, or writing long messages to friends at midnight about things i
-          can't say out loud.
-        </p>
+      <div class="exit">
+        <div class="frame" aria-hidden="true"><span>🍌</span><div class="leaf"><b>keep<br />out</b><i></i></div></div>
+        <button type="button" id="scan">scan the card</button>
       </div>
-
-      <aside class="about-card">
-        <div class="spec-row"><span>born</span><b>a while ago</b></div>
-        <div class="spec-row"><span>age</span><b>13</b></div>
-        <div class="spec-row"><span>school</span><b>mumbai</b></div>
-        <div class="spec-row"><span>camera</span><b>canon eos 750d</b></div>
-        <div class="spec-row"><span>lives in</span><b>mumbai, india</b></div>
-        <div class="spec-row rig"><span>rig</span><b>acer nitro v15 · ryzen 7 7735hs · rtx 4050m · 16gb ddr5</b></div>
-        <div class="spec-row"><span>username</span><b data-exact>NeticYTOF</b></div>
-      </aside>
+      <p id="door-say" class="hint" role="status">scan the card first. the code is 1616.</p>
     </div>
+  </article>
 
-    <div class="stack-block">
-      <h3>what i actually use</h3>
-      <div class="stack-bars" id="stack-bars"></div>
-    </div>
-  </section>
-
-  <!-- ─────────────────────────────  TIMELINE  ───────────────────────────── -->
-  <section class="section timeline" id="timeline">
-    <div class="sec-head">
-      <span class="sec-num">(04)</span>
-      <h2 class="sec-title">this year so far</h2>
-    </div>
-    <div class="tl-track" id="tl-track"></div>
-  </section>
-
-  <!-- ─────────────────────────────  SHOTS  ───────────────────────────── -->
-  <section class="section shots" id="shots">
-    <div class="sec-head">
-      <span class="sec-num">(05)</span>
-      <h2 class="sec-title">the camera</h2>
-      <span class="sec-note">specs, not promises</span>
-    </div>
-    <p class="shots-lede rv">
-      same camera for every photo here, held badly, in whatever light was going.
-      the specs below are the specs; the reason it matters is that it goes out
-      with me either way.
-    </p>
-    <ul class="gear-strip rv" id="gear-strip"></ul>
-  </section>
-
-  <!-- ─────────────────────────────  NOW  ───────────────────────────── -->
-  <section class="section now" id="now">
-    <div class="sec-head">
-      <span class="sec-num">(06)</span>
-      <h2 class="sec-title">right now</h2>
-      <span class="sec-note">updated <span id="now-date">recently</span></span>
-    </div>
-
-    <div class="now-grid">
-      <div class="now-card">
-        <h3>building</h3>
-        <p id="now-building">an agent that doesn't need the cloud to think</p>
+  <div class="trio">
+    <article class="small pixfer">
+      <h3>Pixfer</h3>
+      <p class="what">a file goes across a room by being flashed at a camera</p>
+      <div class="toy">
+        <div class="beam"><canvas id="px-tx" width="160" height="160" role="img" aria-label="the sending screen"></canvas><output id="px-rx" aria-live="polite">nothing yet</output></div>
+        <form id="px-form" class="ctl"><label class="sr" for="px-in">word to send</label><input id="px-in" type="text" maxlength="10" value="banana" autocomplete="off" /><button>flash it</button></form>
+        <p class="hint">that one's real. the text comes from reading the pixels back, nothing else gets passed over.</p>
       </div>
-      <div class="now-card">
-        <h3>learning</h3>
-        <p>go properly, and shader maths that doesn't make my laptop fan spin up</p>
+      <p>the screen flashes. a camera on the other machine reads it off the pixels. the file comes out. that is it. no network, no cable, nothing to pair, just light in a room going from one screen to one camera across whatever distance you like, and it still works. it is the weirdest thing on the account and the one i explain most.</p>
+      <ul class="nums"><li><b>0</b> network involved</li><li><b>2</b> devices needed</li></ul>
+      <p class="with">weird, 2026. optical, encoding, camera.</p>
+    </article>
+    <article class="small lyrics">
+      <h3>LCD Lyrics Visualiser</h3>
+      <p class="what">lyrics on a character lcd, synced to whatever is playing</p>
+      <div class="toy">
+        <canvas id="ly-lcd" aria-hidden="true"></canvas>
+        <div class="four" id="ly-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+        <div class="ctl"><button type="button" id="ly-go">play my hit single</button></div>
       </div>
-      <div class="now-card">
-        <h3>obsessed with</h3>
-        <p>four poles at baku. still zero wins. it means everything now.</p>
+      <p>186 lines of design doc plus a firmware sketch. it drives a parallel HD44780 display and four leds over a serial protocol at 115200 baud. the write-up is finished. the build is not, and i am not going to pretend otherwise.</p>
+      <ul class="nums"><li><b>186</b> lines designed</li><li><b>4</b> leds driven</li></ul>
+      <p class="with">hardware, 2026. embedded, display.</p>
+    </article>
+    <article class="small weather">
+      <h3>the weather station</h3>
+      <p class="what">the first thing i finished and got excited about</p>
+      <div class="toy">
+        <p class="yy">its a portable weather station what can i say <span id="yy">yyyyyy</span></p>
+        <div class="ctl"><button type="button" id="yy-go">say more</button></div>
       </div>
-      <div class="now-card">
-        <h3>looking for</h3>
-        <p>people who build things at 1am and don't explain what they made</p>
-      </div>
+      <p>zero commits, because i made the repo and then went off and learned way more building the security terminal instead, which was a whole other thing. it stays here so the year has a starting point.</p>
+      <ul class="nums"><li><b>1st</b> thing i finished</li><li><b>june</b> 2026</li></ul>
+      <p class="with">where it started. sensors, embedded.</p>
+    </article>
+  </div>
+</section>
+
+<section class="secret" id="hidden" aria-labelledby="secret-h">
+  <header class="head"><h2 id="secret-h">the ones i don't put on github</h2><p>they're private, so you get what they do and not what they're called.</p></header>
+  <dl>
+    <div><dt>a local-first coding agent</dt><dd>plans, edits, runs and repairs itself against failing tests, entirely on my own machine. it is the project that taught me how agents should actually be structured.</dd></div>
+    <div><dt>a budget-tracked anonymous network proxy</dt><dd>an infrastructure proxy that keeps a ledger of what every request has cost, pins sessions to a stable address, and ships with an admin ui and telemetry. private because the interesting parts are operational.</dd></div>
+    <div><dt>a text-to-cad pipeline</dt><dd>you type what you want and it tries to model it. took an existing open-source pipeline and rebuilt most of it end to end: the prompt handling, the geometry step, the whole render path. private because the interesting parts are the parts i rewrote.</dd></div>
+    <div><dt>a point of sale that works offline</dt><dd>built after deciding the shop my family runs should not depend on someone else's uptime. no cloud, no account, no monthly fee.</dd></div>
+    <div><dt>a customer feedback pipeline</dt><dd>turns raw customer messages into a summary, a set of patterns, and a list of things worth fixing. saved a lot of reading.</dd></div>
+  </dl>
+</section>
+
+<section class="about" id="about" aria-labelledby="about-h">
+  <div class="story">
+    <h2 id="about-h">about me</h2>
+    <p class="lead">i'm aarav. i'm 14. i teach myself things at 2am and then i go to school and pretend i slept.</p>
+    <p>i got into software because i wanted to automate things and then never stopped. i've shipped ai agents, api gateways, a c++ terminal that controls a door with an rfid reader, and one project that sends files across a room using nothing but light.</p>
+    <p>the honest version is that i'm mostly self taught. github taught me more than any tutorial did. reading code somebody better than me wrote is the fastest way to learn. i don't have a degree yet. i've got a github with real things in it, which i think counts for something.</p>
+    <p>when i'm not coding i'm shooting on a 750d, watching f1 for the leclerc story, or writing long messages to friends at midnight about things i can't say out loud.</p>
+  </div>
+  <aside class="pass" aria-label="the basics">
+    <div class="card" id="card">
+      <div class="who"><img src="./pfp.jpg" alt="aarav in a straw hat and pixel sunglasses" width="120" height="120" /><p>aarav singh<span>NeticYTOF</span></p></div>
+      <dl>
+        <div><dt>age</dt><dd>14</dd></div>
+        <div><dt>lives in</dt><dd>mumbai, india</dd></div>
+        <div><dt>camera</dt><dd>canon eos 750d</dd></div>
+        <div><dt>rig</dt><dd>acer nitro v15, ryzen 7 7735hs, rtx 4050m, 16gb ddr5</dd></div>
+      </dl>
     </div>
+  </aside>
+</section>
 
-    <div class="tidbits" id="tidbits"></div>
-  </section>
+<section class="race" aria-labelledby="race-h">
+  <header class="head"><h2 id="race-h">what i actually use</h2><p>go is trying its best.</p></header>
+  <ol id="race">
+        <li style="--p:97"><b>HTML/CSS</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>97</em></li>
+        <li style="--p:91"><b>JavaScript</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>91</em></li>
+        <li style="--p:74"><b>TypeScript</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>74</em></li>
+        <li style="--p:61"><b>C#</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>61</em></li>
+        <li style="--p:44"><b>C++</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>44</em></li>
+        <li style="--p:12"><b>Python</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>12</em></li>
+        <li style="--p:7"><b>Go</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>7</em></li>
+  </ol>
+</section>
 
-  <!-- ─────────────────────────────  CONTACT  ───────────────────────────── -->
-  <section class="section contact" id="contact">
-    <h2 class="contact-title">
-      <a href="https://github.com/NeticYTOF" target="_blank" rel="noopener" data-magnetic>let's build something</a>
-    </h2>
-    <div class="contact-links">
-      <a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">github ↗</a>
-      <a href="https://instagram.com/neticyt3" target="_blank" rel="noopener">instagram ↗</a>
+<section class="year" id="timeline" aria-labelledby="year-h">
+  <h2 id="year-h">2026 so far</h2>
+  <ol>
+    <li><b>june</b><h3>the portable weather station</h3><p>first thing i finished. zero commits, but it is where the year started.</p></li>
+    <li><b>july</b><h3>OpenJuliet, and the security terminal</h3><p>the terminal taught me that hardware does not care about your stack.</p></li>
+    <li><b>august</b><h3>a 3D answer engine</h3><p>started reading other people's code seriously instead of guessing at apis.</p></li>
+    <li><b>september</b><h3>the gateway, Pixfer, and the lyrics visualiser</h3><p>Pixfer is still the weirdest thing i have ever built.</p></li>
+  </ol>
+</section>
+
+<section class="cam" id="shots" aria-labelledby="cam-h">
+  <div class="finder" id="finder">
+    <div class="scene" aria-hidden="true">
+      <svg viewBox="0 0 400 260"><path d="M96 70c10 92 92 148 196 118 12-4 20-14 16-24-3-8-12-9-22-7-70 12-128-22-152-92-3-10-2-22-10-26-12-6-30 10-28 31z" fill="#ffd21f"/><path d="M106 74c18 82 90 124 186 100" fill="none" stroke="#d99a00" stroke-width="5" stroke-linecap="round"/><path d="M96 58l4-24 16-2 8 12z" fill="#5b3a10"/><path d="M294 164l16 0 0 18-12 4z" fill="#5b3a10"/><g transform="rotate(36 170 130)"><path d="M112 112h118v10h-6v10h-8v8h-32v-8h-8v-10h-12v10h-8v8h-28v-8h-8v-10h-8z" fill="#000"/><path d="M130 118h8v7h8v7h-8v-7h-8zM186 118h8v7h8v7h-8v-7h-8z" fill="#fff"/></g></svg>
     </div>
-    <!-- ─────────────────────────  THE TEN WORLDS  ─────────────────────────
-         v5 only. Links out to v4, which is not modified by this merge. -->
-    <section class="demos" id="demos">
-      <h2 class="demos-h rv"><span class="line" data-split="ten"></span>
-        <span class="line accent" data-split="worlds"></span></h2>
-      <p class="demos-note rv">
-        Separate from this page, which is the record of real work. These are ten
-        invented businesses — a coastal hotel, a ramen bar, a bicycle workshop, a
-        surf school, a grocery — each built end to end as its own website, then
-        installed as an app on a small operating system you can drag windows around in.
-      </p>
-      <ol class="demos-grid rv">
-        <li><a href="/site-v4/worlds/soluna-house/"><b>Soluna House</b><span>boutique coastal hotel</span></a></li>
-        <li><a href="/site-v4/worlds/moss-and-form/"><b>Moss &amp; Form</b><span>botanical architecture studio</span></a></li>
-        <li><a href="/site-v4/worlds/neon-noodle-club/"><b>Neon Noodle Club</b><span>late-night ramen &amp; listening bar</span></a></li>
-        <li><a href="/site-v4/worlds/tide/"><b>Tide / Tide</b><span>surf school &amp; ocean club</span></a></li>
-        <li><a href="/site-v4/worlds/paper-moon-press/"><b>Paper Moon Press</b><span>independent publishing</span></a></li>
-        <li><a href="/site-v4/worlds/vanta-cycleworks/"><b>Vanta Cycleworks</b><span>boutique bicycle workshop</span></a></li>
-        <li><a href="/site-v4/worlds/pomelo-studios/"><b>Pomelo Studios</b><span>ceramics &amp; home objects</span></a></li>
-        <li><a href="/site-v4/worlds/orbital-common/"><b>Orbital Common</b><span>creative technology research</span></a></li>
-        <li><a href="/site-v4/worlds/miel-market/"><b>Miel Market</b><span>neighbourhood grocery</span></a></li>
-        <li><a href="/site-v4/worlds/aerie-radio/"><b>Aerie Radio</b><span>independent internet radio</span></a></li>
-      </ol>
-      <p class="demos-foot rv">
-        <a class="btn-demos" href="/site-v4/">open the works desktop<i aria-hidden="true"> →</i></a>
-      </p>
-    </section>
+    <div class="af" id="af" aria-hidden="true"></div>
+    <p class="meter"><span>1/60</span><span>f1.8</span><span>iso 1600</span><span id="left">[180]</span></p>
+  </div>
+  <div class="camsay">
+    <h2 id="cam-h">the camera</h2>
+    <p>same camera every time, held badly, in whatever light was going. the specs are the specs. the reason it matters is that it goes out with me either way.</p>
+    <dl>
+      <div><dt>body</dt><dd>Canon EOS 750D</dd></div>
+      <div><dt>sensor</dt><dd>24.2MP APS-C, 3.71µm</dd></div>
+      <div><dt>iso</dt><dd>100 to 12800 (H: 25600)</dd></div>
+      <div><dt>shutter</dt><dd>1/4000 to 30s, plus bulb</dd></div>
+      <div><dt>af</dt><dd>19-point, all cross-type</dd></div>
+      <div><dt>burst</dt><dd>5.0fps, 180 JPEG</dd></div>
+    </dl>
+    <button type="button" id="shoot">take a photo</button>
+  </div>
+</section>
 
-    <footer class="foot">
-      <span>built by hand, mostly at 2am</span>
-      <span>no templates. no page builder. 24kb of js.</span>
-      <a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">the repo ↗</a>
-      <a class="foot__demos" href="/site-v4/">ten worlds, and an OS to open them in ↗</a>
-      <span>🍌</span>
-    </footer>
-  </section>
+<section class="now" id="now" aria-labelledby="now-h">
+  <h2 id="now-h">right now</h2>
+  <dl class="chat">
+    <dt>what are you building</dt><dd>an agent that doesn't need the cloud to think</dd>
+    <dt>learning anything?</dt><dd>go properly, and shader maths that doesn't make my laptop fan spin up</dd>
+    <dt>obsessed with</dt><dd>four poles at baku. still zero wins. it means everything now.</dd>
+    <dt>who are you looking for</dt><dd>people who build things at 1am and don't explain what they made</dd>
+  </dl>
+</section>
+
+<section class="notes" aria-labelledby="notes-h">
+  <header class="head"><h2 id="notes-h">stuff in my head</h2><p>drag them around if you want. it won't help.</p></header>
+  <ul id="notes">
+      <li>charles leclerc has four poles at baku and zero wins. i think about this more than is normal.</li>
+      <li>i know more about the mentalist than anyone i have met in person.</li>
+      <li>i use a pen name that sounds like a net and i am not sorry about it.</li>
+      <li>if you ever need anything i'm here always we're friends we protect each other.</li>
+      <li>my love life is not the depressing part. everyone always asks about the wrong thing.</li>
+      <li>i have friends. i just also have a void. both things are true.</li>
+      <li>one piece is genuinely one of the greatest motivators of all time.</li>
+      <li>i shoot on a 750d because i like the weight of it more than the megapixels.</li>
+      <li>i build things that probably should not work yet.</li>
+      <li>someone should make me sleep.</li>
+  </ul>
+</section>
+
+<section class="demos" id="demos" aria-labelledby="demos-h">
+  <header class="head"><h2 id="demos-h">ten worlds</h2><p>ten businesses i made up. every one is a complete website with its own type, colours and motion, and none of them share a template. they're also apps on a small operating system where you can drag the windows around.</p><a class="btn" href="/site-v4/">open the desktop</a></header>
+  <ol>
+      <li><a href="/site-v4/worlds/soluna-house/"><img src="./img/worlds/soluna-house.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Soluna House</b><span>boutique coastal hotel</span></a></li>
+      <li><a href="/site-v4/worlds/moss-and-form/"><img src="./img/worlds/moss-and-form.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Moss &amp; Form</b><span>botanical architecture studio</span></a></li>
+      <li><a href="/site-v4/worlds/neon-noodle-club/"><img src="./img/worlds/neon-noodle-club.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Neon Noodle Club</b><span>late-night ramen and listening bar</span></a></li>
+      <li><a href="/site-v4/worlds/tide/"><img src="./img/worlds/tide.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Tide / Tide</b><span>surf school and ocean club</span></a></li>
+      <li><a href="/site-v4/worlds/paper-moon-press/"><img src="./img/worlds/paper-moon-press.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Paper Moon Press</b><span>independent publishing</span></a></li>
+      <li><a href="/site-v4/worlds/vanta-cycleworks/"><img src="./img/worlds/vanta-cycleworks.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Vanta Cycleworks</b><span>boutique bicycle workshop</span></a></li>
+      <li><a href="/site-v4/worlds/pomelo-studios/"><img src="./img/worlds/pomelo-studios.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Pomelo Studios</b><span>ceramics and home objects</span></a></li>
+      <li><a href="/site-v4/worlds/orbital-common/"><img src="./img/worlds/orbital-common.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Orbital Common</b><span>creative technology research</span></a></li>
+      <li><a href="/site-v4/worlds/miel-market/"><img src="./img/worlds/miel-market.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Miel Market</b><span>neighbourhood grocery</span></a></li>
+      <li><a href="/site-v4/worlds/aerie-radio/"><img src="./img/worlds/aerie-radio.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Aerie Radio</b><span>independent internet radio</span></a></li>
+  </ol>
+</section>
+
+<section class="end" id="contact">
+  <h2><a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">let's build something</a></h2>
+  <p class="links"><a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">github</a><a href="https://instagram.com/neticyt3" target="_blank" rel="noopener">instagram</a><a href="/site-v4/">the ten worlds desktop</a></p>
+  <footer><p>built by hand, mostly at 2am. no templates. no page builder. 21kb of js. 🍌</p></footer>
+</section>
 
 </main>
-
-<div id="cursor" aria-hidden="true"><span class="cur-label"></span></div>
-<div id="scroll-progress" aria-hidden="true"><i></i></div>
-
-<script type="module" src="./js/main.js"></script>
+<script type="module" src="./js/home.js"></script>
 </body>
 </html>
