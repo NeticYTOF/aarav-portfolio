@@ -216,6 +216,39 @@ export function city(canvas, mode) {
     }
   }
 
+  // a dolphin, bent along the curve of its own jump
+  const LEAP = 38, REST = 150
+  let fin = { n: 17 }
+  const THICK = [.5, .8, 1.2, 2.2, 2.8, 3.1, 3.3, 3.3, 3.2, 3, 2.7, 2.4, 2, 1.6, 1.3, 1, .8, .6]
+  function dolphin() {
+    if (mode !== 'dusk' || fin.n > LEAP) return
+    const big = W > 220, long = big ? 58 : 40, high = big ? 27 : 23, from = fin.x ?? W * (big ? .68 : .56), sea = wall - 9
+    const at = (u) => [from + u * long, sea + 7 - high * 4 * u * (1 - u)]
+    const head = fin.n / LEAP * 1.6 - .1, gap = 1.35 / long
+    const pt = (x, y, w, h, c) => { for (let j = 0; j < h; j++) if ((y | 0) + j < sea) dot(g, x, (y | 0) + j, w, 1, c) } // hidden once it's under
+    const blob = (x, y, n, c) => { for (let j = -Math.ceil(n); j <= n; j++) { const w = Math.sqrt(Math.max(0, n * n - j * j)); pt(x - w, y + j, Math.max(1, Math.round(w * 2)), 1, c) } }
+    const body = THICK.map((n, i) => { const u = head - i * gap, [x, y] = at(u), [x2, y2] = at(u + .01), d = Math.hypot(x2 - x, y2 - y); return { n, x, y, tx: (x2 - x) / d, ty: (y2 - y) / d } })
+    const off = (b, along, up) => [b.x + b.tx * along + b.ty * up, b.y + b.ty * along - b.tx * up]
+    const tail = body.at(-1)
+    for (const s of [-1, 1]) for (let k = 0; k < 5; k++) blob(...off(tail, -k * .8, s * k * .8), .9, '#4d7fc4') // flukes
+    for (let k = 0; k < 5; k++) blob(...off(body[8], -k * .9, 3 + k * .8), 1.5 - k * .22, '#4d7fc4') // back fin
+    for (const b of body) blob(b.x, b.y, b.n, '#6fa8ea')
+    for (const b of body.slice(1, 14)) blob(...off(b, 0, -b.n * .5), b.n * .55, '#eef7ff')
+    for (let k = 0; k < 4; k++) blob(...off(body[6], -k * .9, -2.4 - k * .8), 1, '#4d7fc4') // flipper
+    pt(...off(body[4], 0, .9), 1, 1, '#0c0b18')
+    if (tick & 1) pt(...off(tail, -3, 1), 1, 2, '#d9f1ff')
+  }
+  function swim() {
+    if (mode !== 'dusk') return
+    if (++fin.n > LEAP + REST) fin = { n: 0 }
+    const big = W > 220, long = big ? 58 : 40, x = fin.x ?? W * (big ? .68 : .56)
+    const splash = (at, many) => { for (let k = 0; k < many; k++) drops.push({ x: at + (Math.random() - .5) * 8, y: wall - 10, vx: (Math.random() - .5) * 1.6, vy: -.6 - Math.random() * 1.5 }) }
+    if (fin.n === 4 || fin.n === 7) splash(x + long * .08, 9)
+    if (fin.n === 25 || fin.n === 28 || fin.n === 31) splash(x + long * .93, 9)
+    drops = drops.filter((d) => { d.x += d.vx; d.y += d.vy; d.vy += .13; return d.y < wall - 9 })
+  }
+  let drops = []
+
   function rooftop() { // guess who climbed up
     if (!roof) return
     dot(g, roof.x + 1, roof.y + 26, 14, 1, look.dark)
@@ -253,6 +286,7 @@ export function city(canvas, mode) {
       }
       const q = (y * 37 + (tick >> 3) * 5) % W; if (q > W * .42) dot(g, q, y, 6, 1, look.far)
     }
+    dolphin(); for (const d of drops) dot(g, d.x, d.y, 1, 1, '#d9f1ff')
     for (const w of windows) if (inView(w.x)) dot(g, w.x, w.y, w.w, w.h, w.on ? w.col : look.off)
     drawMine(); rooftop()
     for (const [x, pair, col] of folk) if (inView(x)) {
@@ -271,7 +305,7 @@ export function city(canvas, mode) {
   }
 
   function step() { // wheels move every beat, everything else every other
-    beat++; drive()
+    beat++; drive(); swim()
     if (beat & 1) return frame()
     tick++; if (say && tick > say.until) say = null
     for (const c of cars) { c.x += c.v; if (c.x > W) c.x = c.from; if (c.x < c.from) c.x = W }
@@ -285,6 +319,7 @@ export function city(canvas, mode) {
     const r = canvas.getBoundingClientRect(), x = ((e.clientX - r.left) / px + (mode === 'dawn' ? Math.round(cam) : 0) + W) % W, y = (e.clientY - r.top) / px
     const hit = traffic.findLast((v) => x > v.x - 2 && x < v.x + WIDE[v.k] + 2 && y < LANE()[v.lane] + 2 && y > LANE()[v.lane] - TALL[v.k] - 2)
     if (f1 && Math.abs(x - f1.x - 20) < 26 && y > H - 32) { f1.push = beat + 60; say = { t: 'forza!!', x: () => f1.x + 6, y: H - 45, until: tick + 22 } }
+    else if (mode === 'dusk' && y > horizon - 4 && y < wall && x > W * .44) { if (fin.n > LEAP) { const long = W > 220 ? 58 : 40; fin = { n: 0, x: Math.max(W * .43, Math.min(W - long - 4, x - long / 2)) } } }
     else if (hit) honk(hit, 'horn ok please', 26)
     else if (fly && y > road && fly.n > RUN + AIR + 20) fly.n = 0
     else if (roof && x > roof.x - 2 && x < roof.x + 20 && y > roof.y - 2 && y < roof.y + 27) hey = tick + 34
