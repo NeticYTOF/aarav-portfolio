@@ -369,3 +369,11 @@
     animation-duration: .001ms;
   }
 }
+/* ── readable cards, round window buttons ──────────────────────────────────
+ * The desktop's dark label plate sat behind dark text on these cards, and the
+ * 44px touch height stretched 15px wide buttons into slivers. */
+@media (max-width: 760px) {
+  .is-phone-os .icon .icon__label { background: none; text-shadow: none; }
+  .is-phone-os .win__lights { gap: .5rem; }
+  .is-phone-os .win__lights .win__light { width: 44px; height: 44px; flex: none; }
+}

@@ -4,293 +4,173 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>aarav singh</title>
-<meta name="description" content="aarav singh. developer and photographer. ai tooling, autonomous agents, and hardware that beeps at you." />
-<meta name="theme-color" content="#1f2be0" />
+<meta name="description" content="aarav, 14, mumbai. i make software, mostly for the terminal: janem, orry, indev, ting, ratata and spectrum." />
+<meta name="theme-color" content="#17153f" />
 <link rel="icon" href="./pfp.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible+Next:wght@400;700&family=Grandstander:wght@700;900&display=swap" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Jersey+10&display=swap" />
 <link rel="stylesheet" href="./css/home.css" />
 </head>
 <body>
 <a class="skip" href="#work">skip to the projects</a>
 
-<header class="bar">
-  <a class="me" href="#top"><img src="./pfp.jpg" alt="" width="36" height="36" />aarav</a>
-  <nav aria-label="sections">
-    <a href="#work">work</a>
-    <a href="#about">about</a>
-    <a href="#shots">camera</a>
-    <a href="#now">now</a>
-    <a href="#demos">worlds</a>
-  </nav>
-  <p class="clock">it's <time id="clock">late</time> in mumbai</p>
+<header class="top">
+  <canvas id="dusk" aria-hidden="true"></canvas>
+  <div class="hello">
+    <img src="./pfp.jpg" alt="aarav in a straw hat and pixel sunglasses" width="112" height="112" />
+    <h1>i'm aarav</h1>
+    <p>i'm 14, i live in mumbai, and i make software. mostly for the terminal, mostly in rust, mostly way too late at night.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF">github</a><a href="https://instagram.com/neticyt3">instagram</a><a href="/site-v4/">ten websites i made up</a></p>
+  </div>
 </header>
+<p class="clock" aria-hidden="true"><span id="clock">6:45 pm</span></p>
+<button type="button" id="dangle" aria-label="back to the top"><span></span><canvas></canvas></button>
 
-<main id="top">
+<main id="work">
+<section class="proj big" data-world="pond" aria-labelledby="janem-h">
+  <div class="say">
+    <h2 id="janem-h">janem</h2>
+    <p>discord in a terminal: servers, dms, threads, reactions, images, search. everything moving in there is drawn with text characters.</p>
+    <p>i started it on 20 december 2026 and it's about 50,000 lines of rust. it's early, and voice is still off by default.</p>
+    <p>discord doesn't allow third party clients, so using it on your account is your own risk.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF/janem">janem on github</a></p>
+  </div>
+  <div class="media">
+    <video id="screen" muted loop playsinline preload="none" poster="./img/janem/tour.webp" width="1500" height="800" aria-label="a recording of janem: changing channels, opening the command list, typing a message and changing theme"></video>
+    <p class="under"><span id="caption">a quick look around, on made-up messages</span><button class="pause" type="button" id="pause">pause</button></p>
+    <p id="looks-h" class="under">it has twelve themes. click one to see it move.</p>
+    <ul id="looks" aria-labelledby="looks-h">
+      <li><button type="button" data-look="koi" aria-pressed="false"><img src="./img/janem/koi-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>koi</span></button></li>
+      <li><button type="button" data-look="creme" aria-pressed="false"><img src="./img/janem/creme-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>creme</span></button></li>
+      <li><button type="button" data-look="lagoon" aria-pressed="false"><img src="./img/janem/lagoon-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>lagoon</span></button></li>
+      <li><button type="button" data-look="sakura" aria-pressed="false"><img src="./img/janem/sakura-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>sakura</span></button></li>
+      <li><button type="button" data-look="kintsugi" aria-pressed="false"><img src="./img/janem/kintsugi-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>kintsugi</span></button></li>
+      <li><button type="button" data-look="porcelain" aria-pressed="false"><img src="./img/janem/porcelain-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>porcelain</span></button></li>
+      <li><button type="button" data-look="aurora" aria-pressed="false"><img src="./img/janem/aurora-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>aurora</span></button></li>
+      <li><button type="button" data-look="matcha" aria-pressed="false"><img src="./img/janem/matcha-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>matcha</span></button></li>
+      <li><button type="button" data-look="tide" aria-pressed="false"><img src="./img/janem/tide-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>tide</span></button></li>
+      <li><button type="button" data-look="dusk" aria-pressed="false"><img src="./img/janem/dusk-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>dusk</span></button></li>
+      <li><button type="button" data-look="rain" aria-pressed="false"><img src="./img/janem/rain-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>rain</span></button></li>
+      <li><button type="button" data-look="marble" aria-pressed="false"><img src="./img/janem/marble-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>marble</span></button></li>
+    </ul>
+  </div>
+  <p class="feed">poke the water to feed them.</p>
+</section>
 
-<section class="hero">
-  <h1 class="sr">hi, i'm aarav singh. developer and photographer.</h1>
-  <canvas id="lcd" aria-hidden="true"></canvas>
-  <div class="hero-foot">
-    <p class="hello">i build things that probably shouldn't work at 14. mostly ai tooling, autonomous agents, and hardware that beeps at you. also a photographer with a canon eos 750d 🍌</p>
-    <form class="knobs" id="lcd-form">
-      <label>write on my screen
-        <input id="lcd-text" type="text" maxlength="60" autocomplete="off" placeholder="go on, anything" />
-      </label>
-      <label>contrast
-        <input id="lcd-contrast" type="range" min="10" max="100" value="82" />
-      </label>
-    </form>
-    <p class="leclerc"><span>f1</span><b>charles leclerc</b></p>
+<section class="proj flip" data-world="mine" aria-labelledby="orry-h">
+  <div class="say">
+    <h2 id="orry-h">orry</h2>
+    <p>a slack bot that answers questions for hack club's loadout programme. one model decides whether a message is even a question, a second one answers using only the docs, and anything it can't trace back to them doesn't get sent.</p>
+    <p>typescript, around 100,000 lines. built with <a href="https://github.com/jeremy341">jeremy341</a>.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF/orry">orry on github</a></p>
+  </div>
+  <div class="media">
+    <div class="orry"><img src="./img/work/orry.webp" alt="orry's avatar, a mole in a yellow miner's hat coming out of the ground" width="480" height="480" loading="lazy" decoding="async" />
+    <blockquote>"I'm Orry the ore Maulwürf, a cheerful mine-mole who loves ore, tiny tools, and helping folks get things working. And yes, I'm very fond of my stash."</blockquote></div>
   </div>
 </section>
 
-<div class="ticker" aria-hidden="true"><div id="ticker"><span>baku: 4 poles</span><span>still no win</span><span>i am stupid. i am stupid.</span><span>750d</span><span>rtx 4050m</span><span>ferrari red</span><span>nets</span><span>14</span><span>f1</span><span>🍌</span><span>luffy</span><span>patrick jane</span><span>typewriter at 2am</span><span>baku: 4 poles</span><span>still no win</span><span>i am stupid. i am stupid.</span><span>750d</span><span>rtx 4050m</span><span>ferrari red</span><span>nets</span><span>14</span><span>f1</span><span>🍌</span><span>luffy</span><span>patrick jane</span><span>typewriter at 2am</span></div></div>
+<div class="tracks"><canvas id="train" aria-hidden="true"></canvas></div>
 
-<section class="tally">
-  <p>so far i've shipped <b>20 repos</b> <small>(13 public, 7 private)</small>, pushed <b>1,389 commits</b> <small>across everything</small>, used <b>4 languages</b> <small>(ts, js, c++, c#)</small> and actually finished <b>5 things</b> <small>out of a lot that were not.</small></p>
+<section class="proj" data-world="road" aria-labelledby="indev-h">
+  <div class="say">
+    <h2 id="indev-h">indev</h2>
+    <p>plans long drives in an electric car across india. it works out where to stop, how long to charge and what you'll have left when you get there, using live charger status.</p>
+    <p>if it can't find a route it trusts, it says so instead of guessing.</p>
+    <p class="links"><a href="https://indeev.vercel.app">plan a trip</a><a href="https://github.com/NeticYTOF/IndEV">indev on github</a></p>
+  </div>
+  <div class="media">
+    <a class="shot" href="./img/work/indev.webp"><img src="./img/work/indev.webp" alt="indev showing bengaluru to hyderabad with one charging stop" width="1920" height="1200" loading="lazy" decoding="async" /></a>
+  </div>
+  <div class="drive"><p><span>bengaluru</span><span id="km">0 km</span><span>hyderabad</span></p></div>
 </section>
 
-<section id="work" class="work" aria-labelledby="work-h">
-  <header class="head"><h2 id="work-h">things i've built</h2><p>seven of them. you can poke every one.</p></header>
-
-  <article class="proj juliet">
-    <div class="say">
-      <h3>OpenJuliet</h3>
-      <p class="what">a coding agent that does the whole job on your own laptop</p>
-      <p>it runs on your machine. no cloud, no account, nothing phoned home. it reads the repo, plans a change, edits the files, runs the tests, looks at what broke, and then goes round again trying something else on its own. 429 tests passing across 20 files. i built it because i did not want my code sitting on somebody else's disk.</p>
-      <ul class="nums"><li><b>429</b> tests passing</li><li><b>27</b> commits</li><li><b>1.1MB</b> typescript</li></ul>
-      <p class="with">ai agent, 2026. typescript, electron, react, sqlite.</p>
-    </div>
-    <div class="toy">
-      <canvas id="tests" role="img" aria-label="a grid of 429 squares, one per test"></canvas>
-      <div class="ctl"><button type="button" id="tests-go">break something</button><p id="tests-say" role="status">all 429 passing. for now.</p></div>
-    </div>
-  </article>
-
-  <article class="proj proxy">
-    <div class="say">
-      <h3>the free model proxy</h3>
-      <p class="what">a frontier model, free, behind anything that already talks openai</p>
-      <p>anything that speaks the openai protocol can be pointed at a frontier model instead, as long as you let it find a different base url somewhere else. it works. then it has to stay up, which is where i actually lost the time, because nobody is paying for the tokens and the traffic still shows up anyway.</p>
-      <ul class="nums"><li><b>55</b> commits</li><li><b>1.4MB</b> javascript</li><li><b>MIT</b> licensed</li></ul>
-      <p class="with">infrastructure, 2026. javascript, api, cloudflare.</p>
-    </div>
-    <div class="toy">
-      <pre id="swap" class="code" data-on="0"><code>client = OpenAI(
-  <mark>base_url="<span id="swap-url">the expensive one</span>"</mark>
-)
-
-client.chat("hi")</code></pre>
-      <div class="ctl"><button type="button" id="swap-go" aria-pressed="false">change one line</button><p id="swap-say" role="status">that'll be some money please.</p></div>
-    </div>
-  </article>
-
-  <article class="proj gate">
-    <div class="say">
-      <h3>the multi-region gateway</h3>
-      <p class="what">three relay transports, each one breaks differently</p>
-      <p>ai traffic goes out across three transports, and they fail in different ways on purpose. it tracks budget per request, pins every session to a stable address so a client keeps the same one between calls, and ships an admin console that tells you what every call cost.</p>
-      <ul class="nums"><li><b>3</b> independent transports</li><li><b>31</b> commits</li><li><b>0</b> single points of failure</li></ul>
-      <p class="with">infrastructure, 2026. javascript, cloudflare, failover.</p>
-    </div>
-    <div class="toy">
-      <div class="pipes"><canvas id="pipes" role="img" aria-label="three pipes carrying requests from left to right"></canvas>
-        <div class="relays"><button type="button" aria-pressed="false">cut relay 1</button><button type="button" aria-pressed="false">cut relay 2</button><button type="button" aria-pressed="false">cut relay 3</button></div>
-      </div>
-      <div class="ctl"><button type="button" id="pipes-go">send requests</button><p id="pipes-say" role="status">cut a relay, then send some.</p></div>
-    </div>
-  </article>
-
-  <article class="proj door">
-    <div class="say">
-      <h3>the security terminal</h3>
-      <p class="what">an rfid door terminal on a breadboard</p>
-      <p>an arduino and a door. the rfid reader scans a card, a 4x4 keypad takes the code, a 16x2 lcd says what is going on, a servo swings the door, and a buzzer with two leds covers the cases where it should stay shut. card data sits in a hand-computed byte map in eeprom, so a power cut does not wipe the cards you already added to it. designed and simulated in Breadboard. roughly seven and a half hours.</p>
-      <ul class="nums"><li><b>952</b> lines of c++</li><li><b>17</b> firmware states</li><li><b>7.5h</b> to build</li></ul>
-      <p class="with">hardware, 2026. c++, arduino, rfid, embedded.</p>
-    </div>
-    <div class="toy rig">
-      <div class="unit">
-        <canvas id="door-lcd" aria-hidden="true"></canvas>
-        <div class="leds" aria-hidden="true"><i class="bad"></i><i class="ok"></i></div>
-        <div class="pad" role="group" aria-label="keypad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="A" class=r>A</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="B" class=r>B</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><button type="button" data-k="C" class=r>C</button><button type="button" data-k="*" class=r>*</button><button type="button" data-k="0">0</button><button type="button" data-k="#" class=r>#</button><button type="button" data-k="D" class=r>D</button></div>
-      </div>
-      <div class="exit">
-        <div class="frame" aria-hidden="true"><span>🍌</span><div class="leaf"><b>keep<br />out</b><i></i></div></div>
-        <button type="button" id="scan">scan the card</button>
-      </div>
-      <p id="door-say" class="hint" role="status">scan the card first. the code is 1616.</p>
-    </div>
-  </article>
-
-  <div class="trio">
-    <article class="small pixfer">
-      <h3>Pixfer</h3>
-      <p class="what">a file goes across a room by being flashed at a camera</p>
-      <div class="toy">
-        <div class="beam"><canvas id="px-tx" width="160" height="160" role="img" aria-label="the sending screen"></canvas><output id="px-rx" aria-live="polite">nothing yet</output></div>
-        <form id="px-form" class="ctl"><label class="sr" for="px-in">word to send</label><input id="px-in" type="text" maxlength="10" value="banana" autocomplete="off" /><button>flash it</button></form>
-        <p class="hint">that one's real. the text comes from reading the pixels back, nothing else gets passed over.</p>
-      </div>
-      <p>the screen flashes. a camera on the other machine reads it off the pixels. the file comes out. that is it. no network, no cable, nothing to pair, just light in a room going from one screen to one camera across whatever distance you like, and it still works. it is the weirdest thing on the account and the one i explain most.</p>
-      <ul class="nums"><li><b>0</b> network involved</li><li><b>2</b> devices needed</li></ul>
-      <p class="with">weird, 2026. optical, encoding, camera.</p>
-    </article>
-    <article class="small lyrics">
-      <h3>LCD Lyrics Visualiser</h3>
-      <p class="what">lyrics on a character lcd, synced to whatever is playing</p>
-      <div class="toy">
-        <canvas id="ly-lcd" aria-hidden="true"></canvas>
-        <div class="four" id="ly-leds" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-        <div class="ctl"><button type="button" id="ly-go">play my hit single</button></div>
-      </div>
-      <p>186 lines of design doc plus a firmware sketch. it drives a parallel HD44780 display and four leds over a serial protocol at 115200 baud. the write-up is finished. the build is not, and i am not going to pretend otherwise.</p>
-      <ul class="nums"><li><b>186</b> lines designed</li><li><b>4</b> leds driven</li></ul>
-      <p class="with">hardware, 2026. embedded, display.</p>
-    </article>
-    <article class="small weather">
-      <h3>the weather station</h3>
-      <p class="what">the first thing i finished and got excited about</p>
-      <div class="toy">
-        <p class="yy">its a portable weather station what can i say <span id="yy">yyyyyy</span></p>
-        <div class="ctl"><button type="button" id="yy-go">say more</button></div>
-      </div>
-      <p>zero commits, because i made the repo and then went off and learned way more building the security terminal instead, which was a whole other thing. it stays here so the year has a starting point.</p>
-      <ul class="nums"><li><b>1st</b> thing i finished</li><li><b>june</b> 2026</li></ul>
-      <p class="with">where it started. sensors, embedded.</p>
-    </article>
+<section class="proj flip" data-world="sound" aria-labelledby="ting-h">
+  <div class="say">
+    <h2 id="ting-h">ting</h2>
+    <p>a music player for the terminal. it plays your own files and searches youtube music, shows lyrics, and takes its colours from the album cover.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF/ting">ting on github</a><button type="button" id="ting">hear a ting</button></p>
+  </div>
+  <div class="media">
+    <a class="shot" href="./img/work/ting.webp"><img src="./img/work/ting.webp" alt="ting's home screen, its name drawn in large dots" width="1204" height="686" loading="lazy" decoding="async" /></a>
   </div>
 </section>
 
-<section class="secret" id="hidden" aria-labelledby="secret-h">
-  <header class="head"><h2 id="secret-h">the ones i don't put on github</h2><p>they're private, so you get what they do and not what they're called.</p></header>
-  <dl>
-    <div><dt>a local-first coding agent</dt><dd>plans, edits, runs and repairs itself against failing tests, entirely on my own machine. it is the project that taught me how agents should actually be structured.</dd></div>
-    <div><dt>a budget-tracked anonymous network proxy</dt><dd>an infrastructure proxy that keeps a ledger of what every request has cost, pins sessions to a stable address, and ships with an admin ui and telemetry. private because the interesting parts are operational.</dd></div>
-    <div><dt>a text-to-cad pipeline</dt><dd>you type what you want and it tries to model it. took an existing open-source pipeline and rebuilt most of it end to end: the prompt handling, the geometry step, the whole render path. private because the interesting parts are the parts i rewrote.</dd></div>
-    <div><dt>a point of sale that works offline</dt><dd>built after deciding the shop my family runs should not depend on someone else's uptime. no cloud, no account, no monthly fee.</dd></div>
-    <div><dt>a customer feedback pipeline</dt><dd>turns raw customer messages into a summary, a set of patterns, and a list of things worth fixing. saved a lot of reading.</dd></div>
-  </dl>
-</section>
-
-<section class="about" id="about" aria-labelledby="about-h">
-  <div class="story">
-    <h2 id="about-h">about me</h2>
-    <p class="lead">i'm aarav. i'm 14. i teach myself things at 2am and then i go to school and pretend i slept.</p>
-    <p>i got into software because i wanted to automate things and then never stopped. i've shipped ai agents, api gateways, a c++ terminal that controls a door with an rfid reader, and one project that sends files across a room using nothing but light.</p>
-    <p>the honest version is that i'm mostly self taught. github taught me more than any tutorial did. reading code somebody better than me wrote is the fastest way to learn. i don't have a degree yet. i've got a github with real things in it, which i think counts for something.</p>
-    <p>when i'm not coding i'm shooting on a 750d, watching f1 for the leclerc story, or writing long messages to friends at midnight about things i can't say out loud.</p>
+<section class="proj" data-world="garden" aria-labelledby="spectrum-h">
+  <div class="say">
+    <h2 id="spectrum-h">spectrum</h2>
+    <p>draws whatever your computer is playing, in five modes. in the last one the lyrics grow into a garden, which is a port of ridit's ascii garden.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF/Spectrum">spectrum on github</a></p>
   </div>
-  <aside class="pass" aria-label="the basics">
-    <div class="card" id="card">
-      <div class="who"><img src="./pfp.jpg" alt="aarav in a straw hat and pixel sunglasses" width="120" height="120" /><p>aarav singh<span>NeticYTOF</span></p></div>
-      <dl>
-        <div><dt>age</dt><dd>14</dd></div>
-        <div><dt>lives in</dt><dd>mumbai, india</dd></div>
-        <div><dt>camera</dt><dd>canon eos 750d</dd></div>
-        <div><dt>rig</dt><dd>acer nitro v15, ryzen 7 7735hs, rtx 4050m, 16gb ddr5</dd></div>
-      </dl>
-    </div>
-  </aside>
-</section>
-
-<section class="race" aria-labelledby="race-h">
-  <header class="head"><h2 id="race-h">what i actually use</h2><p>go is trying its best.</p></header>
-  <ol id="race">
-        <li style="--p:97"><b>HTML/CSS</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>97</em></li>
-        <li style="--p:91"><b>JavaScript</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>91</em></li>
-        <li style="--p:74"><b>TypeScript</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>74</em></li>
-        <li style="--p:61"><b>C#</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>61</em></li>
-        <li style="--p:44"><b>C++</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>44</em></li>
-        <li style="--p:12"><b>Python</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>12</em></li>
-        <li style="--p:7"><b>Go</b><span class="lane"><i><svg viewBox="0 0 64 28" aria-hidden="true"><path d="M2 5h7v18H2zM55 3h6v22h-6z"/><path d="M8 11h14l5-4h12l6 4h12v6H45l-6 4H27l-5-4H8z"/><path class="tyre" d="M13 1h10v6H13zM13 21h10v6H13zM43 2h8v5h-8zM43 21h8v5h-8z"/><circle class="tyre" cx="32" cy="14" r="3.4"/></svg></i></span><em>7</em></li>
-  </ol>
-</section>
-
-<section class="year" id="timeline" aria-labelledby="year-h">
-  <h2 id="year-h">2026 so far</h2>
-  <ol>
-    <li><b>june</b><h3>the portable weather station</h3><p>first thing i finished. zero commits, but it is where the year started.</p></li>
-    <li><b>july</b><h3>OpenJuliet, and the security terminal</h3><p>the terminal taught me that hardware does not care about your stack.</p></li>
-    <li><b>august</b><h3>a 3D answer engine</h3><p>started reading other people's code seriously instead of guessing at apis.</p></li>
-    <li><b>september</b><h3>the gateway, Pixfer, and the lyrics visualiser</h3><p>Pixfer is still the weirdest thing i have ever built.</p></li>
-  </ol>
-</section>
-
-<section class="cam" id="shots" aria-labelledby="cam-h">
-  <div class="finder" id="finder">
-    <div class="scene" aria-hidden="true">
-      <svg viewBox="0 0 400 260"><path d="M96 70c10 92 92 148 196 118 12-4 20-14 16-24-3-8-12-9-22-7-70 12-128-22-152-92-3-10-2-22-10-26-12-6-30 10-28 31z" fill="#ffd21f"/><path d="M106 74c18 82 90 124 186 100" fill="none" stroke="#d99a00" stroke-width="5" stroke-linecap="round"/><path d="M96 58l4-24 16-2 8 12z" fill="#5b3a10"/><path d="M294 164l16 0 0 18-12 4z" fill="#5b3a10"/><g transform="rotate(36 170 130)"><path d="M112 112h118v10h-6v10h-8v8h-32v-8h-8v-10h-12v10h-8v8h-28v-8h-8v-10h-8z" fill="#000"/><path d="M130 118h8v7h8v7h-8v-7h-8zM186 118h8v7h8v7h-8v-7h-8z" fill="#fff"/></g></svg>
-    </div>
-    <div class="af" id="af" aria-hidden="true"></div>
-    <p class="meter"><span>1/60</span><span>f1.8</span><span>iso 1600</span><span id="left">[180]</span></p>
-  </div>
-  <div class="camsay">
-    <h2 id="cam-h">the camera</h2>
-    <p>same camera every time, held badly, in whatever light was going. the specs are the specs. the reason it matters is that it goes out with me either way.</p>
-    <dl>
-      <div><dt>body</dt><dd>Canon EOS 750D</dd></div>
-      <div><dt>sensor</dt><dd>24.2MP APS-C, 3.71µm</dd></div>
-      <div><dt>iso</dt><dd>100 to 12800 (H: 25600)</dd></div>
-      <div><dt>shutter</dt><dd>1/4000 to 30s, plus bulb</dd></div>
-      <div><dt>af</dt><dd>19-point, all cross-type</dd></div>
-      <div><dt>burst</dt><dd>5.0fps, 180 JPEG</dd></div>
-    </dl>
-    <button type="button" id="shoot">take a photo</button>
+  <div class="media">
+    <a class="shot" href="./img/work/spectrum.webp"><img src="./img/work/spectrum.webp" alt="spectrum's garden mode, large lyrics with red and yellow flowers growing out of the letters" width="1791" height="759" loading="lazy" decoding="async" /></a>
   </div>
 </section>
 
-<section class="now" id="now" aria-labelledby="now-h">
-  <h2 id="now-h">right now</h2>
-  <dl class="chat">
-    <dt>what are you building</dt><dd>an agent that doesn't need the cloud to think</dd>
-    <dt>learning anything?</dt><dd>go properly, and shader maths that doesn't make my laptop fan spin up</dd>
-    <dt>obsessed with</dt><dd>four poles at baku. still zero wins. it means everything now.</dd>
-    <dt>who are you looking for</dt><dd>people who build things at 1am and don't explain what they made</dd>
-  </dl>
+<section class="proj" data-world="hollow" aria-labelledby="ratata-h">
+  <div class="say">
+    <h2 id="ratata-h">ratata</h2>
+    <p>paste a link, get the file. it knows 18 services, downloads in several pieces at once, and carries on if it gets cut off. ting uses it to fetch songs.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF/Ratata">ratata on github</a></p>
+    <p class="hint">gojo does the pulling. poke anywhere and he fires a hollow purple at it.</p>
+  </div>
+  <div class="media">
+    <a class="shot" href="./img/work/ratata.webp"><img src="./img/work/ratata.webp" alt="ratata with a youtube link pasted in, ready to download" width="1177" height="330" loading="lazy" decoding="async" /></a>
+  </div>
 </section>
 
-<section class="notes" aria-labelledby="notes-h">
-  <header class="head"><h2 id="notes-h">stuff in my head</h2><p>drag them around if you want. it won't help.</p></header>
-  <ul id="notes">
-      <li>charles leclerc has four poles at baku and zero wins. i think about this more than is normal.</li>
-      <li>i know more about the mentalist than anyone i have met in person.</li>
-      <li>i use a pen name that sounds like a net and i am not sorry about it.</li>
-      <li>if you ever need anything i'm here always we're friends we protect each other.</li>
-      <li>my love life is not the depressing part. everyone always asks about the wrong thing.</li>
-      <li>i have friends. i just also have a void. both things are true.</li>
-      <li>one piece is genuinely one of the greatest motivators of all time.</li>
-      <li>i shoot on a 750d because i like the weight of it more than the megapixels.</li>
-      <li>i build things that probably should not work yet.</li>
-      <li>someone should make me sleep.</li>
-  </ul>
+<section class="proj flip" data-world="clouds" aria-labelledby="ten-h">
+  <div class="say">
+    <h2 id="ten-h">ten websites</h2>
+    <p>i also made up ten businesses and gave each one a full website, trying to make no two look related.</p>
+    <p class="links"><a href="/site-v4/">see all ten</a></p>
+  </div>
+  <a class="media strip" href="/site-v4/" tabindex="-1" aria-hidden="true"><img src="./img/worlds/soluna-house.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/moss-and-form.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/neon-noodle-club.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/tide.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/paper-moon-press.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/vanta-cycleworks.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/pomelo-studios.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/orbital-common.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/miel-market.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/aerie-radio.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></a>
 </section>
 
-<section class="demos" id="demos" aria-labelledby="demos-h">
-  <header class="head"><h2 id="demos-h">ten worlds</h2><p>ten businesses i made up. every one is a complete website with its own type, colours and motion, and none of them share a template. they're also apps on a small operating system where you can drag the windows around.</p><a class="btn" href="/site-v4/">open the desktop</a></header>
-  <ol>
-      <li><a href="/site-v4/worlds/soluna-house/"><img src="./img/worlds/soluna-house.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Soluna House</b><span>boutique coastal hotel</span></a></li>
-      <li><a href="/site-v4/worlds/moss-and-form/"><img src="./img/worlds/moss-and-form.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Moss &amp; Form</b><span>botanical architecture studio</span></a></li>
-      <li><a href="/site-v4/worlds/neon-noodle-club/"><img src="./img/worlds/neon-noodle-club.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Neon Noodle Club</b><span>late-night ramen and listening bar</span></a></li>
-      <li><a href="/site-v4/worlds/tide/"><img src="./img/worlds/tide.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Tide / Tide</b><span>surf school and ocean club</span></a></li>
-      <li><a href="/site-v4/worlds/paper-moon-press/"><img src="./img/worlds/paper-moon-press.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Paper Moon Press</b><span>independent publishing</span></a></li>
-      <li><a href="/site-v4/worlds/vanta-cycleworks/"><img src="./img/worlds/vanta-cycleworks.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Vanta Cycleworks</b><span>boutique bicycle workshop</span></a></li>
-      <li><a href="/site-v4/worlds/pomelo-studios/"><img src="./img/worlds/pomelo-studios.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Pomelo Studios</b><span>ceramics and home objects</span></a></li>
-      <li><a href="/site-v4/worlds/orbital-common/"><img src="./img/worlds/orbital-common.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Orbital Common</b><span>creative technology research</span></a></li>
-      <li><a href="/site-v4/worlds/miel-market/"><img src="./img/worlds/miel-market.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Miel Market</b><span>neighbourhood grocery</span></a></li>
-      <li><a href="/site-v4/worlds/aerie-radio/"><img src="./img/worlds/aerie-radio.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><b>Aerie Radio</b><span>independent internet radio</span></a></li>
-  </ol>
+<section class="proj" data-world="ninenine" aria-labelledby="also-h">
+  <div class="say">
+    <h2 id="also-h">also</h2>
+    <ul class="small-list">
+      <li><h3><a href="https://github.com/NeticYTOF/OpenJuliet">openjuliet</a></h3><p>a coding agent that runs on your own laptop. it reads the repo, edits, runs the tests and tries again.</p></li>
+      <li><h3><a href="https://github.com/NeticYTOF/netic-cybersecurity-terminal">the security terminal</a></h3><p>an arduino door lock with an rfid reader, a keypad, a little lcd and a servo. designed and simulated in breadboard.</p></li>
+      <li><h3><a href="https://github.com/NeticYTOF/gateway">an ai gateway</a></h3><p>sends model traffic through cloudflare over three different relays, so one going down doesn't matter.</p></li>
+      <li><h3>private ones</h3><p>an offline till for my family's shop, a text to cad pipeline, and something that turns piles of customer messages into a list of things to fix.</p></li>
+    </ul>
+    <p class="hint">the nine-nine are guarding the door lock. poke one of them, or poke the building and get all of them.</p>
+  </div>
 </section>
 
-<section class="end" id="contact">
-  <h2><a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">let's build something</a></h2>
-  <p class="links"><a href="https://github.com/NeticYTOF" target="_blank" rel="noopener">github</a><a href="https://instagram.com/neticyt3" target="_blank" rel="noopener">instagram</a><a href="/site-v4/">the ten worlds desktop</a></p>
-  <footer><p>built by hand, mostly at 2am. no templates. no page builder. 21kb of js. 🍌</p></footer>
+<section class="proj words" data-world="grandline" id="about" aria-labelledby="about-h">
+  <figure class="poster">
+    <b>WANTED</b>
+    <img src="./pfp.jpg" alt="aarav in a straw hat and pixel sunglasses" width="320" height="320" loading="lazy" decoding="async" />
+    <i>dead or alive</i>
+    <strong>AARAV</strong>
+    <em>฿ 2,141,000</em>
+    <figcaption>a thousand berries for every commit on this page</figcaption>
+  </figure>
+  <div>
+    <h2 id="about-h">me</h2>
+    <p>i got into software because i wanted to automate things and then never stopped. i'm mostly self taught, and reading code by people better than me did more than any tutorial.</p>
+    <p>one piece is genuinely one of the greatest motivators of all time. a kid in a straw hat says he'll be king of the pirates, everyone laughs, and he just keeps going.</p>
+    <p>when i'm not doing this i take photos on a canon 750d. i like the weight of it more than the megapixels. right now i'm learning go properly, and shader maths that doesn't make my laptop fan spin up.</p>
+    <p class="hint">poke the sea anywhere and he'll punch it. he wants the meat.</p>
+  </div>
 </section>
+
 
 </main>
+
+<footer id="contact">
+  <div class="bye">
+    <h2>it's morning</h2>
+    <p>someone should make me sleep. until then i'm looking for people who build things at 1am and don't explain what they made.</p>
+    <p class="links"><a href="https://github.com/NeticYTOF">github</a><a href="https://instagram.com/neticyt3">instagram</a></p>
+  </div>
+  <canvas id="dawn" aria-hidden="true"></canvas>
+</footer>
 <script type="module" src="./js/home.js"></script>
 </body>
 </html>

@@ -460,3 +460,24 @@
   .icon.is-open::after { background: Highlight; }
   .note { border-color: CanvasText; background: Canvas; color: CanvasText; }
 }
+/* The window layer fills the desktop. wm.js measures it to size and clamp
+   windows; without a height every window opened as a 160px sliver. Clicks fall
+   through to the icons, and wm.js turns pointer events back on per window. */
+.os-windows { position: absolute; inset: 0; pointer-events: none; }
+
+/* double-clicking an icon opens it; it should not select the text around it */
+.os { -webkit-user-select: none; user-select: none; }
+.os :is(input, textarea) { -webkit-user-select: text; user-select: text; }
+
+/* header + taskbar both fit on a desktop screen, and the note clears the corner button */
+@media (min-width: 761px) {
+  .os, .frame { min-height: calc(100dvh - 8.75rem); }
+  .frame .note { margin-left: 3.4rem; }
+}
+
+/* The taskbar has its own start button, so the floating one is a duplicate that
+   sat on top of it. Settings floats above the bar instead of over the clock. */
+@media (min-width: 761px) {
+  .os .startmenu-trigger { display: none; }
+  .thm-trigger.thm-float { bottom: 4.7rem; }
+}

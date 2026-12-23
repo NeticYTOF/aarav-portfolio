@@ -518,11 +518,14 @@
       return a11y;
     });
 
-    // 14. Mobile layout. Self-disables above 760px, so importing it costs
-    //     nothing on a desktop and the phone path is never missing.
+    // 14. Mobile layout. It takes over the window chrome as soon as it mounts
+    //     and only lets go when the width stops matching, so it must not be
+    //     mounted on a wide screen at all.
     await load('mobile layout', async () => {
       const m = await import('../js/os/mobile.js');
-      const handle = m.mount(ctx);
+      const phone = matchMedia(m.MOBILE_MQ);
+      phone.addEventListener('change', () => { if (phone.matches) m.mount(ctx); });
+      const handle = phone.matches ? m.mount(ctx) : { destroy() {} };
       ctx.handles.push(handle);
       return handle;
     });

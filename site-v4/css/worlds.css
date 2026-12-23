@@ -1,0 +1,67 @@
+/* The ten sites bring all the colour. This page stays out of the way. */
+* { box-sizing: border-box; margin: 0; }
+:root { --pad: clamp(1rem, 2.6vw, 2.5rem); }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 400 1.0625rem/1.5 Archivo, "Helvetica Neue", Arial, sans-serif; color: #000; background: #fff; }
+ol { list-style: none; padding: 0; }
+img { display: block; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid #0047ff; outline-offset: 3px; }
+h1, h2, h3 { font-weight: 600; letter-spacing: -.02em; line-height: 1.1; text-wrap: balance; }
+.skip { position: absolute; left: -99rem; background: #fff; padding: .6rem 1rem; z-index: 9; }
+.skip:focus { left: 0; top: 0; }
+
+header { padding: 1.1rem var(--pad); display: flex; justify-content: space-between; align-items: baseline; gap: .6rem 2.5rem; flex-wrap: wrap; }
+h1 { font-size: clamp(1.3rem, 2.1vw, 1.9rem); }
+nav { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; }
+
+/* ── ten slices ── */
+.strips { display: flex; height: calc(100svh - 5rem); min-height: 27rem; max-height: 62rem; }
+.strips li { flex: 1 1 0; min-width: 0; transition: flex-grow .55s cubic-bezier(.2, .8, .2, 1); }
+.strips li.open { flex-grow: 7; }
+.strips a { position: relative; display: block; height: 100%; overflow: hidden; background: var(--c); }
+.strips a:focus-visible { outline-offset: -5px; }
+/* fixed height and natural width, so opening a slice uncovers the site instead of rescaling it */
+.strips img { height: 100%; width: auto; max-width: none; aspect-ratio: 1; }
+.tab { position: absolute; left: 0; bottom: 0; writing-mode: vertical-rl; rotate: 180deg; background: #fff; padding: .8rem .35rem; font-weight: 600; font-stretch: 85%; line-height: 1.1; white-space: nowrap; transition: opacity .2s; }
+.cap { position: absolute; left: 0; bottom: 0; background: #fff; padding: .7rem 1rem .8rem; opacity: 0; transition: opacity .25s .15s; white-space: nowrap; }
+.cap b { display: block; font-weight: 600; font-size: 1.5rem; letter-spacing: -.02em; line-height: 1.2; }
+.open .tab { opacity: 0; }
+.open .cap { opacity: 1; }
+
+/* ── the list ── */
+.list { padding: clamp(4rem, 9vw, 8rem) var(--pad) 0; }
+h2 { font-size: clamp(1.8rem, 3.6vw, 3.1rem); max-width: 16em; }
+.list ol { margin-top: clamp(2rem, 4vw, 3.5rem); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(2.8rem, 5vw, 5rem) clamp(1.5rem, 4vw, 4rem); }
+.shot img { width: 100%; height: auto; }
+.list li > div { margin-top: 1rem; max-width: 34rem; }
+.list h3 { font-size: 1.5rem; }
+.list h3 a { text-decoration: none; }
+.list h3 a:hover { text-decoration: underline; }
+.trade { color: #595959; margin-bottom: .6rem; }
+.list p + p:last-child { margin-top: .6rem; }
+
+/* ── desktop ── */
+.desk { padding: clamp(5rem, 10vw, 9rem) var(--pad); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 2rem clamp(1.5rem, 5vw, 5rem); align-items: center; }
+.desk p { margin-top: 1.1rem; max-width: 30rem; }
+.btn { display: inline-block; background: #000; color: #fff; text-decoration: none; font-weight: 600; padding: .75rem 1.1rem; margin-right: .8rem; }
+.btn:hover { background: #0047ff; }
+.key { color: #595959; }
+kbd { font: inherit; border: 1px solid #8a8a8a; padding: 0 .4em; color: #000; }
+
+footer { padding: 2rem var(--pad) 3rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem clamp(1.5rem, 4vw, 4rem); border-top: 1px solid #000; }
+footer p { max-width: 34rem; }
+footer p + p { display: flex; flex-wrap: wrap; gap: .3rem 1.5rem; align-content: start; }
+
+@media (hover: none), (pointer: coarse) { .key { display: none; } }
+@media (max-width: 760px) {
+  /* slices lie down on a phone, and open downwards */
+  .strips { flex-direction: column; height: auto; max-height: none; min-height: 0; }
+  .strips li, .strips li.open { flex: none; height: 4.6rem; transition: height .45s cubic-bezier(.2, .8, .2, 1); }
+  .strips li.open { height: 17rem; }
+  .strips img { width: 100%; height: auto; }
+  .tab { writing-mode: horizontal-tb; rotate: none; padding: .3rem .6rem; }
+  .list ol, .desk, footer { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) { *, .strips li, .strips li.open { transition: none; } html { scroll-behavior: auto; } }

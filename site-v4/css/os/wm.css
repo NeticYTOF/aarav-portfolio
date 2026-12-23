@@ -596,3 +596,9 @@
   .win__light:focus-visible { outline: 3px solid Highlight; }
   .win__grip[data-edge]::after { opacity: .55 !important; }
 }
+
+/* ══ a world in a window ════════════════════════════════════════════════════
+ * The iframe fills the body. Without this it falls back to 300x150. */
+.app-host--world, .app-worldview { height: 100%; position: relative; }
+.app-worldview iframe { display: block; width: 100%; height: 100%; border: 0; }
+.app-worldview__status { position: absolute; left: 1rem; top: 1rem; margin: 0; }
