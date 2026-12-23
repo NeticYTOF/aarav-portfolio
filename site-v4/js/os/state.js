@@ -108,11 +108,20 @@ export function normaliseRect(rect = {}) {
  */
 export function clampRect(rect, bounds) {
   const r = normaliseRect(rect);
-  const width = Math.max(r.width, MIN_SIZE.width);
-  const height = Math.max(r.height, MIN_SIZE.height);
   if (!bounds || !Number.isFinite(bounds.width) || !Number.isFinite(bounds.height)) {
-    return { x: r.x, y: r.y, width, height };
+    return {
+      x: r.x,
+      y: r.y,
+      width: Math.max(r.width, MIN_SIZE.width),
+      height: Math.max(r.height, MIN_SIZE.height),
+    };
   }
+  // A rect is never smaller than the floor and never larger than the desktop it
+  // sits in. One remembered from a bigger viewport is shrunk to fit rather than
+  // left hanging past the edge, which is what a window that was open when the
+  // browser was resized needs.
+  const width = Math.max(MIN_SIZE.width, Math.min(r.width, Math.max(bounds.width, MIN_SIZE.width)));
+  const height = Math.max(MIN_SIZE.height, Math.min(r.height, Math.max(bounds.height, MIN_SIZE.height)));
   return {
     x: clamp(r.x, KEEP_VISIBLE - width, Math.max(bounds.width - KEEP_VISIBLE, 0)),
     y: clamp(r.y, 0, Math.max(bounds.height - KEEP_VISIBLE, 0)),
@@ -671,8 +680,14 @@ export function createStore(initial = {}) {
   /** Re-seat every window inside the current bounds. Called on resize. */
   function reflowToBounds(next) {
     setBounds(next);
+    const box = viewport;
+    const known = !!box && Number.isFinite(box.width) && Number.isFinite(box.height);
     for (const w of windows()) {
-      const rect = clampRect(w.rect, viewport);
+      // A maximised window IS the desktop, so it takes the desktop's new shape
+      // instead of being clamped into it and left at the size it had before.
+      const rect = w.maximized && known
+        ? { x: 0, y: 0, width: box.width, height: box.height }
+        : clampRect(w.rect, box);
       if (sameRect(rect, w.rect)) continue;
       write(Object.freeze({ ...registry.get(w.id), rect }), ['rect']);
     }

@@ -38,7 +38,7 @@
 //    Nothing mounts a window inside another window's body, so nesting is
 //    structurally impossible rather than merely discouraged.
 
-import { EVENTS, MIN_SIZE, KEEP_VISIBLE, clampRect } from './state.js';
+import { EVENTS, MIN_SIZE, KEEP_VISIBLE, clampRect, sameRect } from './state.js';
 
 // ── constants ────────────────────────────────────────────────────────────────
 
@@ -1324,7 +1324,27 @@ export function createWindowManager(ctx = {}) {
     try {
       store?.reflowToBounds?.(bounds());
     } catch { /* the sync below still re-seats the elements */ }
+    reseat();
     sync();
+  }
+
+  /**
+   * Put every window back inside its own app's floor and the desktop as it is
+   * now. The store only knows the floor every app shares, so a window written
+   * smaller than this app allows (a desktop restored from a smaller viewport, a
+   * window open when the browser changed size) would stay that small, and a
+   * maximised one would keep the shape of the old desktop.
+   */
+  function reseat() {
+    if (typeof store?.windows !== 'function' || typeof store?.updateWindow !== 'function') return;
+    const box = bounds();
+    for (const rec of store.windows() || []) {
+      const want = rec.state === 'maximized' || rec.maximized
+        ? { x: 0, y: 0, width: box.width, height: box.height }
+        : bounded(rec.rect, rec);
+      if (sameRect(want, rec.rect)) continue;
+      try { store.updateWindow(String(rec.id), { rect: want }); } catch { /* leave it where it is */ }
+    }
   }
 
   /** Re-seat every window when the desktop changes shape. */
