@@ -1,0 +1,369 @@
+/* ─────────────────────────────────────────────────────────────
+   base — tokens, reset, canvas, cursor, nav, loader
+   ───────────────────────────────────────────────────────────── */
+
+:root {
+  /* palette */
+  --bg:        #08080a;
+  --bg-2:      #0d0d11;
+  --bg-3:      #131318;
+  --line:      rgba(255, 255, 255, 0.09);
+  --line-2:    rgba(255, 255, 255, 0.16);
+  --fg:        #f2f2f4;
+  --fg-2:      #a8a8b0;
+  /* #6a6a74 failed WCAG AA against #08080a. #8b8b95 is the lightest grey that
+     clears 4.5:1 while still reading as tertiary. */
+  --fg-3:      #8b8b95;
+  --accent:    #ff4d2e;
+  --accent-2:  #7c5cff;
+  --leclerc:   #ff2800;
+  --banana:    #e0b3ff;   /* was #ffd426 — the yellow is gone */
+
+  /* type */
+  --sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  /* motion */
+  --ease-out:  cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  /* Round 55. Three curves were doing every job on the site, which is why the
+     motion read as one long gesture instead of a sequence. These are named for
+     what they are for, so each kind of movement gets its own character —
+     the way joshwcomeau.com uses 17 distinct curves. */
+  --ease-glide:  cubic-bezier(0.22, 1, 0.36, 1);   /* long travel, long settle */
+  --ease-exit:   cubic-bezier(0.55, 0, 1, 0.45);  /* leaving, accelerating away */
+  --ease-enter:  cubic-bezier(0.16, 1, 0.3, 1);   /* arriving, decisive then rest */
+  --ease-track:  cubic-bezier(0.33, 0, 0.15, 1);  /* following something */
+
+  /* layout */
+  --pad: clamp(1.25rem, 4vw, 4.5rem);
+  --maxw: 1680px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  background: var(--bg);
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--fg);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+body.is-loading { overflow: hidden; }
+
+body.cursor-heavy,
+body.cursor-heavy * { cursor: none !important; }
+
+/* selection */
+::selection { background: var(--accent); color: #fff; }
+
+/* ── the WebGL canvas ─────────────────────────────────────── */
+#gl {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+  display: block;
+  pointer-events: none;
+}
+
+/* ── film grain + vignette ────────────────────────────────── */
+#grain {
+  position: fixed;
+  /* -200% made this layer 25x the viewport, and the compositor had to blend
+     all of it over the WebGL canvas every frame. -4% is enough to hide the
+     seams when it jitters, and is roughly 60x cheaper to composite. */
+  inset: -4%;
+  z-index: 2;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: grain 0.7s steps(3) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0%   { transform: translate(0, 0); }
+  33%  { transform: translate(-1%, 1%); }
+  66%  { transform: translate(1%, -1%); }
+  100% { transform: translate(0, 0); }
+}
+
+#vignette {
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  /* Round 71. The radial half of this was a CSS vignette layered on top of the
+     shader's own — and back when it was written the shader's vignette was
+     inert (its domain never reached its falloff, fixed in round 65b). So the
+     corners were being darkened twice, by two mechanisms, one of which had
+     been dead for most of the project's life. The shader handles the falloff
+     properly now; only the top and bottom scrim is left, which is not a
+     vignette and is not done anywhere else. */
+  background:
+    linear-gradient(to bottom, rgba(8,8,10,0.5) 0%, transparent 18%, transparent 82%, rgba(8,8,10,0.6) 100%);
+}
+
+/* ── loader ───────────────────────────────────────────────── */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  /* the curtain lifts and is gone: accelerate away, do not linger */
+  transition: opacity 0.7s var(--ease-exit), visibility 0.7s;
+}
+#loader.done { opacity: 0; visibility: hidden; }
+
+.loader-inner { width: min(420px, 70vw); text-align: left; }
+
+.loader-name {
+  font-size: clamp(1.5rem, 4vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.25rem;
+  overflow: hidden;
+}
+
+.loader-bar {
+  height: 2px;
+  background: var(--line);
+  overflow: hidden;
+  border-radius: 2px;
+}
+.loader-bar span {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--banana));
+  transition: width 0.3s var(--ease-track);
+}
+
+.loader-pct {
+  margin-top: 0.75rem;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+  color: var(--fg-3);
+  letter-spacing: 0.1em;
+}
+
+/* ── nav ──────────────────────────────────────────────────── */
+#nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem var(--pad);
+  mix-blend-mode: difference;
+  transform: translateY(-110%);
+  transition: transform 0.8s var(--ease-glide) 0.2s;
+}
+#nav.ready { transform: translateY(0); }
+#nav.hidden { transform: translateY(-110%); }
+
+.nav-logo {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: inherit;
+}
+.nav-logo img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid var(--line-2);
+  transition: transform 0.5s var(--ease-back);
+}
+.nav-logo:hover img { transform: rotate(-12deg) scale(1.08); }
+
+.nav-links {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.25rem);
+}
+.nav-links a {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: inherit;
+  text-decoration: none;
+  position: relative;
+  padding: 0.2rem 0;
+  letter-spacing: -0.01em;
+}
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  /* underline grows out from the word: follow-through */
+  transition: transform 0.45s var(--ease-track);
+}
+.nav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+
+.nav-clock {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+.nav-clock em { font-style: normal; opacity: 0.5; }
+
+@media (max-width: 720px) {
+  .nav-clock, .nav-links a:nth-child(3) { display: none; }
+}
+
+/* ── custom cursor ────────────────────────────────────────── */
+#cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 300;
+  pointer-events: none;
+  mix-blend-mode: difference;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #fff;
+  transform: translate3d(-100px, -100px, 0);
+  display: none;
+}
+@media (hover: hover) and (pointer: fine) {
+  #cursor { display: block; }
+  body.cursor-heavy { cursor: none; }
+  body.cursor-heavy a,
+  body.cursor-heavy button { cursor: none; }
+}
+#cursor .cur-label {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #000;
+  opacity: 0;
+  white-space: nowrap;
+  /* was left to the browser default, which is a generic curve matching
+     none of the named movements */
+  transition: opacity 0.25s var(--ease-enter);
+}
+#cursor.grow { width: 78px; height: 78px; }
+#cursor.grow .cur-label { opacity: 1; }
+
+/* ── scroll progress ──────────────────────────────────────── */
+#scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 101;
+  background: transparent;
+  pointer-events: none;
+}
+#scroll-progress i {
+  display: block;
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent), var(--leclerc), var(--banana));
+  transform-origin: left;
+}
+
+/* ── shared section shell ─────────────────────────────────── */
+.section {
+  position: relative;
+  z-index: 3;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: clamp(5rem, 14vh, 11rem) var(--pad);
+}
+
+.sec-head {
+  display: flex;
+  align-items: baseline;
+  gap: clamp(0.75rem, 2vw, 1.5rem);
+  flex-wrap: wrap;
+  margin-bottom: clamp(2.5rem, 6vw, 4.5rem);
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--line);
+}
+
+.sec-num {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--accent);
+  letter-spacing: 0.12em;
+}
+
+.sec-title {
+  margin: 0;
+  font-size: clamp(1.9rem, 5.5vw, 4.25rem);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
+  flex: 1;
+}
+
+.sec-note, .sec-count {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  color: var(--fg-3);
+  letter-spacing: 0.1em;
+  text-transform: lowercase;
+}
+
+.sec-count {
+  color: var(--fg-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ── reveal-on-scroll primitive ───────────────────────────── */
+.rv {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.9s var(--ease-out), transform 0.9s var(--ease-out);
+  transition-delay: var(--d, 0ms);
+  will-change: opacity, transform;
+}
+.rv.in { opacity: 1; transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .rv { opacity: 1; transform: none; }
+  #grain { display: none; }
+}

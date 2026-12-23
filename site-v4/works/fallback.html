@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>all ten worlds — aarav singh</title>
+<meta name="description" content="A plain, conventional index of all ten fictional business websites in this portfolio: Soluna House, Moss &amp; Form, Neon Noodle Club, Tide / Tide, Paper Moon Press, Vanta Cycleworks, Pomelo Studios, Orbital Common, Miel Market and Aerie Radio. Works with JavaScript disabled." />
+<meta name="theme-color" content="#17151F" />
+<link rel="stylesheet" href="../css/os.css" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317151F'/%3E%3Cpath d='M8 21l8-11 8 11z' fill='%23F7B267'/%3E%3Ccircle cx='16' cy='21' r='3' fill='%236D5BD0'/%3E%3C/svg%3E" />
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     This page is the floor under the desktop. It is plain HTML: one heading,
+     one list, ten links. It is served as a document, it needs no script to be
+     read or followed, and it is here so that no essential information — no
+     business, no trade, no way in — is ever behind the OS.
+
+     The layout below is scoped to .fb-* so it cannot collide with the OS
+     stylesheet, and it deliberately contains no animation: this is a
+     document, not a stage.
+     ═════════════════════════════════════════════════════════════════════ -->
+<style>
+  .fb { max-width: 62rem; margin: 0 auto; padding: 0 clamp(1rem, 4vw, 2.5rem) 4rem; }
+
+  .fb__back {
+    display: inline-block; margin: 1.25rem 0 0;
+    color: var(--ink); font-weight: 700; text-decoration: none;
+    border-bottom: 2px solid var(--violet); padding-bottom: 2px;
+  }
+  .fb__back:hover { color: var(--violet); }
+
+  /* The JS-only note below is authored `hidden`. os.css sets author-level
+     `display` on several blocks, and an author `display` beats the user-agent
+     rule for [hidden] — so state the intent here rather than inherit it. */
+  [hidden] { display: none !important; }
+
+  .fb__lede { max-width: 46rem; font-size: clamp(1rem, 2.4vw, 1.15rem); }
+
+  .fb__list { list-style: none; margin: 2.5rem 0 0; padding: 0; border-top: 2px solid var(--ink); }
+
+  .fb__item { border-bottom: 1px solid var(--line); }
+
+  .fb__link {
+    display: grid;
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    gap: 0 .75rem;
+    align-items: baseline;
+    padding: 1.15rem .5rem;
+    color: var(--ink); text-decoration: none;
+  }
+  .fb__link:hover { background: var(--paper-2); }
+  .fb__link:focus-visible { outline: 3px solid var(--violet); outline-offset: -3px; background: var(--paper-2); }
+
+  .fb__num {
+    grid-row: 1 / span 2;
+    font-family: var(--mono); font-size: .9rem; letter-spacing: .04em;
+    color: var(--accent);
+  }
+
+  .fb__name {
+    font-family: var(--serif);
+    font-size: clamp(1.25rem, 3.4vw, 1.7rem);
+    font-weight: 700; letter-spacing: -.02em;
+    text-decoration: underline; text-decoration-thickness: 2px;
+    text-underline-offset: 4px; text-decoration-color: var(--violet);
+  }
+  .fb__link:hover .fb__name { color: var(--violet); }
+
+  .fb__trade {
+    grid-column: 2; margin: .15rem 0 0;
+    font-size: .82rem; font-weight: 700; letter-spacing: .09em;
+    text-transform: uppercase; color: var(--accent);
+  }
+  .fb__line { grid-column: 2; margin: .3rem 0 0; max-width: 44rem; }
+
+  .fb__note { margin: 2.5rem 0 0; padding: 1rem 1.15rem; border: 2px solid var(--ink); background: var(--paper-2); max-width: 46rem; }
+  .fb__note h2 { margin: 0 0 .4rem; font-family: var(--serif); font-size: 1.1rem; letter-spacing: -.01em; }
+  .fb__note p { margin: .4rem 0 0; }
+
+  .fb__foot { margin: 3rem 0 0; padding-top: 1.25rem; border-top: 2px solid var(--ink); }
+  .fb__foot ul { margin: .6rem 0 0; padding: 0; list-style: none; display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; }
+
+  @media (max-width: 30rem) {
+    .fb__link { grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 .5rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#worlds">skip to the list of all ten worlds</a>
+
+<header class="head">
+  <a class="head__brand" href="../">
+    <span class="head__brand-mark" aria-hidden="true"></span>
+    <span class="head__brand-name">aarav</span>
+  </a>
+  <h1 class="head__title">works</h1>
+</header>
+
+<main class="fb" id="main">
+
+  <p class="fb__back-holder"><a class="fb__back" href="./">&larr; back to the works desktop</a></p>
+
+  <h2 id="worlds" tabindex="-1">All ten worlds, as plain links</h2>
+
+  <p class="fb__lede">
+    Ten fictional businesses. Each one is a complete website with its own design
+    system — its own type, palette, motion and signature interaction — built
+    separately rather than reskinned from a single template. This page is the
+    index of all ten: no desktop, no script, nothing to wait for. Every name
+    below is a normal link to a normal page.
+  </p>
+
+  <ol class="fb__list">
+    <li class="fb__item" data-world="soluna-house"><a class="fb__link" href="../worlds/soluna-house/">
+      <span class="fb__num">01</span>
+      <span class="fb__name">Soluna House</span>
+      <span class="fb__trade">boutique coastal hotel</span>
+      <span class="fb__line">slow mornings, sea air, and a sunrise you can scrub through</span></a></li>
+
+    <li class="fb__item" data-world="moss-and-form"><a class="fb__link" href="../worlds/moss-and-form/">
+      <span class="fb__num">02</span>
+      <span class="fb__name">Moss &amp; Form</span>
+      <span class="fb__trade">botanical architecture studio</span>
+      <span class="fb__line">buildings designed around plants, light and earth</span></a></li>
+
+    <li class="fb__item" data-world="neon-noodle-club"><a class="fb__link" href="../worlds/neon-noodle-club/">
+      <span class="fb__num">03</span>
+      <span class="fb__name">Neon Noodle Club</span>
+      <span class="fb__trade">late-night ramen &amp; listening bar</span>
+      <span class="fb__line">noodles until 3am, records till the sun comes up</span></a></li>
+
+    <li class="fb__item" data-world="tide"><a class="fb__link" href="../worlds/tide/">
+      <span class="fb__num">04</span>
+      <span class="fb__name">Tide / Tide</span>
+      <span class="fb__trade">surf school &amp; ocean club</span>
+      <span class="fb__line">lessons, wetsuits, and a room with a very big window</span></a></li>
+
+    <li class="fb__item" data-world="paper-moon-press"><a class="fb__link" href="../worlds/paper-moon-press/">
+      <span class="fb__num">05</span>
+      <span class="fb__name">Paper Moon Press</span>
+      <span class="fb__trade">independent publishing</span>
+      <span class="fb__line">books made slowly, by hand, in small runs</span></a></li>
+
+    <li class="fb__item" data-world="vanta-cycleworks"><a class="fb__link" href="../worlds/vanta-cycleworks/">
+      <span class="fb__num">06</span>
+      <span class="fb__name">Vanta Cycleworks</span>
+      <span class="fb__trade">boutique bicycle workshop</span>
+      <span class="fb__line">frames built to be repaired in ten years, not thrown away</span></a></li>
+
+    <li class="fb__item" data-world="pomelo-studios"><a class="fb__link" href="../worlds/pomelo-studios/">
+      <span class="fb__num">07</span>
+      <span class="fb__name">Pomelo Studios</span>
+      <span class="fb__trade">ceramics &amp; home objects</span>
+      <span class="fb__line">thrown stoneware for tables you actually eat at</span></a></li>
+
+    <li class="fb__item" data-world="orbital-common"><a class="fb__link" href="../worlds/orbital-common/">
+      <span class="fb__num">08</span>
+      <span class="fb__name">Orbital Common</span>
+      <span class="fb__trade">creative technology research</span>
+      <span class="fb__line">tools for people who make things on screens</span></a></li>
+
+    <li class="fb__item" data-world="miel-market"><a class="fb__link" href="../worlds/miel-market/">
+      <span class="fb__num">09</span>
+      <span class="fb__name">Miel Market</span>
+      <span class="fb__trade">neighbourhood grocery</span>
+      <span class="fb__line">the shop that knows what you buy every week</span></a></li>
+
+    <li class="fb__item" data-world="aerie-radio"><a class="fb__link" href="../worlds/aerie-radio/">
+      <span class="fb__num">10</span>
+      <span class="fb__name">Aerie Radio</span>
+      <span class="fb__trade">independent internet radio</span>
+      <span class="fb__line">someone in a room, choosing what plays next</span></a></li>
+  </ol>
+
+  <noscript>
+    <div class="fb__note">
+      <h2>You are reading this without JavaScript</h2>
+      <p>That is the intended way to read this page. Every one of the ten links
+      above is an ordinary link to an ordinary page, and each of those pages
+      stands on its own as well.</p>
+      <p>The <a href="./">works desktop</a> is a piece of interactive craft drawn
+      with a small amount of JavaScript. It is the other way in, never the only
+      way in.</p>
+    </div>
+  </noscript>
+
+  <section class="fb__note" data-js-only hidden aria-labelledby="fb-deep-heading">
+    <h2 id="fb-deep-heading">Where you came from</h2>
+    <p data-deep-body>You have not arrived from a particular world — pick one below.</p>
+  </section>
+
+  <footer class="fb__foot">
+    <p><strong>Aarav Singh</strong> — ten worlds, built one at a time.</p>
+    <ul>
+      <li><a href="./">Works desktop</a></li>
+      <li><a href="../">Home</a></li>
+      <li><a href="#worlds">Back to the top of this list</a></li>
+    </ul>
+  </footer>
+
+</main>
+
+<!-- Progressive enhancement only. Nothing above depends on this file: with
+     scripts off the page above is already complete and correct. -->
+<script type="module" src="../js/os-fallback.js"></script>
+</body>
+</html>

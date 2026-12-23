@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TIDE / TIDE — surf school &amp; ocean club</title>
+<meta name="description" content="Tide / Tide is a small surf school and ocean club. Lessons, wetsuit hire, dawn patrols and a room with a very big window over the water.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caveat:wght@600..700&family=Gabarito:wght@400..900&display=swap">
+<meta name="theme-color" content="#2778B8">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232778B8'/%3E%3Ccircle cx='22' cy='10' r='4.5' fill='%23FFD45A'/%3E%3Cpath d='M2 24c5-7 10-7 15 0 3 4 8 3 13-2' stroke='%23A9DAD1' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<script src="world.js" type="module"></script>
+</head>
+<body>
+<a class="td-skip" href="#lessons">Skip to lessons</a>
+
+<!-- ===================== masthead ===================== -->
+<header class="td-top">
+  <div class="td-wrap td-top__in">
+    <a class="td-brand" href="#top">
+      <svg class="td-brand__mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+        <circle cx="35" cy="13" r="8" fill="#FFD45A"/>
+        <path d="M2 34c6.5-9 13-9 19.5 0 3.4 4.7 8.6 5.6 14.5.6" fill="none" stroke="#12324A" stroke-width="5" stroke-linecap="round"/>
+        <path d="M2 42c6.5-8 12-8 18.5 0 3.6 4.4 9 5 15 .2" fill="none" stroke="#A9DAD1" stroke-width="4" stroke-linecap="round"/>
+      </svg>
+      <span>TIDE<em>/</em>TIDE</span>
+    </a>
+    <button class="td-burger" type="button" aria-expanded="false" aria-controls="td-nav">
+      <span aria-hidden="true"></span><span class="u-visually-hidden">Menu</span>
+    </button>
+    <nav class="td-nav" id="td-nav" aria-label="Primary">
+      <a href="#lessons">Lessons</a>
+      <a href="#hire">Wetsuits</a>
+      <a href="#tide">Tide</a>
+      <a href="#forecast">Forecast</a>
+      <a href="#club">Club</a>
+      <a class="td-btn td-btn--small td-nav__cta" href="#wax">Book a lesson</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ===================== hero: the wave ===================== -->
+  <section class="td-hero">
+    <div class="td-sun" aria-hidden="true"></div>
+    <div class="td-sea" aria-hidden="true">
+      <!-- `slice`, not `none`: at 390 the sea box is ~390x388 against a
+           1440x420 viewBox, and `none` squashes it 3.4x horizontally so the
+           wave reads as vertical spikes and the spray as grey blobs. Uniform
+           scaling keeps the water shaped like water and simply shows a
+           narrower slice of the swell on small screens. -->
+      <svg viewBox="0 0 1440 420" preserveAspectRatio="xMidYMax slice" focusable="false">
+        <defs>
+          <!-- baseFrequency is in cycles per USER UNIT of a 1440-wide viewBox.
+               The first attempt used 0.0032 — one cycle per ~310 units — which
+               displaces the whole edge coherently, i.e. it TRANSLATES the wave
+               instead of roughening it, and measured dTooth +0.062 on a 3.806
+               baseline: a no-op wearing the name of a filter. One cycle per
+               25-70 units is what actually reads as a drawn edge. -->
+          <!-- scale must be LARGE for fractalNoise: its output clusters tightly
+               around 0.5, so scale 14 yields roughly +/-1.4 user units of
+               wobble on a 1440-wide viewBox — sub-pixel, and it measured as a
+               no-op twice. At 55-75 the same noise reads as a drawn edge. -->
+          <filter id="td-ripple" x="-6%" y="-30%" width="112%" height="180%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="11" result="rip"/>
+            <feDisplacementMap in="SourceGraphic" in2="rip" scale="55" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="td-ripple-deep" x="-6%" y="-30%" width="112%" height="180%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.009 0.024" numOctaves="2" seed="4" result="rip2"/>
+            <feDisplacementMap in="SourceGraphic" in2="rip2" scale="75" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="td-spray-soft" x="-40%" y="-60%" width="180%" height="220%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.028" numOctaves="2" seed="5" result="sd"/>
+            <feDisplacementMap in="SourceGraphic" in2="sd" scale="14" xChannelSelector="R" yChannelSelector="G" result="sh"/>
+            <feGaussianBlur in="sh" stdDeviation="3.2"/>
+          </filter>
+        </defs>
+
+        <g class="td-sea__band td-sea__band--back">
+          <path class="td-sea__back"  id="seaBack"  d="M0 420 L0.0 295.4 C15.0 297.7 60.0 308.0 90.0 309.5 C120.0 310.9 150.0 308.9 180.0 304.2 C210.0 299.6 240.0 290.8 270.0 281.5 C300.0 272.2 330.0 259.4 360.0 248.5 C390.0 237.6 420.0 225.0 450.0 216.0 C480.0 207.0 510.0 198.7 540.0 194.5 C570.0 190.4 600.0 189.0 630.0 191.0 C660.0 193.0 690.0 199.1 720.0 206.6 C750.0 214.1 780.0 225.6 810.0 236.2 C840.0 246.9 870.0 260.1 900.0 270.3 C930.0 280.6 960.0 291.2 990.0 297.8 C1020.0 304.4 1050.0 309.1 1080.0 309.8 C1110.0 310.6 1140.0 307.8 1170.0 302.5 C1200.0 297.2 1230.0 287.8 1260.0 278.1 C1290.0 268.5 1320.0 255.5 1350.0 244.7 C1380.0 233.8 1425.0 218.2 1440.0 212.9 L1440 420 L0 420 Z"/>
+          <path class="td-sea__backfoam" id="seaBackFoam" d="M0.0 295.4 C15.0 297.7 60.0 308.0 90.0 309.5 C120.0 310.9 150.0 308.9 180.0 304.2 C210.0 299.6 240.0 290.8 270.0 281.5 C300.0 272.2 330.0 259.4 360.0 248.5 C390.0 237.6 420.0 225.0 450.0 216.0 C480.0 207.0 510.0 198.7 540.0 194.5 C570.0 190.4 600.0 189.0 630.0 191.0 C660.0 193.0 690.0 199.1 720.0 206.6 C750.0 214.1 780.0 225.6 810.0 236.2 C840.0 246.9 870.0 260.1 900.0 270.3 C930.0 280.6 960.0 291.2 990.0 297.8 C1020.0 304.4 1050.0 309.1 1080.0 309.8 C1110.0 310.6 1140.0 307.8 1170.0 302.5 C1200.0 297.2 1230.0 287.8 1260.0 278.1 C1290.0 268.5 1320.0 255.5 1350.0 244.7 C1380.0 233.8 1425.0 218.2 1440.0 212.9"/>
+        </g>
+
+        <g class="td-sea__band td-sea__band--mid" filter="url(#td-ripple)">
+          <path class="td-sea__mid" id="seaMid" d="M0 420 L0.0 265.4 C15.0 272.0 60.0 290.9 90.0 305.0 C120.0 319.1 150.0 340.0 180.0 350.1 C210.0 360.2 240.0 367.3 270.0 365.6 C300.0 363.8 330.0 351.8 360.0 339.5 C390.0 327.3 420.0 305.3 450.0 292.1 C480.0 278.9 510.0 264.1 540.0 260.1 C570.0 256.2 600.0 260.0 630.0 268.4 C660.0 276.8 690.0 296.3 720.0 310.5 C750.0 324.7 780.0 344.7 810.0 353.8 C840.0 362.8 870.0 367.8 900.0 364.6 C930.0 361.5 960.0 347.6 990.0 334.7 C1020.0 321.8 1050.0 299.8 1080.0 287.1 C1110.0 274.5 1140.0 261.4 1170.0 258.9 C1200.0 256.3 1230.0 262.3 1260.0 271.8 C1290.0 281.3 1320.0 301.8 1350.0 315.9 C1380.0 330.1 1425.0 350.2 1440.0 357.0 L1440 420 L0 420 Z"/>
+        </g>
+
+        <g class="td-sea__band td-sea__band--crest" filter="url(#td-ripple-deep)">
+          <path class="td-sea__crest" id="seaCrest" d="M0 420 L0.0 376.0 C15.0 370.6 60.0 351.5 90.0 343.5 C120.0 335.5 150.0 329.1 180.0 328.2 C210.0 327.3 240.0 331.5 270.0 338.1 C300.0 344.8 330.0 357.4 360.0 368.1 C390.0 378.8 420.0 393.2 450.0 402.3 C480.0 411.3 510.0 419.9 540.0 422.5 C570.0 425.2 600.0 423.4 630.0 418.2 C660.0 413.1 690.0 401.8 720.0 391.6 C750.0 381.3 780.0 366.6 810.0 356.7 C840.0 346.8 870.0 336.4 900.0 332.0 C930.0 327.7 960.0 327.1 990.0 330.6 C1020.0 334.1 1050.0 343.6 1080.0 353.2 C1110.0 362.7 1140.0 377.3 1170.0 387.8 C1200.0 398.3 1230.0 410.3 1260.0 416.2 C1290.0 422.1 1320.0 425.1 1350.0 423.3 C1380.0 421.6 1425.0 408.5 1440.0 405.5 L1440 420 L0 420 Z"/>
+          <path class="td-sea__foam" id="seaFoam" d="M0.0 376.0 C15.0 370.6 60.0 351.5 90.0 343.5 C120.0 335.5 150.0 329.1 180.0 328.2 C210.0 327.3 240.0 331.5 270.0 338.1 C300.0 344.8 330.0 357.4 360.0 368.1 C390.0 378.8 420.0 393.2 450.0 402.3 C480.0 411.3 510.0 419.9 540.0 422.5 C570.0 425.2 600.0 423.4 630.0 418.2 C660.0 413.1 690.0 401.8 720.0 391.6 C750.0 381.3 780.0 366.6 810.0 356.7 C840.0 346.8 870.0 336.4 900.0 332.0 C930.0 327.7 960.0 327.1 990.0 330.6 C1020.0 334.1 1050.0 343.6 1080.0 353.2 C1110.0 362.7 1140.0 377.3 1170.0 387.8 C1200.0 398.3 1230.0 410.3 1260.0 416.2 C1290.0 422.1 1320.0 425.1 1350.0 423.3 C1380.0 421.6 1425.0 408.5 1440.0 405.5"/>
+          <g class="td-spray">
+            <ellipse class="td-spray__d td-spray__d--a" cx="185" cy="330" rx="27" ry="7"/>
+            <ellipse class="td-spray__d td-spray__d--b" cx="452" cy="324" rx="19" ry="6"/>
+            <ellipse class="td-spray__d td-spray__d--c" cx="641" cy="332" rx="15" ry="5"/>
+            <ellipse class="td-spray__d td-spray__d--c" cx="903" cy="328" rx="32" ry="8"/>
+            <ellipse class="td-spray__d td-spray__d--a" cx="1214" cy="334" rx="23" ry="6"/>
+          </g>
+        </g>
+      </svg>
+    </div>
+    <div class="td-swell-sheen" aria-hidden="true"></div>
+    <div class="td-grain" aria-hidden="true"></div>
+
+    <div class="td-wrap td-hero__in">
+      <p class="td-eyebrow">Saltwater lessons since 1998 · Chapel Bay</p>
+      <h1>Learn the water.<em>Then the board.</em></h1>
+      <p class="td-note td-note--hero" aria-hidden="true">first break &rarr; paddle out on the turn</p>
+      <p class="td-hero__sub">
+        A surf school that starts with reading the tide instead of standing up.
+        Two instructors, six boards, one very big window — and nobody gets in
+        the water before they can tell a rip from a reflection.
+      </p>
+      <div class="td-hero__actions">
+        <a class="td-btn" href="#lessons">See the lessons</a>
+        <a class="td-btn td-btn--ghost" href="#tide">Read the tide chart</a>
+      </div>
+
+      <div class="td-swell" role="group" aria-labelledby="swellLabel">
+        <span class="td-swell__label" id="swellLabel">swell, from your scrolling:</span>
+        <span class="td-swell__val" id="swellVal">0.0×</span>
+        <span class="td-swell__bar" aria-hidden="true"><i id="swellBar"></i></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== lessons ===================== -->
+  <svg class="td-cut td-cut--navy" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="td-cut__fill" d="M0 60 C120 20 300 74 470 56 C640 38 760 4 930 22 C1100 40 1290 78 1440 44 L1440 90 L0 90 Z"/>
+  </svg>
+
+  <section class="td-section td-section--navy" id="lessons">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow">01 — the boards</p>
+        <h2>Four lessons. One of them fits you.</h2>
+        <p class="td-lede">
+          Every group is capped at four so nobody spends forty minutes waiting
+          for a turn. Boards are soft-top, sized to the person, and inspected
+          before they ever touch the water.
+        </p>
+      </div>
+
+      <div class="td-boards">
+        <article class="td-board" style="--bob:0s">
+          <p class="td-board__tag">first paddle-out</p>
+          <h3>Sandbar Sam</h3>
+          <p>Two hours on the sheltered sandbar, knees only. You will fall over and that is the point.</p>
+          <div class="td-board__spec">
+            <div><b>Time</b><span>2 hours</span></div>
+            <div><b>Board</b><span>9' soft-top</span></div>
+            <div><b>Group</b><span>Max 4</span></div>
+          </div>
+          <p class="td-board__price">£55</p>
+        </article>
+
+        <article class="td-board" style="--bob:-1.6s">
+          <p class="td-board__tag">white-water to green</p>
+          <h3>Getting Up</h3>
+          <p>One-to-one coaching on the shoulder. Pop-up, trim, and the ten seconds after you stand up.</p>
+          <div class="td-board__spec">
+            <div><b>Time</b><span>90 minutes</span></div>
+            <div><b>Board</b><span>7'6" egg</span></div>
+            <div><b>Group</b><span>1 : 1</span></div>
+          </div>
+          <p class="td-board__price">£90</p>
+        </article>
+
+        <article class="td-board" style="--bob:-3.2s">
+          <p class="td-board__tag">reading the line</p>
+          <h3>Line Up</h3>
+          <p>Positioning, priority and where the wave actually breaks. Includes our tide chart in print.</p>
+          <div class="td-board__spec">
+            <div><b>Time</b><span>3 hours</span></div>
+            <div><b>Board</b><span>You bring it</span></div>
+            <div><b>Group</b><span>Max 3</span></div>
+          </div>
+          <p class="td-board__price">£110</p>
+        </article>
+
+        <article class="td-board" style="--bob:-4.8s">
+          <p class="td-board__tag">dawn patrol</p>
+          <h3>First Light</h3>
+          <p>Out at 05:40 with the coffee. Six weeks, same people, same break — the real one.</p>
+          <div class="td-board__spec">
+            <div><b>Time</b><span>6 weeks</span></div>
+            <div><b>Board</b><span>Shortboard</span></div>
+            <div><b>Group</b><span>Max 4</span></div>
+          </div>
+          <p class="td-board__price">£240</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <svg class="td-cut td-cut--down td-cut--glass" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="td-cut__fill" d="M0 40 C160 78 320 84 520 62 C720 40 860 6 1060 24 C1260 42 1360 72 1440 66 L1440 90 L0 90 Z"/>
+  </svg>
+
+  <!-- ===================== wetsuit hire ===================== -->
+  <section class="td-section td-section--tint" id="hire">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow td-eyebrow--blue">02 — the rack</p>
+        <h2>Wetsuits that have already been in the water.</h2>
+        <p class="td-lede">
+          We hire about ninety suits and we patch every tear ourselves, so most of
+          them are a little too good. Rinsed and dried in shade, never in a tumble
+          dryer, because that is what ruins them.
+        </p>
+      </div>
+
+      <div class="td-rack">
+        <svg class="td-suit" viewBox="0 0 220 420" role="img" aria-label="A 5/4 full wetsuit hanging from a hook">
+          <path class="td-suit__hook" d="M110 6 v26"/>
+          <path class="td-suit__body" d="M74 32 h72 l6 34 -14 26 8 250 c0 14 -10 24 -24 24 h-48 c-14 0 -24 -10 -24 -24 l8 -250 -14 -26 z"/>
+          <path class="td-suit__panel" d="M96 32 h28 l4 22 -18 16 -18 -16 z"/>
+          <path class="td-suit__seam" d="M74 118 h72 M78 250 h64"/>
+        </svg>
+
+        <div>
+          <div class="td-rows">
+            <div><span class="k">5/4 full</span><span class="v">£14 / day</span><span class="note">Full body, hood optional. Our most-hired suit from October to March.</span></div>
+            <div><span class="k">4/3 full</span><span class="v">£12 / day</span><span class="note">Spring and summer. Flexes better once it has been wet for ten minutes.</span></div>
+            <div><span class="k">3/2 full</span><span class="v">£9 / day</span><span class="note">Warm water. Also available second-hand from the rack by the door.</span></div>
+            <div><span class="k">Boots &amp; gloves</span><span class="v">£4 / set</span><span class="note">Sized at the counter. Take them off between sessions or your feet will hate you.</span></div>
+            <div><span class="k">Repairs</span><span class="v">Free</span><span class="note">Knee, cuff and zip. Bring it in on a Tuesday — Thursday is patch day.</span></div>
+          </div>
+
+          <div class="td-sizes" aria-label="Suits currently in stock">
+            <span>XS</span><span>S</span><span>M</span><span>L</span><span>XL</span><span data-out="true">2XL</span><span data-out="true">3XL</span>
+          </div>
+          <p class="td-note" style="margin-top:1rem">XS to XL in stock. 2XL and 3XL are back Thursday — leave your chest measurement and we&rsquo;ll put one aside.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="td-cut td-cut--navy" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="td-cut__fill" d="M0 66 C140 30 280 12 440 30 C600 48 700 84 880 70 C1060 56 1240 12 1440 36 L1440 90 L0 90 Z"/>
+  </svg>
+
+  <!-- ===================== tide chart ===================== -->
+  <section class="td-section td-section--navy" id="tide">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow">03 — the chart</p>
+        <h2>The only appointment worth keeping.</h2>
+        <p class="td-lede">
+          Seven days of Chapel Bay, printed on one long strip and pinned by the
+          door. Drag it sideways. The reef only works on a mid incoming tide, and
+          the difference between good and wasted is about forty minutes.
+        </p>
+      </div>
+
+      <div class="td-tide">
+        <p class="td-tide__hint">Drag the strip, or scroll it sideways.</p>
+        <div class="td-tide__rail" id="tideRail" tabindex="0" role="region" aria-label="Tide chart for Chapel Bay, one week, scrollable horizontally">
+          <svg id="tideSvg" width="2520" height="240" viewBox="0 0 2520 240" aria-hidden="true" focusable="false"></svg>
+        </div>
+        <div class="td-tide__foot">
+          <span class="td-key-high"><i aria-hidden="true"></i>High — reef breaks</span>
+          <span class="td-key-low"><i aria-hidden="true"></i>Low — sandbar only</span>
+          <span>Springs <b>Thu–Sun</b></span>
+          <span>Neaps <b>Mon–Wed</b></span>
+          <span>Best window <b>Wed 15:40 – Thu 18:10</b></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="td-cut td-cut--down td-cut--coral" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="td-cut__fill" d="M0 52 C180 20 340 62 520 58 C700 54 820 14 1010 30 C1200 46 1330 78 1440 58 L1440 90 L0 90 Z"/>
+  </svg>
+
+  <!-- ===================== forecast ===================== -->
+  <section class="td-section" id="forecast">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow td-eyebrow--blue">04 — the week</p>
+        <h2>Drag the marker. Watch the beach change.</h2>
+        <p class="td-lede">
+          Seven days of swell, wind and water. Pull the marker along the track —
+          the bay redraws itself as the swell builds, the flags come up and the
+          sand goes from gold to grey.
+        </p>
+      </div>
+
+      <div class="td-forecast">
+        <div class="td-beach" id="beach" data-cloud="light">
+          <svg viewBox="0 0 480 320" role="img" aria-labelledby="beachTitle beachDesc">
+            <title id="beachTitle">Chapel Bay beach illustration</title>
+            <desc id="beachDesc">The bay on Wednesday: 1.4 metre swell, offshore wind, sunny.</desc>
+            <rect class="td-beach__sky" x="0" y="0" width="480" height="200"/>
+            <circle class="td-beach__sun" id="beachSun" cx="378" cy="58" r="30"/>
+            <g class="td-beach__cloud" id="beachCloud" fill="#F7FBF7">
+              <ellipse cx="120" cy="70" rx="46" ry="20"/>
+              <ellipse cx="158" cy="60" rx="30" ry="18"/>
+              <ellipse cx="86"  cy="64" rx="26" ry="15"/>
+            </g>
+            <rect class="td-beach__sea" x="0" y="196" width="480" height="82"/>
+            <path class="td-beach__seaDeep" d="M0 246 C80 236 130 258 210 250 C300 241 380 258 480 246 L480 278 L0 278 Z"/>
+            <path class="td-beach__wave" id="beachWave" d="M40 214 C80 194 120 234 160 214 C200 194 240 234 280 214 C320 194 360 234 400 214"/>
+            <path class="td-beach__sand" d="M0 274 C90 262 150 284 240 276 C330 268 400 284 480 276 L480 320 L0 320 Z"/>
+            <path class="td-beach__board" id="beachBoard" d="M96 288 c22 -12 46 -12 66 0 c-20 10 -44 10 -66 0 Z"/>
+            <g id="beachFlag">
+              <path class="td-beach__flag" d="M414 214 l0 -46"/>
+              <path class="td-beach__flag" d="M414 170 l34 12 l-34 14 Z"/>
+            </g>
+          </svg>
+        </div>
+
+        <div>
+          <div class="td-track">
+            <div class="td-track__line" id="trackLine">
+              <span class="td-track__fill" id="trackFill"></span>
+              <span class="td-track__mark" id="trackMark" role="slider" tabindex="0"
+                    aria-label="Forecast day" aria-valuemin="1" aria-valuemax="7" aria-valuenow="3"
+                    aria-valuetext="Wednesday"></span>
+            </div>
+            <div class="td-track__ticks" id="trackTicks" aria-hidden="true">
+              <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+            </div>
+          </div>
+
+          <div class="td-readout" aria-live="polite">
+            <div class="td-readout__row">
+              <span class="td-readout__k">swell</span>
+              <span class="td-readout__bar"><i id="barSwell"></i></span>
+              <span class="td-readout__v" id="valSwell">1.4 m</span>
+            </div>
+            <div class="td-readout__row">
+              <span class="td-readout__k">period</span>
+              <span class="td-readout__bar"><i id="barPeriod"></i></span>
+              <span class="td-readout__v" id="valPeriod">11 s</span>
+            </div>
+            <div class="td-readout__row">
+              <span class="td-readout__k">wind</span>
+              <span class="td-readout__bar"><i id="barWind"></i></span>
+              <span class="td-readout__v" id="valWind">Offshore 8 kt</span>
+            </div>
+            <div class="td-readout__row">
+              <span class="td-readout__k">water</span>
+              <span class="td-readout__bar"><i id="barWater"></i></span>
+              <span class="td-readout__v" id="valWater">11°C</span>
+            </div>
+          </div>
+
+          <p class="td-verdict" id="verdict">Wednesday reads clean and small. Take the 9' and stay inside — good for the lesson, hard on the ego.</p>
+          <p style="margin-top:1.2rem"><button class="td-btn td-btn--sun" type="button" id="bookDay">Book Wednesday</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <svg class="td-cut td-cut--navy" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <path class="td-cut__fill" d="M0 44 C150 76 300 84 480 60 C660 36 820 6 1000 22 C1180 38 1320 74 1440 62 L1440 90 L0 90 Z"/>
+  </svg>
+
+  <!-- ===================== the club ===================== -->
+  <section class="td-section td-section--navy" id="club">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow">05 — the club</p>
+        <h2>Members get the window, the coffee and the tide chart.</h2>
+        <p class="td-lede">
+          Membership is £9 a month and mostly buys you a key to the room above the
+          shop. The rest is the reason anyone stays: someone is always awake at
+          05:40, and there is always a spare wetsuit in your size.
+        </p>
+      </div>
+
+      <div class="td-events">
+        <a class="td-event" href="#club">
+          <span class="td-event__when">05:40</span>
+          <span class="td-event__what">Dawn patrol, Tuesday and Thursday</span>
+          <span class="td-event__free">Free</span>
+          <span class="td-event__meta">Meet at the slipway. Coffee on the wall at half four, board wax at twenty to. No booking, no minimum ability.</span>
+        </a>
+        <a class="td-event" href="#club">
+          <span class="td-event__when">TUE</span>
+          <span class="td-event__what">Wetsuit repair night</span>
+          <span class="td-event__meta">Bring the torn one. Sashiko thread, patches and a sewing machine that has outlived three members. The back room, from seven.</span>
+        </a>
+        <a class="td-event" href="#club">
+          <span class="td-event__when">SAT</span>
+          <span class="td-event__what">Beach clean &amp; ice cream</span>
+          <span class="td-event__meta">Two hours along Chapel Bay, then everything goes in a wheelbarrow and we buy a hundred per person. Gloves and bags provided.</span>
+        </a>
+        <a class="td-event" href="#club">
+          <span class="td-event__when">14 NOV</span>
+          <span class="td-event__what">Cold water night — what actually happens in a 7°C sea</span>
+          <span class="td-event__meta">A doctor of sports medicine, a harbourmaster and a very honest slide on breath control. £6, includes soup.</span>
+        </a>
+        <a class="td-event" href="#club">
+          <span class="td-event__when">21 NOV</span>
+          <span class="td-event__what">Board shaper visits with the Harbour Trust</span>
+          <span class="td-event__meta">Bring a blank and watch one get planed. Four hand tools, forty minutes, no power tools the whole way through.</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== wax the board ===================== -->
+  <section class="td-section" id="wax">
+    <div class="td-wrap">
+      <div class="td-head">
+        <p class="td-eyebrow td-eyebrow--blue">06 — one last thing</p>
+        <h2>Rub the board.</h2>
+        <p class="td-lede">
+          Every session starts with twenty seconds of wax: a warm bar, circular
+          motions, and the traction comes off your hands onto the deck. The lesson
+          underneath is the one you booked.
+        </p>
+      </div>
+
+      <div class="td-wax">
+        <div>
+          <div class="td-wax__stage" id="waxStage" data-waxed="false">
+            <div class="td-wax__board" id="waxBoard">
+              <canvas class="td-wax__canvas" id="waxCanvas" aria-hidden="true"></canvas>
+              <span class="td-wax__stringer" aria-hidden="true"></span>
+              <span class="td-wax__plug" aria-hidden="true"></span>
+              <span class="td-wax__hint" aria-hidden="true">rub with the pointer</span>
+            </div>
+          </div>
+          <div class="td-wax__meter">
+            <span class="td-wax__bar"><i id="waxBar"></i></span>
+            <span class="td-wax__pct" id="waxPct">0% waxed</span>
+          </div>
+          <p style="margin-top:.9rem">
+            <button class="td-btn td-btn--ghost td-btn--small" type="button" id="waxSkip">Skip — show me the booking</button>
+          </p>
+        </div>
+
+        <div class="td-wax__panel" id="waxPanel" data-open="false">
+          <div class="td-wax__lesson">
+            <p class="td-note">your session</p>
+            <h3 id="waxTitle">Getting Up</h3>
+            <dl>
+              <div><dt>When</dt><dd id="waxWhen">Saturday 09:00, Chapel Bay</dd></div>
+              <div><dt>Where</dt><dd id="waxWhere">Slipway, in front of the shop window</dd></div>
+              <div><dt>Bring</dt><dd id="waxBring">Towel, a swimsuit under the hire suit, and something warm for afterwards</dd></div>
+              <div><dt>Length</dt><dd id="waxLength">90 minutes, one to one</dd></div>
+            </dl>
+            <div class="td-wax__pick" role="group" aria-label="Choose a lesson">
+              <button type="button" data-lesson="0" aria-pressed="false">Sandbar Sam</button>
+              <button type="button" data-lesson="1" aria-pressed="true">Getting Up</button>
+              <button type="button" data-lesson="2" aria-pressed="false">Line Up</button>
+              <button type="button" data-lesson="3" aria-pressed="false">First Light</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===================== footer ===================== -->
+<footer class="td-foot">
+  <div class="td-wrap">
+    <p class="td-foot__word" aria-hidden="true">TIDE/TIDE</p>
+    <div class="td-foot__grid">
+      <div>
+        <h3>The shop</h3>
+        <ul>
+          <li>14 Slipway, Chapel Bay</li>
+          <li>Open 06:00 – dusk</li>
+          <li>(01926) 550 118</li>
+        </ul>
+      </div>
+      <div>
+        <h3>In the water</h3>
+        <ul>
+          <li><a href="#lessons">Lessons</a></li>
+          <li><a href="#hire">Wetsuit hire</a></li>
+          <li><a href="#tide">Tide chart</a></li>
+          <li><a href="#forecast">Forecast</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>The room</h3>
+        <ul>
+          <li><a href="#club">Club nights</a></li>
+          <li><a href="#wax">Your booking</a></li>
+          <li><a href="#top">Back to the top</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Before you go</h3>
+        <ul>
+          <li>Tide over 2.1 m — we cancel</li>
+          <li>Thunder means the wall, not the beach</li>
+          <li>Tells, not lessons</li>
+        </ul>
+      </div>
+    </div>
+    <p class="td-foot__base">
+      <span>TIDE / TIDE — a fictional surf school, built as a demonstration world.</span>
+      <span>Palette: ocean blue · foam · marine navy · coral · sun yellow · sea glass</span>
+    </p>
+  </div>
+</footer>
+
+<div class="td-trail" id="trail" aria-hidden="true"><canvas id="trailCanvas"></canvas></div>
+</body>
+</html>

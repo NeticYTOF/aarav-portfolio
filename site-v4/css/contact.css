@@ -1,0 +1,639 @@
+/* contact.css — the contact page as its own three-scene piece.
+ *
+ * 1 · twilight poster    an oversized call, set larger than the screen
+ * 2 · a lit desk        three objects, three real hrefs, three labels
+ * 3 · the last scene     night crossing to sunrise, one enormous word
+ *
+ * The grammar is the site's: ink outlines, flat paper fills, offset shadows,
+ * a system serif for the loud lines and a system sans for the quiet ones.
+ * Everything illustrated here is drawn with CSS or inline SVG. Nothing is
+ * fetched. Nothing here animates without checking reduced-motion first. */
+
+body.contact {
+  --ink: #241A3E;
+  --ink-60: rgba(36, 26, 62, .62);
+  --ink-40: rgba(36, 26, 62, .42);
+  --cream: #FFF6E9;
+  --paper: #FBF1E1;
+  --paper-2: #F3E4CC;
+  --lav-1: #EADCFF;
+  --lav-2: #C9B6F7;
+  --lav-3: #8B6FE0;
+  --pink-1: #FFC2DA;
+  --pink-2: #FF8FB8;
+  --pink-3: #EE4E86;
+  --yel-1: #FFE9A8;
+  --yel-2: #FFD05C;
+  --yel-3: #E8963A;
+  --night: #17102B;
+
+  --sans: ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+  --mono: ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace;
+
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.55;
+  overflow-x: hidden;
+}
+
+/* ── the topbar ───────────────────────────────────────────────────────── */
+
+.ctop {
+  position: relative; z-index: 3;
+  display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1.4rem;
+  padding: 1rem clamp(1rem, 4vw, 2.6rem);
+  background: var(--night);
+  color: var(--cream);
+  border-bottom: 3px solid var(--ink);
+}
+
+.ctop__brand {
+  display: inline-flex; align-items: center; gap: .5rem;
+  color: var(--cream); text-decoration: none;
+  font-weight: 800; letter-spacing: -.02em; font-size: 1rem;
+}
+.ctop__mark {
+  width: 17px; height: 17px; border-radius: 5px;
+  border: 2px solid var(--cream);
+  background: linear-gradient(140deg, var(--lav-2), var(--pink-2) 55%, var(--yel-2));
+}
+.ctop__nav { display: flex; flex-wrap: wrap; gap: .35rem 1.1rem; margin-left: auto; }
+.ctop__link {
+  color: var(--cream); text-decoration: none;
+  font-family: var(--mono); font-size: .72rem;
+  letter-spacing: .16em; text-transform: uppercase;
+  padding-bottom: 2px; border-bottom: 2px solid transparent;
+}
+.ctop__link:hover { border-bottom-color: var(--yel-2); }
+
+.page { display: block; }
+
+/* ══ scene 1 · the oversized creative call ═══════════════════════════════ */
+
+.cta {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  padding: clamp(4.5rem, 11vw, 7.5rem) clamp(1rem, 5vw, 4rem) clamp(3rem, 7vw, 5rem);
+  background:
+    radial-gradient(120% 80% at 78% 6%, rgba(255, 201, 220, .5) 0%, transparent 58%),
+    linear-gradient(178deg, #191234 0%, #2E2054 34%, #4A2F6E 62%, #6B3F7C 88%, #96507A 100%);
+  color: var(--cream);
+  display: grid;
+  align-content: center;
+}
+
+/* one column on a phone; a poster with a side panel once there is room for
+   both the loud half and the useful half */
+.cta__grid {
+  width: 100%;
+  display: grid; gap: clamp(2rem, 5vw, 1rem); align-items: end;
+}
+
+@media (min-width: 1000px) {
+  .cta__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 27rem);
+    column-gap: clamp(2rem, 4vw, 4.5rem);
+    row-gap: 0;
+  }
+  .cta__poster { align-self: center; }
+  .cta__panel { padding-bottom: .6rem; }
+ }
+
+/* night sky art */
+.cta__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.cta__stars {
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(1.6px 1.6px at 12% 18%, #FFF6E9, transparent 100%),
+    radial-gradient(1.3px 1.3px at 27% 9%,  #FFF6E9, transparent 100%),
+    radial-gradient(1.9px 1.9px at 41% 24%, #FFE9A8, transparent 100%),
+    radial-gradient(1.2px 1.2px at 58% 12%, #FFF6E9, transparent 100%),
+    radial-gradient(1.7px 1.7px at 72% 27%, #FFF6E9, transparent 100%),
+    radial-gradient(1.3px 1.3px at 86% 8%,  #FFE9A8, transparent 100%),
+    radial-gradient(1.5px 1.5px at 93% 34%, #FFF6E9, transparent 100%),
+    radial-gradient(1.2px 1.2px at 6% 40%,  #FFF6E9, transparent 100%),
+    radial-gradient(1.4px 1.4px at 34% 41%, #FFF6E9, transparent 100%),
+    radial-gradient(1.2px 1.2px at 66% 44%, #FFE9A8, transparent 100%);
+  animation: cta-twinkle 7s ease-in-out infinite alternate;
+}
+@keyframes cta-twinkle { from { opacity: .55; } to { opacity: 1; } }
+
+.cta__moon {
+  position: absolute; top: 2%; right: 6%;
+  width: clamp(46px, 7vw, 88px); aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--yel-1);
+  box-shadow: 0 0 0 10px rgba(255, 233, 168, .16), 0 0 42px 12px rgba(255, 233, 168, .22);
+}
+.cta__moon::after {
+  content: ""; position: absolute; left: 26%; top: 20%;
+  width: 24%; height: 24%; border-radius: 50%;
+  background: rgba(200, 168, 120, .34);
+  box-shadow: 18px 14px 0 -2px rgba(200, 168, 120, .26);
+}
+
+.cta__cloud {
+  position: absolute; display: block;
+  width: clamp(140px, 24vw, 300px); height: clamp(30px, 5vw, 56px);
+  border-radius: 999px;
+  background: rgba(214, 198, 252, .3);
+  filter: blur(2px);
+}
+.cta__cloud::before, .cta__cloud::after {
+  content: ""; position: absolute; border-radius: 999px; background: inherit;
+}
+.cta__cloud::before { width: 44%; height: 150%; left: 14%; bottom: 0; }
+.cta__cloud::after  { width: 32%; height: 118%; right: 13%; bottom: 0; }
+.cta__cloud--1 { top: 22%; left: -14%; animation: cta-drift 78s linear infinite; }
+.cta__cloud--2 { top: 54%; right: -16%; scale: .68; animation: cta-drift 104s linear infinite reverse; }
+.cta__cloud--3 { top: 74%; left: 8%; scale: .5; animation: cta-drift 132s linear infinite; }
+@keyframes cta-drift { to { translate: 74vw 0; } }
+
+.cta__plane {
+  position: absolute; top: 17%; left: 6%;
+  width: clamp(44px, 7vw, 96px); height: auto;
+  rotate: -8deg;
+  animation: cta-fly 26s linear infinite;
+}
+@keyframes cta-fly {
+  0%   { translate: 0 0; opacity: 0; }
+  8%   { opacity: 1; }
+  50%  { translate: 62vw 22vh; }
+  92%  { opacity: 1; }
+  100% { translate: 118vw 44vh; opacity: 0; }
+}
+
+.cta__kicker {
+  margin: 0 0 clamp(1.2rem, 3vw, 2.4rem);
+  display: inline-flex; align-items: center; gap: .55rem;
+  padding: .4rem .95rem; border-radius: 999px;
+  border: 2px solid var(--yel-2);
+  background: rgba(255, 208, 92, .14);
+  font-family: var(--mono); font-size: clamp(.64rem, 1.5vw, .76rem);
+  letter-spacing: .16em; text-transform: uppercase;
+}
+.cta__kicker-mark { color: var(--yel-2); font-size: 1.05em; }
+
+/* the call itself: four lines, each one too wide to be tidy */
+.cta__h {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 800;
+  line-height: .84;
+  letter-spacing: -.045em;
+  text-transform: lowercase;
+}
+.cta__line { display: block; }
+.cta__word {
+  display: inline-block;
+  padding: 0 .06em .04em;
+  border: 4px solid var(--cream);
+  border-radius: 18px;
+  box-shadow: 9px 9px 0 rgba(36, 26, 62, .5);
+  transform-origin: left bottom;
+  animation: cta-pop .7s cubic-bezier(.2, .9, .25, 1) both;
+}
+.cta__word--1 { font-size: clamp(3rem, 17vw, 15rem); background: var(--lav-2); color: var(--ink); animation-delay: .05s; }
+.cta__word--2 { font-size: clamp(3rem, 17vw, 15rem); background: var(--yel-2); color: var(--ink); margin-left: clamp(1.5rem, 7vw, 6rem); animation-delay: .17s; }
+.cta__word--3 { font-size: clamp(3rem, 17vw, 15rem); background: var(--pink-2); color: var(--ink); margin-left: clamp(.5rem, 3vw, 2.5rem); animation-delay: .29s; }
+.cta__word--4 { font-size: clamp(3rem, 17vw, 15rem); background: var(--cream); color: var(--ink); margin-left: clamp(2rem, 10vw, 9rem); animation-delay: .41s; }
+@keyframes cta-pop {
+  from { opacity: 0; translate: 0 16px; rotate: -3deg; scale: .94; }
+  to   { opacity: 1; translate: 0 0; rotate: 0deg; scale: 1; }
+}
+
+.cta__lede {
+  margin: clamp(2rem, 5vw, 3.4rem) 0 0;
+  max-width: 46ch;
+  font-size: clamp(1rem, 2.1vw, 1.18rem);
+  color: rgba(255, 246, 233, .84);
+  text-wrap: pretty;
+}
+
+.cta__act { margin: clamp(1.6rem, 4vw, 2.6rem) 0 0; }
+
+/* the button is part of the poster: as wide as the poster allows */
+.btn-big {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label arrow" "mail arrow";
+  gap: .1rem 1.2rem;
+  align-items: center;
+  width: min(100%, 46rem);
+  padding: clamp(1rem, 2.6vw, 1.5rem) clamp(1.2rem, 3vw, 2rem);
+  border: 4px solid var(--ink); border-radius: 20px;
+  background: var(--yel-2); color: var(--ink);
+  text-decoration: none;
+  box-shadow: 10px 10px 0 var(--pink-2);
+  transition: translate .18s cubic-bezier(.2, .9, .25, 1), box-shadow .18s cubic-bezier(.2, .9, .25, 1);
+}
+.btn-big:hover, .btn-big:focus-visible { translate: 4px 4px; box-shadow: 4px 4px 0 var(--pink-2); }
+.btn-big:active { translate: 10px 10px; box-shadow: 0 0 0 var(--pink-2); }
+.btn-big__label {
+  grid-area: label;
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(1.5rem, 4.6vw, 2.5rem);
+  letter-spacing: -.03em; line-height: 1;
+}
+.btn-big__mail {
+  grid-area: mail;
+  font-family: var(--mono);
+  font-size: clamp(.76rem, 2.3vw, 1.02rem);
+  letter-spacing: .01em;
+  overflow-wrap: anywhere;
+}
+.btn-big__arrow { grid-area: arrow; width: clamp(34px, 6vw, 54px); }
+.btn-big__arrow svg { display: block; width: 100%; height: auto; }
+
+.cta__note {
+  margin: clamp(1.2rem, 3vw, 1.8rem) 0 0;
+  font-family: var(--mono);
+  font-size: clamp(.66rem, 1.7vw, .78rem);
+  letter-spacing: .1em; text-transform: uppercase;
+  color: rgba(255, 246, 233, .58);
+}
+
+/* ══ scene 2 · three objects on a lit desk ═══════════════════════════════ */
+
+.ways {
+  position: relative;
+  padding: clamp(3rem, 8vw, 6.5rem) clamp(1rem, 5vw, 4rem) clamp(3.4rem, 8vw, 6rem);
+  background:
+    radial-gradient(90% 60% at 50% 0%, #FFF9EF 0%, transparent 70%),
+    linear-gradient(180deg, var(--paper) 0%, var(--paper-2) 100%);
+  border-top: 3px solid var(--ink);
+}
+
+.ways__head {
+  display: grid; gap: .7rem;
+  max-width: 44rem; margin: 0 0 clamp(2rem, 5vw, 3.4rem);
+}
+.ways__h {
+  margin: 0;
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(2rem, 6.4vw, 3.6rem);
+  letter-spacing: -.04em; line-height: 1;
+}
+.ways__lede { margin: 0; max-width: 40ch; font-size: clamp(1rem, 2vw, 1.1rem); color: var(--ink-60); text-wrap: pretty; }
+
+.ways__grid {
+  margin: 0; padding: 0; list-style: none;
+  display: grid; gap: clamp(1rem, 2.6vw, 1.6rem);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr));
+  max-width: 56rem;
+}
+
+.ways__item {
+  display: grid; gap: .5rem;
+  align-content: start;
+  padding: clamp(1rem, 2.4vw, 1.4rem);
+  border: 3px solid var(--ink); border-radius: 22px;
+  background: var(--cream);
+  box-shadow: 7px 7px 0 var(--ink);
+}
+
+.way {
+  display: grid; gap: .35rem; justify-items: start;
+  color: var(--ink); text-decoration: none;
+  border-radius: 14px;
+}
+.way__art { display: block; width: clamp(78px, 30%, 104px); margin-bottom: .2rem; }
+.way__art svg { display: block; width: 100%; height: auto; }
+.way__kind {
+  font-family: var(--mono); font-size: .68rem;
+  letter-spacing: .2em; text-transform: uppercase;
+  color: var(--ink-60);
+}
+.way__addr {
+  font-family: var(--mono); font-weight: 700;
+  font-size: clamp(1rem, 3.4vw, 1.16rem);
+  letter-spacing: -.01em;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: var(--pink-2);
+  text-decoration-thickness: 3px;
+  text-underline-offset: 5px;
+}
+.way__note { font-size: .9rem; color: var(--ink-60); text-wrap: pretty; }
+.way__go {
+  margin-top: .3rem;
+  font-family: var(--serif); font-weight: 700; font-size: 1.05rem;
+  color: var(--pink-3);
+}
+.way:hover .way__go { text-decoration: underline; text-underline-offset: 4px; }
+.way:hover .way__art { rotate: -2deg; }
+.way__art { transition: rotate .2s cubic-bezier(.2, .9, .25, 1); }
+
+.way--mail:hover .way__addr { text-decoration-color: var(--yel-3); }
+.way--gram:hover .way__addr { text-decoration-color: var(--pink-3); }
+
+.way__copy {
+  justify-self: start;
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .5rem .9rem;
+  border: 2px solid var(--ink); border-radius: 999px;
+  background: var(--yel-1); color: var(--ink);
+  font: inherit; font-family: var(--mono);
+  font-size: .7rem; letter-spacing: .12em; text-transform: uppercase;
+  cursor: pointer;
+}
+.way__copy:hover { background: var(--yel-2); }
+.way__copy-glyph { display: block; width: 15px; }
+.way__copy-glyph svg { display: block; width: 100%; height: auto; }
+
+.way__status { margin: 0; min-height: 1.2em; font-family: var(--mono); font-size: .68rem; color: var(--ink-60); }
+
+/* ══ scene 3 · the last scene ═══════════════════════════════════════════ */
+
+.end {
+  --px: 0; --py: 0;
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  min-height: 100svh;
+  display: grid;
+  align-content: end;
+  padding: clamp(12rem, 32vw, 22rem) clamp(1rem, 5vw, 4rem) clamp(2rem, 5vw, 3.4rem);
+  background: var(--night);
+  color: var(--ink);
+  border-top: 3px solid var(--ink);
+}
+
+.end__sky { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+
+.end__sky-day {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    #8E76E8 0%, #B49BF0 18%, #DCB3EE 34%, #FFC2DA 50%,
+    #FFD5B0 66%, #FFE9A8 80%, #FFD05C 100%);
+}
+/* Morning is the floor: with no script, or with motion turned off, the scene
+   arrives already lit. Script adds `is-dusk` on load and takes it away again
+   when the scene is actually on screen, so the sun genuinely rises. */
+.end__sky-night {
+  position: absolute; inset: 0;
+  background: linear-gradient(180deg,
+    #140D28 0%, #241A3E 30%, #3C2A5C 58%, #6B4270 82%, #96507A 100%);
+  opacity: 0;
+  transition: opacity 2.4s cubic-bezier(.4, 0, .2, 1);
+}
+.end.is-dusk .end__sky-night { opacity: 1; }
+
+.end__stars { position: absolute; inset: 0 0 30% 0; opacity: 0; transition: opacity 1.6s ease .2s; }
+.end.is-dusk .end__stars { opacity: 1; }
+.end__stars i {
+  position: absolute;
+  left: var(--x); top: var(--y);
+  width: var(--s); height: var(--s);
+  border-radius: 50%;
+  background: #FFF6E9;
+  animation: end-twinkle 4.4s ease-in-out var(--d) infinite alternate;
+}
+@keyframes end-twinkle { from { opacity: .25; scale: .7; } to { opacity: 1; scale: 1; } }
+
+.end__sun {
+  position: absolute;
+  left: 50%; top: clamp(.6rem, 2vw, 1.75rem);
+  width: clamp(150px, 26vw, 300px);
+  translate: -50% calc(var(--py) * -16px);
+  opacity: 1;
+  transition: translate 2.8s cubic-bezier(.3, .8, .25, 1), opacity 1.4s ease .6s;
+}
+.end.is-dusk .end__sun { translate: -50% calc(54px + var(--py) * -16px); opacity: 0; }
+.end__sun svg { display: block; width: 100%; height: auto; }
+.end__rays { transform-origin: 110px 110px; animation: end-spin 70s linear infinite; }
+@keyframes end-spin { to { rotate: 360deg; } }
+
+.end__cloud {
+  position: absolute; display: block;
+  width: clamp(150px, 26vw, 320px); height: clamp(30px, 5vw, 58px);
+  border-radius: 999px;
+  background: rgba(255, 246, 233, .62);
+}
+.end__cloud::before, .end__cloud::after { content: ""; position: absolute; border-radius: 999px; background: inherit; }
+.end__cloud::before { width: 44%; height: 150%; left: 14%; bottom: 0; }
+.end__cloud::after  { width: 32%; height: 118%; right: 13%; bottom: 0; }
+.end__cloud--1 { top: clamp(.5rem, 2vw, 1.75rem); left: -16%; animation: end-drift 88s linear infinite; }
+.end__cloud--2 { top: clamp(6.5rem, 17vw, 13rem); right: -18%; scale: .6; animation: end-drift 116s linear infinite reverse; }
+@keyframes end-drift { to { translate: 74vw 0; } }
+
+.end__birds {
+  position: absolute; top: clamp(2.2rem, 6vw, 5rem); left: 6%;
+  width: clamp(60px, 11vw, 130px); height: auto;
+  animation: end-birds 20s ease-in-out infinite alternate;
+}
+@keyframes end-birds { to { translate: 4vw -2vh; } }
+
+.end__plane {
+  position: absolute; top: clamp(4.5rem, 12vw, 9rem); left: -14%;
+  width: clamp(48px, 8vw, 110px); height: auto;
+  rotate: -7deg;
+  animation: end-fly 34s linear infinite;
+}
+@keyframes end-fly {
+  0%   { translate: 0 0; opacity: 0; }
+  6%   { opacity: 1; }
+  50%  { translate: 66vw 14vh; }
+  94%  { opacity: 1; }
+  100% { translate: 126vw 28vh; opacity: 0; }
+}
+
+/* the horizon, drawn in CSS. The band is deep enough that the hill crest
+   clears the closing text block at every width. */
+.end__ground { position: absolute; inset: auto 0 0 0; height: 58%; }
+.end__hill { position: absolute; display: block; }
+.end__hill--far {
+  inset: 0 0 0;
+  background: #C1A6F0;
+  border-radius: 66% 48% 0 0 / 100% 92% 0 0;
+}
+.end__hill--near {
+  inset: 32% -10% 0;
+  background: #7C5FC9;
+  border-radius: 54% 68% 0 0 / 100% 76% 0 0;
+}
+
+.end__house {
+  position: absolute; left: 5%; bottom: 26%;
+  width: clamp(46px, 6vw, 76px);
+  translate: calc(var(--px) * -3px) 0;
+}
+.end__roof {
+  display: block;
+  width: 0; height: 0;
+  border-left: calc(clamp(46px, 6vw, 76px) / 2) solid transparent;
+  border-right: calc(clamp(46px, 6vw, 76px) / 2) solid transparent;
+  border-bottom: calc(clamp(46px, 6vw, 76px) * .42) solid #241A3E;
+}
+.end__wall {
+  display: flex; align-items: center; justify-content: space-around;
+  height: calc(clamp(46px, 6vw, 76px) * .62);
+  padding: 0 14%;
+  background: var(--cream);
+  border: 3px solid #241A3E; border-top: 0;
+}
+.end__window { width: 22%; height: 38%; background: var(--yel-2); border: 2.5px solid #241A3E; }
+.end__door { width: 17%; height: 62%; background: var(--pink-2); border: 2.5px solid #241A3E; }
+
+.end__snail {
+  position: absolute; right: 6%; bottom: 20%;
+  width: clamp(30px, 4.5vw, 54px); height: auto;
+  translate: calc(var(--px) * -5px) 0;
+}
+
+/* ── the words on the horizon ───────────────────────────────────────────── */
+
+.end__body {
+  display: grid; justify-items: center; text-align: center;
+  gap: clamp(.5rem, 1.6vw, .9rem);
+  width: 100%;
+}
+
+.end__hello {
+  display: block;
+  text-decoration: none;
+  color: var(--yel-2);
+  border-radius: 18px;
+}
+.end__hello-word {
+  display: block;
+  font-family: var(--serif); font-weight: 800;
+  font-size: clamp(5rem, 27vw, 20rem);
+  line-height: .78;
+  letter-spacing: -.055em;
+  text-transform: lowercase;
+  -webkit-text-stroke: 4px var(--ink);
+  paint-order: stroke fill;
+  text-shadow: 8px 9px 0 rgba(36, 26, 62, .34);
+  rotate: -2deg;
+  transition: color .25s ease, translate .25s cubic-bezier(.2, .9, .25, 1);
+}
+.end__hello:hover .end__hello-word { color: var(--cream); translate: 0 -6px; }
+.end__hello:active .end__hello-word { translate: 0 4px; }
+
+/* the hand-drawn underline, drawn as an SVG-free double rule */
+.end__hello::after {
+  content: "";
+  display: block;
+  width: min(72ch, 84%); height: clamp(8px, 1.6vw, 16px);
+  margin: .18em auto 0;
+  border-radius: 999px;
+  background: var(--pink-2);
+  rotate: -1deg;
+  transform-origin: left center;
+  scale: 1 .82;
+}
+
+.end__sub {
+  margin: clamp(.4rem, 1.4vw, 1rem) 0 0;
+  max-width: 34ch;
+  font-size: clamp(.98rem, 2.2vw, 1.14rem);
+  color: var(--ink);
+  text-wrap: pretty;
+}
+
+.end__links {
+  margin: clamp(.8rem, 2.4vw, 1.4rem) 0 0;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(.5rem, 1.6vw, .9rem);
+}
+.end__link {
+  display: grid; gap: .1rem; justify-items: center;
+  padding: .7rem 1.15rem;
+  border: 3px solid var(--ink); border-radius: 16px;
+  background: var(--cream); color: var(--ink);
+  text-decoration: none;
+  box-shadow: 5px 5px 0 rgba(36, 26, 62, .38);
+  transition: translate .16s cubic-bezier(.2, .9, .25, 1), background .16s ease;
+}
+.end__link:nth-child(2) { background: var(--pink-1); }
+.end__link:hover { translate: 3px 3px; box-shadow: 2px 2px 0 rgba(36, 26, 62, .38); }
+.end__link-label, .end__link { font-family: var(--serif); font-weight: 800; font-size: 1.12rem; letter-spacing: -.02em; }
+.end__link { font-family: var(--sans); }
+.end__link-hint {
+  font-family: var(--mono); font-weight: 400;
+  font-size: .68rem; letter-spacing: .04em;
+  color: var(--ink-60);
+  overflow-wrap: anywhere;
+}
+
+/* the brand lockup */
+.lockup {
+  margin: clamp(1.4rem, 4vw, 2.4rem) 0 0;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
+  gap: .55rem .8rem;
+  padding: .75rem 1.2rem;
+  border: 3px solid var(--ink); border-radius: 26px;
+  background: rgba(255, 246, 233, .86);
+  max-width: 34rem;
+}
+.lockup__mark { display: block; width: 30px; }
+.lockup__mark svg { display: block; width: 100%; height: auto; }
+.lockup__name { font-family: var(--serif); font-weight: 800; font-size: 1.16rem; letter-spacing: -.02em; }
+.lockup__rule { display: block; width: 22px; height: 2.5px; border-radius: 2px; background: var(--ink-40); }
+.lockup__tag {
+  font-family: var(--mono); font-size: .66rem;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-60);
+}
+
+.stamp {
+  margin: clamp(.6rem, 2vw, 1rem) auto 0;
+  width: clamp(88px, 13vw, 116px); height: auto;
+  rotate: -11deg;
+  opacity: .8;
+}
+.stamp__ring { font-family: var(--mono); font-weight: 700; }
+.stamp circle, .stamp text { stroke: var(--cream); }
+.stamp text { fill: var(--cream); stroke: none; }
+
+.end__micro {
+  margin: clamp(.8rem, 2vw, 1.2rem) 0 0;
+  max-width: 52ch;
+  font-family: var(--mono);
+  font-size: clamp(.64rem, 1.5vw, .72rem);
+  line-height: 1.7; letter-spacing: .02em;
+  color: var(--cream);
+  text-wrap: pretty;
+}
+
+/* ── narrow screens ────────────────────────────────────────────────────── */
+
+@media (max-width: 700px) {
+  /* there is no room beside a full-width closing column, so the two little
+     horizon props step aside rather than sit on top of the text */
+  .end__house, .end__snail { display: none; }
+}
+
+@media (max-width: 620px) {
+  .btn-big {
+    grid-template-columns: 1fr;
+    grid-template-areas: "label" "mail" "arrow";
+    justify-items: start;
+  }
+  .btn-big__arrow { rotate: -35deg; }
+  .lockup { flex-direction: column; gap: .4rem; }
+  .lockup__rule { display: none; }
+  .end__links { flex-direction: column; align-items: stretch; }
+  .end__link { width: min(100%, 22rem); margin-inline: auto; }
+}
+
+/* ── reduced motion: the page arrives already finished ─────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .cta__stars, .cta__cloud, .cta__plane, .cta__word,
+  .end__stars i, .end__rays, .end__cloud, .end__birds, .end__plane {
+    animation: none !important;
+  }
+  .cta__word { opacity: 1; translate: none; rotate: 0deg; scale: 1; }
+  .btn-big, .way__art, .end__hello-word, .end__link { transition: none; }
+
+  /* the scene is already morning and stays morning: the script never asks for
+     dusk under reduced motion, and if anything slipped through it is undone */
+  .end__sky-night, .end__stars, .end__sun { transition: none; }
+  .end.is-dusk .end__sky-night,
+  .end.is-dusk .end__stars { opacity: 0; }
+  .end.is-dusk .end__sun { opacity: 1; }
+}

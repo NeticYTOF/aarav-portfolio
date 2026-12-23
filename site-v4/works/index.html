@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>works — aarav singh</title>
+<meta name="description" content="Ten fictional businesses, each built as its own website, installed as applications on a desktop operating system." />
+<meta name="robots" content="noindex" />
+<link rel="canonical" href="./os.html" />
+
+<!--
+  /works/ now forwards to /works/os.html, the literal OS.
+
+  It used to load ../js/os.js, the earlier shell. That file is retired: the
+  new OS composes fifteen modules under js/os/ and owns the same concerns
+  properly. Keeping both meant two focus owners, two Escape handlers and two
+  arrow-key bindings all live on one page — they happened to coexist because
+  of listener ordering, which is luck, not design.
+
+  The plain index of all ten worlds is not lost: it lives at ./fallback.html
+  and works with JavaScript disabled. That fallback is why this forward is
+  safe — there is still a way to reach every world if the OS fails to boot.
+-->
+
+<!-- Instant forward for normal navigation: no flash of this page. -->
+<meta http-equiv="refresh" content="0; url=./os.html" />
+<link rel="canonical" href="./os.html" />
+
+<style>
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    background: #F6F1E7; color: #17151F;
+    font: 400 16px/1.6 ui-serif, "Iowan Old Style", Georgia, serif;
+  }
+  .go { text-align: center; padding: 2rem; }
+  a { color: #6B5B8E; }
+  p { margin: .5rem 0; }
+  .noscript { max-width: 34rem; text-align: left; margin-top: 2rem; }
+  .noscript ul { padding-left: 1.1rem; }
+</style>
+</head>
+<body>
+  <div class="go">
+    <p>Opening the works desktop&hellip;</p>
+
+    <!-- If scripting is off, this forward does not run. Give the visitor the
+         full list of worlds inline rather than a dead end. -->
+    <noscript>
+      <div class="noscript">
+        <p><strong>Ten businesses, ten websites.</strong> Each is a complete site
+           with its own type, palette, motion and interaction.</p>
+        <ul>
+          <li><a href="../worlds/soluna-house/">Soluna House</a> — boutique coastal hotel</li>
+          <li><a href="../worlds/moss-and-form/">Moss &amp; Form</a> — botanical architecture studio</li>
+          <li><a href="../worlds/neon-noodle-club/">Neon Noodle Club</a> — late-night ramen &amp; listening bar</li>
+          <li><a href="../worlds/tide/">Tide / Tide</a> — surf school &amp; ocean club</li>
+          <li><a href="../worlds/paper-moon-press/">Paper Moon Press</a> — independent publishing</li>
+          <li><a href="../worlds/vanta-cycleworks/">Vanta Cycleworks</a> — boutique bicycle workshop</li>
+          <li><a href="../worlds/pomelo-studios/">Pomelo Studios</a> — ceramics &amp; home objects</li>
+          <li><a href="../worlds/orbital-common/">Orbital Common</a> — creative technology research</li>
+          <li><a href="../worlds/miel-market/">Miel Market</a> — neighbourhood grocery</li>
+          <li><a href="../worlds/aerie-radio/">Aerie Radio</a> — independent internet radio</li>
+        </ul>
+        <p><a href="./fallback.html">Plain index of all ten</a></p>
+      </div>
+    </noscript>
+  </div>
+
+  <!-- Same destination for anything the meta refresh misses. -->
+  <script>location.replace('./os.html');</script>
+</body>
+</html>

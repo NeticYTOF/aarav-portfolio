@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>works os — aarav singh</title>
+<meta name="description" content="A desktop operating system with ten fictional business websites installed as applications. Soluna House, Moss &amp; Form, Neon Noodle Club, Tide, Paper Moon Press, Vanta Cycleworks, Pomelo Studios, Orbital Common, Miel Market and Aerie Radio." />
+<meta name="theme-color" content="#17151F" />
+
+<!-- Load order is a contract, not a preference. This sheet owns the tokens and
+     the page frame; the four below own the desktop surface, the windows, the
+     chrome and the file explorer, in that order, because each one reads the
+     scale or the tokens defined before it. css/os.css is deliberately NOT
+     loaded: it carries the previous shell's .grid / .icon / .frame / .app
+     rules, which are the same class names with a different layout. -->
+<link rel="stylesheet" href="./os-entry.css" />
+<link rel="stylesheet" href="../css/os/desktop.css" />
+<link rel="stylesheet" href="../css/os/wm.css" />
+<link rel="stylesheet" href="../css/os/chrome.css" />
+<link rel="stylesheet" href="../css/os/explorer.css" />
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2317151F'/%3E%3Cpath d='M8 21l8-11 8 11z' fill='%23F7B267'/%3E%3Ccircle cx='16' cy='21' r='3' fill='%236D5BD0'/%3E%3C/svg%3E" />
+</head>
+<body>
+
+<a class="skip" href="#os-desktop">skip to the desktop</a>
+
+<!-- ══ header ═════════════════════════════════════════════════════════════
+     Slim, and sized to --os-head-h: the desktop measures itself against
+     100dvh - 6rem, so a header that grew past that would silently steal
+     height the window manager had already budgeted. The two links are the
+     escape hatches — the OS is the experience, not the only way in. -->
+<header class="os-shell">
+  <a class="os-shell__brand" href="../">
+    <span class="os-shell__brand-mark" aria-hidden="true"></span>
+    <span>aarav</span>
+  </a>
+  <h1 class="os-shell__title">works os</h1>
+  <nav class="os-shell__links" aria-label="other ways to see this work">
+    <a href="./index.html">works index</a>
+    <a href="./fallback.html">plain list, no script</a>
+  </nav>
+  <p class="os-shell__live" data-os-live role="status" aria-live="polite"></p>
+</header>
+
+<main>
+
+<!-- ══ the desktop ═════════════════════════════════════════════════════════
+     `hidden` in the shipped document and revealed by the composition root as
+     its first successful act. If every module below fails to load, this stays
+     hidden and the plain list further down is what the visitor gets — which is
+     the outcome the boot contract asks for: a working partial OS, never a
+     blank screen.
+
+     The three containers are the anchors the modules look for: .os is the
+     stacking context and the z-scale, .frame is the screen, and the two inner
+     layers are where windows and chrome mount. -->
+  <section id="os-desktop" class="os" data-os-root hidden aria-labelledby="os-desktop-title">
+    <h2 id="os-desktop-title" class="sr-only">The works desktop — ten business websites installed as applications</h2>
+
+    <div class="frame" data-frame>
+
+      <div class="wallpaper" data-wallpaper aria-hidden="true">
+        <i class="wall__hill wall__hill--far"></i>
+        <i class="wall__hill wall__hill--near"></i>
+        <i class="wall__spark wall__spark--1"></i>
+        <i class="wall__spark wall__spark--2"></i>
+        <i class="wall__spark wall__spark--3"></i>
+      </div>
+
+      <!-- The icon layer. desktop.js owns its contents; the element itself is
+           here so the module never has to create the surface it draws on. -->
+      <ul class="grid" data-grid role="list"
+          aria-label="Applications on this desktop. Tab or arrow to move, Enter to open."></ul>
+
+      <p class="note" data-note>system note — <b>10</b> worlds installed. no two built the same way.</p>
+
+      <!-- Diagnostics. Hidden on a clean load; populated by the composition
+           root when a module fails. Deliberately inside the screen and above
+           the icon layer, because a failure report nobody can see is not a
+           report. -->
+      <div class="os-diag" data-os-diag hidden role="alert">
+        <p class="os-diag__head">system report</p>
+        <p class="os-diag__body" data-os-diag-body>
+          Some parts of this desktop did not start. Everything else still works —
+          the full list of businesses is below.
+        </p>
+        <ul class="os-diag__list" data-os-diag-list></ul>
+        <p class="os-diag__foot">
+          Prefer a plain list? <a href="./fallback.html">Open all ten worlds without JavaScript</a>.
+        </p>
+      </div>
+
+      <p class="bin" data-bin hidden>bin — nothing here. ten worlds, zero deletions.</p>
+    </div>
+
+    <!-- Windows mount here. Kept outside .frame so a window dragged to the
+         bezel is not clipped by the screen's own overflow. -->
+    <div class="os-windows" data-window-layer aria-label="Open windows"></div>
+
+    <!-- Chrome. The taskbar and the start menu both anchor to this layer's top
+         edge, which is why it exists in markup rather than being built: the
+         menu's position is a percentage of this box, not a measured pixel. -->
+    <div class="os-chrome" data-chrome></div>
+  </section>
+
+
+  <!-- ══ the plain list ═════════════════════════════════════════════════════
+       The floor under the whole OS. Plain markup, no script, ten businesses
+       with their trade and one line. It is always present and always one
+       scroll away, so no failure mode of the desktop can take the work with
+       it. -->
+  <section id="os-plain" class="os-plain" aria-labelledby="os-plain-title">
+    <h2 id="os-plain-title" class="sr-only">All ten business websites as a plain list</h2>
+
+    <p class="os-plain__lede">Ten businesses. Each one is a complete website with its own design system — type, palette, motion and interaction, built separately rather than reskinned from one template.</p>
+
+    <ol class="os-plain__list">
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/soluna-house/">
+        <span class="os-plain__num">01</span>
+        <span class="os-plain__name">Soluna House</span>
+        <span class="os-plain__trade">boutique coastal hotel</span>
+        <span class="os-plain__line">slow mornings, sea air, and a sunrise you can scrub through</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/moss-and-form/">
+        <span class="os-plain__num">02</span>
+        <span class="os-plain__name">Moss &amp; Form</span>
+        <span class="os-plain__trade">botanical architecture studio</span>
+        <span class="os-plain__line">buildings designed around plants, light and earth</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/neon-noodle-club/">
+        <span class="os-plain__num">03</span>
+        <span class="os-plain__name">Neon Noodle Club</span>
+        <span class="os-plain__trade">late-night ramen &amp; listening bar</span>
+        <span class="os-plain__line">noodles until 3am, records till the sun comes up</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/tide/">
+        <span class="os-plain__num">04</span>
+        <span class="os-plain__name">Tide / Tide</span>
+        <span class="os-plain__trade">surf school &amp; ocean club</span>
+        <span class="os-plain__line">lessons, wetsuits, and a room with a very big window</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/paper-moon-press/">
+        <span class="os-plain__num">05</span>
+        <span class="os-plain__name">Paper Moon Press</span>
+        <span class="os-plain__trade">independent publishing</span>
+        <span class="os-plain__line">books made slowly, by hand, in small runs</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/vanta-cycleworks/">
+        <span class="os-plain__num">06</span>
+        <span class="os-plain__name">Vanta Cycleworks</span>
+        <span class="os-plain__trade">boutique bicycle workshop</span>
+        <span class="os-plain__line">frames built to be repaired in ten years, not thrown away</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/pomelo-studios/">
+        <span class="os-plain__num">07</span>
+        <span class="os-plain__name">Pomelo Studios</span>
+        <span class="os-plain__trade">ceramics &amp; home objects</span>
+        <span class="os-plain__line">thrown stoneware for tables you actually eat at</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/orbital-common/">
+        <span class="os-plain__num">08</span>
+        <span class="os-plain__name">Orbital Common</span>
+        <span class="os-plain__trade">creative technology research</span>
+        <span class="os-plain__line">tools for people who make things on screens</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/miel-market/">
+        <span class="os-plain__num">09</span>
+        <span class="os-plain__name">Miel Market</span>
+        <span class="os-plain__trade">neighbourhood grocery</span>
+        <span class="os-plain__line">the shop that knows what you buy every week</span></a></li>
+
+      <li class="os-plain__item"><a class="os-plain__link" href="../worlds/aerie-radio/">
+        <span class="os-plain__num">10</span>
+        <span class="os-plain__name">Aerie Radio</span>
+        <span class="os-plain__trade">independent internet radio</span>
+        <span class="os-plain__line">someone in a room, choosing what plays next</span></a></li>
+    </ol>
+
+    <p class="os-plain__foot">
+      Want the desktop instead of the list?
+      <a href="#os-desktop">Open the works OS</a>
+      <noscript> — the desktop is drawn with JavaScript, which is switched off on this page. Every link above works without it.</noscript>
+    </p>
+  </section>
+
+</main>
+
+
+<!-- ═══════════════════════════════════════════════════════════════════════
+     THE COMPOSITION ROOT
+
+     This is the only script on the page, and its whole job is assembly. The
+     twenty modules under ../js/os/ are loaded one at a time, each inside its
+     own try/catch, each contributing to a shared context object. A module that
+     fails to load, throws during mount, or returns the wrong thing is reported
+     in the diagnostics panel and skipped; everything else keeps working.
+
+     Three rules this file follows, and why:
+
+       1. Nothing is imported statically. A static import that 404s takes the
+          entire module graph with it, which would white-screen the page for a
+          reason the visitor has no way to see. Dynamic import fails one file.
+
+       2. There is no second source of truth. The event bus is the store's own
+          bus (state.js exports one object with on/off/emit AND get/set/patch).
+          The taskbar reads windows from ctx.wm and nothing else. The icon layer
+          reads its order from ctx.store. No module's state is mirrored here.
+
+       3. No fallback implementation of any subsystem. A missing window
+          manager means no windows, and the report says so in words rather than
+          hiding the absence behind a shim that would then become the thing
+          everyone actually uses.
+
+     Mount order is fixed: state -> fs -> persist -> apps -> wm -> desktop ->
+     taskbar -> startmenu -> contextmenu -> shortcuts -> theme -> a11y ->
+     mobile -> boot. Each module may read the ones before it out of ctx and must
+     tolerate undefined for the rest. Boot goes last with ctx.ready set to the
+     assembly below, so the splash covers a finished desktop rather than
+     revealing an empty one.
+     ═══════════════════════════════════════════════════════════════════════ -->
+<script type="module">
+(async function compose() {
+  'use strict';
+
+  // ── the anchors ──────────────────────────────────────────────────────────
+  // Queried once, up front. Everything downstream reads these; nothing
+  // downstream re-queries, so there is exactly one description of where the
+  // desktop's parts are.
+
+  const desktop = document.getElementById('os-desktop');
+  const chromeLayer = document.querySelector('[data-chrome]');
+  const live = document.querySelector('[data-os-live]');
+  const diag = {
+    box: document.querySelector('[data-os-diag]'),
+    body: document.querySelector('[data-os-diag-body]'),
+    list: document.querySelector('[data-os-diag-list]'),
+  };
+
+  if (!desktop) return; // nothing to assemble into; the plain list stands alone
+
+  // ── diagnostics ──────────────────────────────────────────────────────────
+  // Collected as data first, painted once at the end. A module that fails
+  // mid-assembly should not yank the panel open from under the boot splash.
+
+  const failures = [];
+
+  const fail = (module, why) => {
+    failures.push({ module, why });
+    try { console.warn(`[os] ${module} did not start:`, why); } catch { /* no console */ }
+  };
+
+  const paintDiagnostics = () => {
+    if (!failures.length || !diag.box) return;
+    diag.box.hidden = false;
+
+    if (diag.list) {
+      diag.list.replaceChildren(...failures.map(({ module, why }) => {
+        const li = document.createElement('li');
+        const tag = document.createElement('span');
+        tag.className = 'os-diag__mod';
+        tag.textContent = module;
+        const why_el = document.createElement('span');
+        why_el.className = 'os-diag__why';
+        why_el.textContent = why;
+        li.append(tag, why_el);
+        return li;
+      }));
+    }
+
+    if (diag.body) {
+      const n = failures.length;
+      diag.body.textContent =
+        `${n} of ${ASSEMBLY.length} modules did not start. ` +
+        `Everything else on this desktop still works, and all ten businesses are listed below.`;
+    }
+
+    // Announced, not just painted: a failure the visitor cannot perceive is
+    // not a failure they can route around.
+    announce(
+      `${n} module${n === 1 ? '' : 's'} failed to start. ` +
+      'The rest of the desktop is working. A plain list of all ten businesses is below.',
+      { assertive: true }
+    );
+  };
+
+  // ── announcements ────────────────────────────────────────────────────────
+  // Written before a11y.js exists, and re-pointed at it once it does. There is
+  // always one live region with the same behaviour, so no caller has to know
+  // whether accessibility has loaded yet.
+
+  let region = live;
+  const announce = (text, opts = {}) => {
+    if (!region) return;
+    try {
+      region.textContent = '';
+      // A same-text update is not re-announced by most screen readers, so the
+      // message is cleared and rewritten on the next frame.
+      requestAnimationFrame(() => { region.textContent = text; });
+      if (opts.assertive) region.setAttribute('aria-live', 'assertive');
+    } catch { /* a live region that refuses is not fatal */ }
+  };
+
+  // ── ctx ──────────────────────────────────────────────────────────────────
+  // Built empty and filled as modules land. Every field may be undefined: the
+  // contract says a module degrades rather than throws when a dependency is
+  // missing, and that only works if the field is honestly absent.
+
+  const ctx = {
+    root: desktop,
+    bus: null,
+    store: null,
+    fs: null,
+    wm: null,
+    apps: null,
+    theme: null,
+    shortcuts: null,
+    a11y: null,
+    // The composition root's own extras. Not part of the pinned ctx contract,
+    // so they are namespaced under one key: a module reading ctx can tell at a
+    // glance what the contract promised it and what the root is offering.
+    announce,
+    handles: [],      // teardown handles, in mount order, for destroy()
+    desktop: null,    // desktop.js handle
+    startMenu: null,  // startmenu.js controller
+    contextMenu: null,// contextmenu.js controller
+    taskbar: null,    // taskbar.js controller
+  };
+
+  // ── the loader ───────────────────────────────────────────────────────────
+  // One module, one attempt, one outcome. Dynamic import is the only reason a
+  // missing file degrades instead of fatal; the try/catch is the only reason a
+  // throwing module does too.
+
+  const load = async (name, run) => {
+    try {
+      const outcome = await run();
+      return outcome;
+    } catch (err) {
+      fail(name, describe(err));
+      return null;
+    }
+  };
+
+  // The message a visitor can act on. A bare "Failed to fetch dynamically
+  // imported module" tells them nothing about which part is missing.
+  const describe = (err) => {
+    if (!err) return 'unknown error';
+    const msg = String(err.message || err);
+    if (/dynamically imported module|error loading/i.test(msg)) return 'could not be loaded';
+    if (/indexeddb|quota|transaction/i.test(msg)) return 'storage unavailable in this browser';
+    return msg.length > 140 ? `${msg.slice(0, 137)}…` : msg;
+  };
+
+  // ── the assembly ─────────────────────────────────────────────────────────
+  // Named in one list so the diagnostics panel can say "3 of 14", and so the
+  // order below is the order the panel implies.
+
+  const ASSEMBLY = [
+    'state', 'filesystem', 'persistence', 'app registry', 'file explorer',
+    'window manager', 'desktop icons', 'taskbar', 'start menu', 'context menus',
+    'keyboard shortcuts', 'theme', 'accessibility', 'mobile layout', 'boot',
+  ];
+
+  const assemble = async () => {
+    // 1. State. One object that is both the event bus and the shared state
+    //    slice, so the desktop has one history rather than two.
+    await load('state', async () => {
+      const m = await import('../js/os/state.js');
+      if (typeof m.mount === 'function') m.mount(ctx);
+      const store = m.store ?? m.default;
+      if (!store || typeof store.on !== 'function') {
+        throw new Error('state.js exported no event bus');
+      }
+      ctx.bus = store;
+      ctx.store = store;
+      return store;
+    });
+
+    // 2. Filesystem. Awaited, and deliberately so: mount() opens the IndexedDB
+    //    disk and seeds it, and resolves only once seeded. Fire-and-forget
+    //    here would hand every later module a half-built disk, which reads as
+    //    "File Explorer sometimes shows six apps" and sends the next person
+    //    hunting in the wrong file entirely.
+    await load('filesystem', async () => {
+      const m = await import('../js/os/fs.js');
+      if (typeof m.mount !== 'function') throw new Error('fs.js exported no mount');
+      const handle = await m.mount(ctx);
+      ctx.fs = handle?.fs ?? m.fs ?? null;
+      if (!ctx.fs) throw new Error('fs.js exposed no filesystem');
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 3. Persistence. Window geometry, icon position and preferences, so it
+    //    goes in before anything that has geometry worth saving. A corrupt or
+    //    absent key is what a returning visitor with cleared storage has, and
+    //    persist.js is required to degrade to that rather than throw.
+    await load('persistence', async () => {
+      const m = await import('../js/os/persist.js');
+      const handle = typeof m.mount === 'function' ? m.mount(ctx) : null;
+      if (!handle) throw new Error('persist.js exported no mount');
+      ctx.persist = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 4. App registry. The ten businesses plus the File Explorer. The
+    //    explorer is a system app: its id, 'sys:explorer', lives only here and
+    //    in the window manager, never as a string on the filesystem, where
+    //    meta.app is a boolean and nothing else.
+    await load('app registry', async () => {
+      const m = await import('../js/os/apps.js');
+      const api = typeof m.mount === 'function' ? m.mount(ctx) : m;
+      ctx.apps = api ?? null;
+      if (typeof ctx.apps?.list !== 'function') {
+        throw new Error('apps.js exposed no list()');
+      }
+      return api;
+    });
+
+    // 5. File Explorer. Registers itself into ctx.apps, which is why it comes
+    //    after the registry and not with the other applications.
+    await load('file explorer', async () => {
+      const m = await import('../js/os/explorer.js');
+      if (typeof m.mount !== 'function') throw new Error('explorer.js exported no mount');
+      const handle = m.mount(ctx);
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 6. Window manager. Draggable, resizable, persisted windows. wm.mount
+    //    assigns itself to ctx.wm, so the handle it returns is only a
+    //    teardown — reading open()/list() off that handle would be reading the
+    //    wrong object.
+    await load('window manager', async () => {
+      const m = await import('../js/os/wm.js');
+      const handle = m.mount(ctx);
+      ctx.handles.push(handle);
+      if (typeof ctx.wm?.open !== 'function' || typeof ctx.wm?.list !== 'function') {
+        throw new Error('wm.js exposed no open()/list()');
+      }
+      return ctx.wm;
+    });
+
+    // 7. Desktop icons. Draws the ten applications on the screen surface and
+    //    reads their open state from ctx.wm, never from the DOM.
+    await load('desktop icons', async () => {
+      const m = await import('../js/os/desktop.js');
+      const handle = m.mount(ctx);
+      ctx.desktop = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 8. Taskbar. Binds to ctx.wm directly — its only source of truth, with
+    //    no DOM scan that could disagree with it.
+    await load('taskbar', async () => {
+      const m = await import('../js/os/taskbar.js');
+      const handle = m.mount(ctx);
+      ctx.taskbar = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 9. Start menu. Mounts its panel into the chrome layer so the panel
+    //    anchors to the taskbar's top edge by percentage rather than by a
+    //    measured pixel that a resize would invalidate.
+    await load('start menu', async () => {
+      const m = await import('../js/os/startmenu.js');
+      const handle = m.mount(ctx);
+      ctx.startMenu = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 10. Context menus. One delegated listener; targets are found by data
+    //     attribute, so nothing here registers rows.
+    await load('context menus', async () => {
+      const m = await import('../js/os/contextmenu.js');
+      const handle = typeof m.mount === 'function' ? m.mount(ctx) : m.default(ctx);
+      ctx.contextMenu = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 11. Keyboard shortcuts. The action map is the composition root's job:
+    //     these are the verbs only the root can perform, and every one is a
+    //     call into a module that already exists.
+    await load('keyboard shortcuts', async () => {
+      const m = await import('../js/os/shortcuts.js');
+      const handle = m.mount(ctx, shortcutActions());
+      ctx.shortcuts = handle;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 12. Theme. Re-tints --accent as the focused business changes, which is
+    //     why it mounts after the window manager it reads the focus from.
+    await load('theme', async () => {
+      const m = await import('../js/os/theme.js');
+      const handle = m.mount(ctx);
+      ctx.theme = handle?.theme ?? handle ?? null;
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    // 13. Accessibility. Owns Escape, the focus traps and the roving tab
+    //     stops, so it mounts after every layer it will be trapping.
+    await load('accessibility', async () => {
+      const m = await import('../js/os/a11y.js');
+      const a11y = typeof m.mount === 'function' ? m.mount(ctx)
+        : typeof m.installA11y === 'function' ? m.installA11y(ctx)
+        : null;
+      if (!a11y) throw new Error('a11y.js exposed no mount');
+      ctx.a11y = a11y;
+      ctx.handles.push(a11y);
+      return a11y;
+    });
+
+    // 14. Mobile layout. Self-disables above 760px, so importing it costs
+    //     nothing on a desktop and the phone path is never missing.
+    await load('mobile layout', async () => {
+      const m = await import('../js/os/mobile.js');
+      const handle = m.mount(ctx);
+      ctx.handles.push(handle);
+      return handle;
+    });
+
+    bridgeEvents();
+
+    // 15. Boot, last, with the assembled desktop as its ready callback. The
+    //     splash then covers a finished OS and lifts at ~785ms rather than
+    //     revealing an empty screen at 520ms while every other module is still
+    //     loading.
+    await load('boot', async () => {
+      const m = await import('../js/os/boot.js');
+      const handle = m.mount({ ...ctx, ready: async () => {} });
+      ctx.handles.push(handle);
+      return handle;
+    });
+  };
+
+  // ── cross-module wiring ──────────────────────────────────────────────────
+  // The three bridges the modules cannot build themselves, because each end
+  // belongs to a module that knows nothing about the other. Event names are the
+  // ones each side already emits; nothing is duplicated or re-derived.
+
+  const bridgeEvents = () => {
+    const bus = ctx.bus;
+    if (!bus || typeof bus.on !== 'function') return;
+
+    // The taskbar fires 'start:toggle' and 'ctx:open' on the bus rather than
+    // importing the menus, and the menus have no handle on the bar. This is
+    // the join between two modules that each know only their own side.
+    bus.on('start:toggle', (d) => {
+      try { ctx.startMenu?.toggle?.(d?.trigger); } catch { /* the menu is optional */ }
+    });
+
+    bus.on('ctx:open', (d) => {
+      try { ctx.contextMenu?.open?.(d?.kind ?? 'desktop', d ?? {}); }
+      catch { /* a menu that will not open is not a dead end */ }
+    });
+
+    // A context-menu row was chosen. The menu dispatches this and knows
+    // nothing about windows, so the root is what turns "close this" into a
+    // window manager call.
+    bus.on('ctx:action', (d) => {
+      const action = d?.action ?? '';
+      const id = d?.windowId ?? d?.payload?.id ?? null;
+      if (!id) return;
+      try {
+        if (action === 'close') ctx.wm?.close?.(id);
+        else if (action === 'minimize') ctx.wm?.minimize?.(id);
+        else if (action === 'restore' || action === 'focus') ctx.wm?.focus?.(id);
+        else if (action === 'maximize') ctx.wm?.toggleMaximize?.(id);
+      } catch { /* an action the manager refuses is not fatal */ }
+    });
+
+    // A world finished loading inside its window. Not announced — apps.js has
+    // its own status line for that — but it is the one moment the desktop has
+    // something new to say, so the tray indicator is left to the manager.
+
+    // ── announcements ──────────────────────────────────────────────────────
+    // The window lifecycle already publishes every one of these on the bus.
+    // The root only reads them and speaks; it never re-derives window state to
+    // find out what changed.
+
+    // `win:focus` carries { id, previous } and no appId, so the name is
+    // resolved through the manager's own list rather than assumed.
+    const nameOf = (id) => {
+      try {
+        const rec = (ctx.wm?.list?.() ?? []).find((w) => String(w?.id) === String(id));
+        return appName(rec?.appId ?? id) ?? (id ? 'Window' : null);
+      } catch { return id ? 'Window' : null; }
+    };
+
+    bus.on('win:open', (d) => {
+      announce(`${appName(d?.appId) ?? nameOf(d?.id) ?? 'Window'} opened.`);
+    });
+    bus.on('win:close', (d) => {
+      announce(`${appName(d?.appId) ?? nameOf(d?.id) ?? 'Window'} closed.`);
+    });
+    bus.on('win:minimize', (d) => {
+      const name = appName(d?.appId) ?? nameOf(d?.id) ?? 'Window';
+      announce(d?.minimized === false ? `${name} restored.` : `${name} minimised.`);
+    });
+    bus.on('win:maximize', (d) => {
+      const name = appName(d?.appId) ?? nameOf(d?.id) ?? 'Window';
+      announce(d?.maximized ? `${name} maximised.` : `${name} restored.`);
+    });
+  };
+
+  const appName = (appId) => {
+    if (!appId) return null;
+    try { return ctx.apps?.get?.(appId)?.name ?? null; } catch { return null; }
+  };
+
+  // Launching is one verb with two routes. The registry is tried first because
+  // it knows how to build a window's contents; the manager is the fallback and
+  // is the only route for a system app the registry has no content for.
+  const launch = (app) => {
+    const id = typeof app === 'string' ? app : app?.id;
+    if (!id) return null;
+    try {
+      const opened = ctx.apps?.open?.(id);
+      if (opened) return opened;
+    } catch { /* fall through to the manager */ }
+    try { return ctx.wm?.open?.(id) ?? null; } catch { return null; }
+  };
+
+  // The shortcut action map, keyed by the ids shortcuts.js actually publishes.
+  // Every verb here is one the root alone can perform — it needs the window
+  // list, the start-menu controller and the icon layer, which between them no
+  // single module holds.
+  const focusedWindow = () => {
+    try { return ctx.wm?.list?.().find?.((w) => w && w.focused) ?? null; }
+    catch { return null; }
+  };
+
+  const shortcutActions = () => ({
+    start: (c) => ctx.startMenu?.toggle?.(c?.trigger),
+    help: () => ctx.shortcuts?.toggleHelp?.(),
+    desktop: () => ctx.desktop?.focusFirst?.(),
+    showDesktop: () => {
+      try {
+        for (const w of ctx.wm?.list?.() ?? []) {
+          if (w && w.state !== 'minimized') ctx.wm.minimize(w.id);
+        }
+      } catch { /* nothing open is a valid state */ }
+    },
+    search: () => ctx.taskbar?.toggleSearch?.(),
+    context: (c) => ctx.contextMenu?.openFor?.(c?.event?.target),
+    cycleWindow: () => ctx.wm?.cycle?.(1),
+    cycleWindowNext: () => ctx.wm?.cycle?.(1),
+    cycleWindowPrev: () => ctx.wm?.cycle?.(-1),
+    windowClose: () => {
+      const w = focusedWindow();
+      if (w?.id) ctx.wm?.close?.(w.id);
+    },
+    windowMinimize: () => {
+      const w = focusedWindow();
+      if (w?.id) ctx.wm?.minimize?.(w.id);
+    },
+    windowToggleMax: () => {
+      const w = focusedWindow();
+      if (w?.id) ctx.wm?.toggleMaximize?.(w.id);
+    },
+  });
+
+  // ── the last-resort surface ──────────────────────────────────────────────
+  // Two failure modes the per-module try/catch cannot cover: an error thrown
+  // by a listener nobody wrapped, and a rejected promise nobody awaited. Both
+  // are reported into the same panel, because both end with the visitor looking
+  // at a half-desktop and no explanation.
+
+  const noteStray = (what, err) => {
+    if (failures.some((f) => f.why === describe(err))) return; // already counted
+    fail(what, describe(err));
+    paintDiagnostics();
+  };
+
+  window.addEventListener('error', (e) => noteStray('desktop', e.error ?? e.message));
+  window.addEventListener('unhandledrejection', (e) => noteStray('desktop', e.reason));
+
+  // ── run it ───────────────────────────────────────────────────────────────
+  // The desktop is revealed BEFORE the assembly, so a module that hangs cannot
+  // cost the visitor the surface. What they see first is the wallpaper and the
+  // chrome, which is already a desktop, and it fills in as modules land.
+
+  desktop.hidden = false;
+  document.documentElement.classList.add('has-js');
+  setDate();
+
+  const started = performance.now();
+  await assemble();
+  paintDiagnostics();
+
+  try {
+    ctx.bus?.emit?.('os:booted', { ms: Math.round(performance.now() - started) });
+  } catch { /* the bus is not load-bearing for the reveal */ }
+
+  // One clean API on window, for the console and for anything else that wants
+  // to drive the desktop without importing a module.
+  window.worksOS = {
+    ctx,
+    launch,
+    announce,
+    failures,
+    booted: () => ({ ms: Math.round(performance.now() - started), failures: failures.slice() }),
+    destroy() {
+      // Reverse mount order: a module torn down before something it registered
+      // with is how a listener outlives the element it points at.
+      for (const handle of ctx.handles.slice().reverse()) {
+        if (handle && typeof handle.destroy === 'function') {
+          try { handle.destroy(); } catch { /* already gone */ }
+        }
+      }
+      ctx.handles.length = 0;
+    },
+  };
+
+  // The date sits in the frame's status line. Nothing reads it, so it is
+  // written here rather than pulled out of a module that would then have to
+  // know about a status line it does not own.
+  function setDate() {
+    const node = desktop.querySelector('[data-date]');
+    if (!node) return;
+    node.textContent = new Date().toLocaleDateString(undefined, {
+      weekday: 'short', day: 'numeric', month: 'long',
+    });
+  }
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Miel Market — the shop on Fig &amp; Rind</title>
+<meta name="description" content="Miel Market, a neighbourhood grocery and food marketplace on the corner of Fig and Rind. Six aisles, forty-one growers, and a shopfront that opens when you knock.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23FFF6E6'/%3E%3Crect x='9' y='13' width='14' height='12' rx='3' fill='%23F2B94B' stroke='%233B2B24' stroke-width='2'/%3E%3Crect x='7' y='8' width='18' height='5' rx='2' fill='%23E65E4C' stroke='%233B2B24' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<!-- The type system asks for a painted-shopfront signage gothic and a
+     shopkeeper's marker hand. Both were names that only exist on the
+     author's machine, so every heading silently rendered in a system
+     grotesque. Signika and Kalam are what those tokens are reaching
+     for; the local names stay in the stacks as fallbacks so the page
+     still reads correctly if the webfont never arrives. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Signika:wght@300;400;500;600;700&family=Kalam:wght@300;400;700&display=swap">
+<a class="skip" href="#market">Skip to the market</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand__mark" aria-hidden="true">
+      <svg viewBox="0 0 40 44" focusable="false">
+        <path d="M9 16h22v20a4 4 0 0 1-4 4H13a4 4 0 0 1-4-4z" fill="#F2B94B" stroke="#3B2B24" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M8 8h24v8H8z" fill="#E65E4C" stroke="#3B2B24" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M15 22h10" stroke="#3B2B24" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="30" cy="7" r="4" fill="#F2B94B" stroke="#3B2B24" stroke-width="2.4"/>
+        <path d="M30 3v-2" stroke="#3B2B24" stroke-width="2.4" stroke-linecap="round"/>
+      </svg>
+    </span>
+    <span class="brand__words">
+      <span class="brand__name">Miel Market</span>
+      <span class="brand__sub">Fig &amp; Rind Corner · since 1998</span>
+    </span>
+  </a>
+
+  <nav class="topnav" aria-label="Sections of the market">
+    <a href="#market">Aisles</a>
+    <a href="#shelves">This week</a>
+    <a href="#counter">Your basket</a>
+    <a href="#hours">Hours</a>
+  </nav>
+
+  <button class="basketbtn" id="basketBtn" type="button" aria-controls="counter">
+    <span class="basketbtn__label">Basket</span>
+    <span class="basketbtn__count" id="basketCount">0</span>
+  </button>
+</header>
+
+<main>
+  <!-- ══════════════ HERO — the illustrated storefront ══════════════ -->
+  <section class="hero" id="top">
+    <div class="hero__copy">
+      <p class="eyebrow">Neighbourhood grocery &amp; food marketplace</p>
+      <h1 class="hero__title">The shop that knows<br><em>what you buy every week.</em></h1>
+      <p class="hero__lede">Six aisles, forty-one growers within nine miles, a bread counter that starts at five, and somebody behind the till who remembers that you take the small honey. Knock and we open.</p>
+      <p class="hero__hint">
+        <span class="hero__hint-knock" aria-hidden="true"></span>
+        Tap the shopfront to open the market
+      </p>
+    </div>
+
+    <div class="storefront" id="storefront">
+      <svg class="shop" viewBox="0 0 720 520" role="img" aria-labelledby="shopTitle shopDesc">
+        <title id="shopTitle">The Miel Market shopfront</title>
+        <desc id="shopDesc">A cream shopfront with a striped tomato and cream awning, two lit windows, a berry double door, crates of produce and a flower pot on the pavement.</desc>
+        <defs>
+          <linearGradient id="awnShade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3B2B24" stop-opacity=".26"/>
+            <stop offset="1" stop-color="#3B2B24" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="doorGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F2B94B" stop-opacity=".95"/>
+            <stop offset="1" stop-color="#F2B94B" stop-opacity=".45"/>
+          </linearGradient>
+
+          <!-- ── painted material ───────────────────────────────────
+               The shopfront used to be eight mathematically exact
+               rectangles carrying a 5px stroke. Real paint is not
+               like that: it sits unevenly, the edge wanders where
+               the brush lifted, and the pigment pools. These three
+               primitives are what turn the geometry into paint. -->
+
+          <!-- pigment wash: uneven coverage across a flat fill.
+               This was originally authored as a multiply of the source
+               against noise-derived alpha, and it cost 70 luminance
+               levels on the hero — the mint sky arrived as dark sage
+               and the cream plaster as grey. That is a recolour, not a
+               wash. Multiplying black over a pale ground always will.
+               Instead the noise displaces the colour in both
+               directions around its own mean, so coverage gets uneven
+               without the mean moving: the patch mean stays within a
+               couple of levels of the flat fill it replaced. -->
+          <filter id="wash" x="-6%" y="-6%" width="112%" height="112%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014 0.021" numOctaves="4" seed="17" result="pigment"/>
+            <feColorMatrix in="pigment" type="saturate" values="0" result="grey"/>
+            <feComponentTransfer in="grey" result="banded">
+              <feFuncR type="linear" slope="0.34" intercept="0.83"/>
+              <feFuncG type="linear" slope="0.34" intercept="0.83"/>
+              <feFuncB type="linear" slope="0.34" intercept="0.83"/>
+            </feComponentTransfer>
+            <feComposite in="banded" in2="SourceGraphic" operator="in" result="pooled"/>
+            <feBlend in="SourceGraphic" in2="pooled" mode="multiply"/>
+          </filter>
+
+          <!-- brushed edge: the wobble a loaded brush leaves behind.
+               This is what stops a mathematically exact circle or a
+               ruler-straight wall edge from reading as vector. -->
+          <filter id="brushed" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.03 0.05" numOctaves="3" seed="5" result="wobble"/>
+            <feDisplacementMap in="SourceGraphic" in2="wobble" scale="4.5"
+              xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+
+          <!-- the tooth of the paper itself, over the whole plate.
+               Greyscale noise pushed to full contrast; the rect's own
+               opacity sets how much of it lands on the paint. -->
+          <filter id="tooth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="4" seed="31" result="grain"/>
+            <feColorMatrix in="grain" type="saturate" values="0"/>
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="2.1" intercept="-0.55"/>
+              <feFuncG type="linear" slope="2.1" intercept="-0.55"/>
+              <feFuncB type="linear" slope="2.1" intercept="-0.55"/>
+            </feComponentTransfer>
+          </filter>
+
+          <!-- pigment pooling, low in the sky and wide across the plaster -->
+          <radialGradient id="poolSky" cx=".5" cy=".92" r=".95">
+            <stop offset="0" stop-color="#93D2A0"/>
+            <stop offset=".62" stop-color="#A8D8B0" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="poolWall" cx=".42" cy=".36" r=".84">
+            <stop offset="0" stop-color="#FFFDF6"/>
+            <stop offset=".55" stop-color="#F6EAD4" stop-opacity=".55"/>
+            <stop offset="1" stop-color="#E4D2B4" stop-opacity=".85"/>
+          </radialGradient>
+          <linearGradient id="pave" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#F7C55F"/>
+            <stop offset=".45" stop-color="#F2B94B"/>
+            <stop offset="1" stop-color="#DFA238"/>
+          </linearGradient>
+          <linearGradient id="winGlow" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FFE8A8"/>
+            <stop offset=".5" stop-color="#F2B94B"/>
+            <stop offset="1" stop-color="#E0A233"/>
+          </linearGradient>
+        </defs>
+
+        <!-- sky: a wash with the pigment pooled low, not a flat mint card -->
+        <g filter="url(#wash)">
+          <rect width="720" height="520" fill="#A8D8B0"/>
+          <rect width="720" height="520" fill="url(#poolSky)"/>
+        </g>
+        <circle class="sun" cx="118" cy="72" r="34" fill="#F2B94B" stroke="#3B2B24" stroke-width="4" filter="url(#brushed)"/>
+        <!-- birds on two offset passes, so the sky is never empty.
+             Drawn at the left of the plate: the drift keyframe carries
+             them across and off the right edge. -->
+        <g class="birds" fill="none" stroke="#9B4963" stroke-width="4" stroke-linecap="round">
+          <path class="bird" d="M86 62q10-11 20 0M86 62q-10-11-20 0"/>
+        </g>
+        <g class="birds birds--b" fill="none" stroke="#9B4963" stroke-width="3" stroke-linecap="round">
+          <path class="bird" d="M150 96q8-9 16 0M150 96q-8-9-16 0"/>
+        </g>
+
+        <!-- pavement -->
+        <g filter="url(#wash)">
+          <path d="M0 450h720v70H0z" fill="url(#pave)"/>
+        </g>
+        <path d="M0 450h720" stroke="#3B2B24" stroke-width="5" filter="url(#brushed)"/>
+        <g stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" opacity=".9">
+          <path d="M60 486h40M170 486h40M300 486h40M430 486h40M560 486h40M620 486h40"/>
+        </g>
+
+        <!-- building: cream across a real tonal range, edges that wander -->
+        <g filter="url(#wash)">
+          <rect x="80" y="160" width="560" height="292" rx="10" fill="#FFF6E6"/>
+          <rect x="80" y="160" width="560" height="292" rx="10" fill="url(#poolWall)"/>
+        </g>
+        <g filter="url(#brushed)">
+          <rect x="80" y="160" width="560" height="292" rx="10" fill="none" stroke="#3B2B24" stroke-width="5"/>
+          <rect x="64" y="140" width="592" height="28" rx="8" fill="#F2B94B" stroke="#3B2B24" stroke-width="5"/>
+        </g>
+
+        <!-- the painter's own drag strokes, over the plaster -->
+        <g stroke-linecap="round" fill="none" filter="url(#brushed)">
+          <g stroke="#E8D6B4" stroke-width="13" opacity=".5">
+            <path d="M96 196q120-7 250 2t254-3"/>
+            <path d="M92 438q150 8 268-2t276 4"/>
+          </g>
+          <g stroke="#FBEEDA" stroke-width="7" opacity=".55">
+            <path d="M104 214q90-5 180 1t186-2"/>
+            <path d="M300 452q80-6 150 2"/>
+          </g>
+        </g>
+
+        <!-- wall texture -->
+        <g stroke="#E65E4C" stroke-width="3" opacity=".22" stroke-linecap="round">
+          <path d="M100 246h48M148 246h40M490 246h44M534 246h50"/>
+        </g>
+
+        <!-- windows: lit from within, glass catching the sky -->
+        <g filter="url(#wash)" class="winlight">
+          <rect x="132" y="272" width="152" height="146" rx="10" fill="url(#winGlow)"/>
+          <rect x="436" y="272" width="152" height="146" rx="10" fill="url(#winGlow)"/>
+        </g>
+        <g filter="url(#brushed)" fill="none" stroke="#3B2B24">
+          <rect x="132" y="272" width="152" height="146" rx="10" stroke-width="5"/>
+          <rect x="436" y="272" width="152" height="146" rx="10" stroke-width="5"/>
+          <rect x="146" y="286" width="124" height="60" rx="6" fill="#FFF6E6" stroke-width="3"/>
+          <rect x="450" y="286" width="124" height="60" rx="6" fill="#FFF6E6" stroke-width="3"/>
+        </g>
+        <!-- reflected sky in the upper glass, and the mullions -->
+        <g fill="#FFFFFF" opacity=".3">
+          <path d="M150 290h56l-56 52z"/>
+          <path d="M454 290h56l-56 52z"/>
+        </g>
+        <g fill="#9B4963">
+          <circle cx="168" cy="366" r="11"/><circle cx="196" cy="372" r="14"/><circle cx="228" cy="364" r="10"/>
+        </g>
+        <g fill="#A8D8B0" stroke="#3B2B24" stroke-width="3">
+          <path d="M470 346q-14-18 2-30 14 10 12 28z"/>
+          <path d="M508 346q16-16 4-30-16 8-16 28z"/>
+        </g>
+        <g stroke="#3B2B24" stroke-width="4" fill="none">
+          <path d="M208 272v146"/>
+          <path d="M512 272v146"/>
+        </g>
+
+        <!-- the board over the door: painted once, in Signika's skeleton -->
+        <g filter="url(#wash)">
+          <rect x="268" y="236" width="184" height="44" rx="22" fill="#FFF6E6"/>
+        </g>
+        <rect x="268" y="236" width="184" height="44" rx="22" fill="none" stroke="#3B2B24" stroke-width="4" filter="url(#brushed)"/>
+        <text x="360" y="264" text-anchor="middle" font-size="18" font-weight="700" letter-spacing="2.4" fill="#3B2B24" style="font-family:Signika,sans-serif">FRESH &amp; LOCAL</text>
+
+        <!-- door: berry frame, warm light leaking round the edge -->
+        <g filter="url(#wash)">
+          <rect x="296" y="292" width="128" height="160" rx="8" fill="#9B4963"/>
+        </g>
+        <rect x="296" y="292" width="128" height="160" rx="8" fill="none" stroke="#3B2B24" stroke-width="5" filter="url(#brushed)"/>
+        <rect x="306" y="302" width="108" height="150" fill="url(#doorGlow)" class="door__glow"/>
+        <g class="door door--l" filter="url(#brushed)">
+          <rect x="306" y="302" width="52" height="150" rx="4" fill="#FFF6E6" stroke="#3B2B24" stroke-width="3"/>
+          <rect x="315" y="314" width="34" height="52" rx="3" fill="#F2B94B" stroke="#3B2B24" stroke-width="3"/>
+          <circle cx="350" cy="392" r="5" fill="#3B2B24"/>
+        </g>
+        <g class="door door--r" filter="url(#brushed)">
+          <rect x="362" y="302" width="52" height="150" rx="4" fill="#FFF6E6" stroke="#3B2B24" stroke-width="3"/>
+          <rect x="371" y="314" width="34" height="52" rx="3" fill="#F2B94B" stroke="#3B2B24" stroke-width="3"/>
+          <circle cx="370" cy="392" r="5" fill="#3B2B24"/>
+        </g>
+        <path class="door__spill" d="M300 452l120 0 60 62H240z" fill="#F2B94B" opacity="0"/>
+        <path d="M346 470h28" stroke="#3B2B24" stroke-width="4" stroke-linecap="round" opacity=".35"/>
+
+        <!-- crates, pitched produce, chalk on the side -->
+        <g class="crate">
+          <g filter="url(#wash)">
+            <rect x="106" y="404" width="76" height="46" rx="5" fill="#FFF6E6"/>
+          </g>
+          <g filter="url(#brushed)" fill="none" stroke="#3B2B24">
+            <rect x="106" y="404" width="76" height="46" rx="5" stroke-width="4"/>
+            <path d="M106 418h76" stroke-width="3"/>
+          </g>
+          <g filter="url(#wash)">
+            <circle cx="126" cy="402" r="13" fill="#E65E4C"/>
+            <circle cx="156" cy="400" r="14" fill="#E65E4C"/>
+          </g>
+          <g filter="url(#brushed)" fill="none" stroke="#3B2B24" stroke-width="3" stroke-linecap="round">
+            <circle cx="126" cy="402" r="13"/>
+            <circle cx="156" cy="400" r="14"/>
+            <path d="M126 389v-8M156 386v-8"/>
+          </g>
+        </g>
+        <g class="crate crate--b">
+          <g filter="url(#wash)">
+            <rect x="188" y="414" width="70" height="36" rx="5" fill="#FFF6E6"/>
+          </g>
+          <g filter="url(#brushed)" fill="none" stroke="#3B2B24">
+            <rect x="188" y="414" width="70" height="36" rx="5" stroke-width="4"/>
+            <path d="M205 414q10-22 20 0zM232 414q10-18 18 0z" fill="#A8D8B0" stroke-width="3"/>
+          </g>
+          <!-- the shopkeeper's own tally, chalked on the crate end -->
+          <g stroke="#3B2B24" stroke-width="2.6" stroke-linecap="round" opacity=".42" fill="none">
+            <path d="M236 424v18M244 424v18M228 430h24M228 437h24"/>
+          </g>
+        </g>
+
+        <!-- flower pot, terracotta washed with berry. The head of the
+             plant leans with the wind; the pot does not. -->
+        <g filter="url(#wash)">
+          <path d="M596 452h44l-6-34h-32z" fill="#9B4963"/>
+        </g>
+        <g filter="url(#brushed)">
+          <path d="M596 452h44l-6-34h-32z" fill="none" stroke="#3B2B24" stroke-width="4" stroke-linejoin="round"/>
+        </g>
+        <g class="bloom" filter="url(#brushed)">
+          <path d="M618 418v-30" stroke="#3B2B24" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <g fill="#F2B94B" stroke="#3B2B24" stroke-width="3">
+            <circle cx="600" cy="384" r="10"/><circle cx="636" cy="378" r="11"/><circle cx="618" cy="366" r="9"/>
+          </g>
+          <path d="M604 398q-14-10-20-2 10 10 20 2zM632 396q14-12 20-4-10 10-20 4z" fill="#A8D8B0" stroke="#3B2B24" stroke-width="3"/>
+        </g>
+
+        <!-- A-frame board -->
+        <g transform="translate(470 388)" filter="url(#brushed)">
+          <path d="M0 62l10-58h58l10 58z" fill="#3B2B24" stroke="#3B2B24" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M12 12h54M12 26h54M12 40h36" stroke="#FFF6E6" stroke-width="4" stroke-linecap="round" fill="none"/>
+        </g>
+
+        <!-- awning shade -->
+        <rect x="80" y="196" width="560" height="42" fill="url(#awnShade)"/>
+
+        <!-- the tooth of the whole plate: grain over every painted
+             surface, including the ones that were already right.
+             NORMAL rather than multiply, at .12 — both measured on a
+             frozen scene against the grain removed. Multiply at .40
+             gave tooth +4.18 but dragged the plate down 9.5 luminance
+             levels; normal at .12 gives tooth +2.59 and moves the mean
+             by +0.3, which is the honest trade on a pale ground. -->
+        <rect width="720" height="520" filter="url(#tooth)" opacity=".12" style="mix-blend-mode:normal" pointer-events="none"/>
+      </svg>
+
+      <div class="awning" id="awning" aria-hidden="true">
+        <span class="awning__stripe"></span><span class="awning__stripe"></span><span class="awning__stripe"></span>
+        <span class="awning__stripe"></span><span class="awning__stripe"></span><span class="awning__stripe"></span>
+        <span class="awning__stripe"></span><span class="awning__stripe"></span><span class="awning__stripe"></span>
+      </div>
+
+      <button class="doorhit" id="doorHit" type="button" aria-controls="shelves" aria-expanded="false">
+        <span class="doorhit__open" aria-hidden="true">OPEN</span>
+        <span class="sr">Open the market</span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ══════════════ TRUST STRIP ══════════════ -->
+  <section class="strip" aria-label="How we trade">
+    <ul class="strip__list">
+      <li><strong>7 days</strong> open, shutters up at six</li>
+      <li><strong>41 growers</strong> inside nine miles</li>
+      <li><strong>Foot delivery</strong> by Wednesday's grandson</li>
+      <li><strong>Bring it back</strong> — a jar too heavy, we take it</li>
+    </ul>
+  </section>
+
+  <!-- ══════════════ AISLES ══════════════ -->
+  <section class="section" id="market">
+    <div class="section__head">
+      <p class="eyebrow">The shop floor</p>
+      <h2 class="section__title">Six aisles, in the order Mrs. Alvarez walks them</h2>
+      <p class="section__lede">Pick one and the shelves below narrow down to it. Or don't — most weeks we just carry what came in that morning.</p>
+    </div>
+
+    <ul class="aisles">
+      <li><button class="aisle" type="button" data-aisle="fruitveg">
+        <span class="aisle__no">01</span>
+        <span class="aisle__name">Fruit &amp; Veg</span>
+        <span class="aisle__meta">24 growers · crates at dawn</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><circle cx="24" cy="28" r="14" fill="#E65E4C" stroke="#3B2B24" stroke-width="3"/><path d="M24 14V8M24 14l8-5M24 14l-8-5" stroke="#3B2B24" stroke-width="3.4" stroke-linecap="round" fill="none"/></svg>
+        </span>
+      </button></li>
+      <li><button class="aisle" type="button" data-aisle="pantry">
+        <span class="aisle__no">02</span>
+        <span class="aisle__name">Pantry</span>
+        <span class="aisle__meta">flour, oil, tinned things, vinegar</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><rect x="12" y="18" width="24" height="22" rx="4" fill="#F2B94B" stroke="#3B2B24" stroke-width="3"/><rect x="10" y="10" width="28" height="8" rx="3" fill="#E65E4C" stroke="#3B2B24" stroke-width="3"/></svg>
+        </span>
+      </button></li>
+      <li><button class="aisle" type="button" data-aisle="bakery">
+        <span class="aisle__no">03</span>
+        <span class="aisle__name">Bakery</span>
+        <span class="aisle__meta">from five, gone by four</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M8 32c0-11 8-18 16-18s16 7 16 18z" fill="#F2B94B" stroke="#3B2B24" stroke-width="3"/><path d="M17 22l6 6M27 18l6 6" stroke="#3B2B24" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        </span>
+      </button></li>
+      <li><button class="aisle" type="button" data-aisle="flowers">
+        <span class="aisle__no">04</span>
+        <span class="aisle__name">Flowers</span>
+        <span class="aisle__meta">cut at six, wrapped in newspaper</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M24 34V18" stroke="#3B2B24" stroke-width="3" stroke-linecap="round"/><circle cx="24" cy="12" r="7" fill="#9B4963" stroke="#3B2B24" stroke-width="3"/><path d="M24 26q-10-6-14 0 8 6 14 0z" fill="#A8D8B0" stroke="#3B2B24" stroke-width="3"/></svg>
+        </span>
+      </button></li>
+      <li><button class="aisle" type="button" data-aisle="dairy">
+        <span class="aisle__no">05</span>
+        <span class="aisle__name">Dairy &amp; Eggs</span>
+        <span class="aisle__meta">two farms, one very good cream</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M16 34c-5-6-5-14 4-20 5 6 5 14-4 20z" fill="#FFF6E6" stroke="#3B2B24" stroke-width="3"/><path d="M30 34c-5-6-5-14 4-20 5 6 5 14-4 20z" fill="#FFF6E6" stroke="#3B2B24" stroke-width="3"/></svg>
+        </span>
+      </button></li>
+      <li><button class="aisle" type="button" data-aisle="honey">
+        <span class="aisle__no">06</span>
+        <span class="aisle__name">Honey &amp; Preserves</span>
+        <span class="aisle__meta">the reason the jar has your name on it</span>
+        <span class="aisle__glyph" aria-hidden="true">
+          <svg viewBox="0 0 48 48" focusable="false"><path d="M14 20h20v18a4 4 0 0 1-4 4H18a4 4 0 0 1-4-4z" fill="#F2B94B" stroke="#3B2B24" stroke-width="3"/><rect x="12" y="12" width="24" height="8" rx="3" fill="#E65E4C" stroke="#3B2B24" stroke-width="3"/></svg>
+        </span>
+      </button></li>
+    </ul>
+  </section>
+
+  <!-- ══════════════ SHELVES (gated behind the shutters) ══════════════ -->
+  <section class="section section--shelves" id="shelves">
+    <div class="section__head">
+      <p class="eyebrow">Today's shelves</p>
+      <h2 class="section__title" id="seasonTitle">What came in this week</h2>
+      <p class="section__lede" id="seasonNote">Spring is short here — the first outdoor radishes, bundles of asparagus, and eggs from the Oram road.</p>
+    </div>
+
+    <div class="controls">
+      <div class="dial" role="group" aria-label="Seasonal mode">
+        <span class="dial__label">Seasonal mode</span>
+        <div class="dial__seasons" id="seasonBtns">
+          <button type="button" data-season="spring" aria-pressed="true">Spring</button>
+          <button type="button" data-season="summer" aria-pressed="false">Summer</button>
+          <button type="button" data-season="autumn" aria-pressed="false">Autumn</button>
+          <button type="button" data-season="winter" aria-pressed="false">Winter</button>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Filter shelves by aisle">
+        <span class="filters__label">Aisle</span>
+        <div class="filters__chips" id="filterChips">
+          <button type="button" class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+        </div>
+      </div>
+    </div>
+
+    <p class="shelfcount" id="shelfCount" role="status"></p>
+
+    <div class="market-body" id="marketBody">
+      <ul class="shelves" id="shelfGrid"></ul>
+    </div>
+
+    <!-- The shutter used to be one flat maroon rectangle, 1160x821 —
+         21% of the whole document with almost nothing painted on it.
+         It is now the inside face of the shutter box: corrugations
+         running the height, a hanging OPEN sign, chalked opening hours,
+         rust creeping from the bottom rail, and light leaking under the
+         door. The sign still says the market is shut, but it is a room,
+         not a colour swatch. -->
+    <div class="shutter" id="shutter">
+      <svg class="shutter__plate" viewBox="0 0 1160 821" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+
+          <linearGradient id="slatLight" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#3B2B24" stop-opacity=".30"/>
+            <stop offset=".26" stop-color="#FFF6E6" stop-opacity=".16"/>
+            <stop offset=".62" stop-color="#3B2B24" stop-opacity=".10"/>
+            <stop offset="1" stop-color="#3B2B24" stop-opacity=".28"/>
+          </linearGradient>
+          <linearGradient id="boxFloor" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#3B2B24" stop-opacity="0"/>
+            <stop offset=".72" stop-color="#3B2B24" stop-opacity=".38"/>
+            <stop offset="1" stop-color="#2A1D18" stop-opacity=".62"/>
+          </linearGradient>
+          <radialGradient id="leak" cx=".5" cy="1" r=".8">
+            <stop offset="0" stop-color="#F2B94B" stop-opacity=".55"/>
+            <stop offset=".5" stop-color="#F2B94B" stop-opacity=".14"/>
+            <stop offset="1" stop-color="#F2B94B" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="rust" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8A4630" stop-opacity="0"/>
+            <stop offset="1" stop-color="#8A4630" stop-opacity=".5"/>
+          </linearGradient>
+          <filter id="slatGrain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4" seed="23" result="g"/>
+            <feColorMatrix in="g" type="saturate" values="0"/>
+            <feComponentTransfer>
+              <feFuncR type="linear" slope="2.2" intercept="-0.6"/>
+              <feFuncG type="linear" slope="2.2" intercept="-0.6"/>
+              <feFuncB type="linear" slope="2.2" intercept="-0.6"/>
+            </feComponentTransfer>
+          </filter>
+          <filter id="slatEdge" x="-2%" y="-2%" width="104%" height="104%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.02 0.06" numOctaves="3" seed="9" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="3.5" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+        </defs>
+
+        <rect width="1160" height="821" fill="#9B4963"/>
+        <!-- corrugations: each slat lit from the left, shadowed right -->
+        <g>
+          <rect width="1160" height="821" fill="url(#slatLight)"/>
+          <rect width="1160" height="821" fill="url(#rust)"/>
+        </g>
+        <g stroke="#3B2B24" stroke-opacity=".42" stroke-width="2">
+          <path d="M0 26H1160M0 58H1160M0 90H1160M0 122H1160M0 154H1160M0 186H1160M0 218H1160
+                   M0 250H1160M0 282H1160M0 314H1160M0 346H1160M0 378H1160M0 410H1160M0 442H1160
+                   M0 474H1160M0 506H1160M0 538H1160M0 570H1160M0 602H1160M0 634H1160M0 666H1160
+                   M0 698H1160M0 730H1160M0 762H1160M0 794H1160"/>
+        </g>
+        <g stroke="#FFF6E6" stroke-opacity=".13" stroke-width="1.5">
+          <path d="M0 30H1160M0 94H1160M0 158H1160M0 222H1160M0 286H1160M0 350H1160M0 414H1160
+                   M0 478H1160M0 542H1160M0 606H1160M0 670H1160M0 734H1160M0 798H1160"/>
+        </g>
+
+        <!-- the roller housing and its bottom rail -->
+        <rect x="0" y="0" width="1160" height="34" fill="#6E3249" filter="url(#slatEdge)"/>
+        <rect x="0" y="784" width="1160" height="37" fill="#5A2739" filter="url(#slatEdge)"/>
+
+        <!-- guide rails down both sides -->
+        <g filter="url(#slatEdge)">
+          <rect x="16" y="0" width="26" height="821" fill="#7A3852"/>
+          <rect x="1118" y="0" width="26" height="821" fill="#7A3852"/>
+        </g>
+
+        <!-- rust blooms creeping up from the bottom rail -->
+        <g fill="#8A4630" opacity=".34">
+          <ellipse cx="196" cy="790" rx="74" ry="26"/>
+          <ellipse cx="742" cy="798" rx="58" ry="20"/>
+          <ellipse cx="1054" cy="784" rx="46" ry="18"/>
+        </g>
+
+        <!-- the ghost of a sign painted on the shutter years ago, still
+             legible under the berry, lives in HTML rather than in here.
+             This plate is preserveAspectRatio="none", so at 390 the
+             x and y scales differ by more than 2x and any <text> inside
+             it is stretched into an unreadable smear. The corrugations,
+             rails and rust are abstract and stretch fine; lettering
+             does not. -->
+
+
+        <!-- a shaft of afternoon light raking down the slats, placed
+             right of centre so it does not cross the notice either -->
+        <g opacity=".26">
+          <path d="M760 34 L900 34 L1010 821 L870 821 Z" fill="#FFF6E6"/>
+          <path d="M900 34 L940 34 L1050 821 L1010 821 Z" fill="#FFF6E6" opacity=".5"/>
+        </g>
+
+        <rect x="0" y="0" width="1160" height="821" fill="url(#boxFloor)"/>
+
+        <!-- the tooth of the painted steel: NORMAL at the same measured
+             .12 the shopfront uses, and last in the paint order so it
+             sits over the corrugations, the rails and the rust -->
+        <rect width="1160" height="821" filter="url(#slatGrain)" opacity=".12" style="mix-blend-mode:normal"/>
+      </svg>
+
+      <p class="shutter__ghost" aria-hidden="true">
+        <span class="shutter__ghost-big">Grocer</span>
+        <span class="shutter__ghost-small">est. 1998</span>
+      </p>
+
+      <p class="shutter__chalk" aria-hidden="true">
+        <span>up at 7</span><span>bread 5&ndash;4</span><span>knock if late</span>
+      </p>
+
+      <div class="shutter__sign">
+        <span class="shutter__hanger" aria-hidden="true"></span>
+        <p class="shutter__big">The market&rsquo;s shut</p>
+        <p class="shutter__small">Open the shopfront above and today&rsquo;s shelves will come in.</p>
+        <button class="btn btn--berry" type="button" data-open-market>Open the market</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ THE COUNTER — basket receipt + your usual ══════════════ -->
+  <section class="section section--counter" id="counter">
+    <div class="counter">
+      <div class="counter__slip">
+        <h2 class="counter__title">Your basket</h2>
+        <p class="counter__sub">Added as you go. Carried home in your own bag.</p>
+
+        <div class="slip" id="slip">
+          <ul class="slip__lines" id="slipLines"></ul>
+          <div class="slip__total">
+            <span>Total</span>
+            <span id="slipTotal">$0.00</span>
+          </div>
+          <p class="slip__foot" id="slipFoot">Nothing in the basket yet. The little honey is on aisle 6.</p>
+        </div>
+
+        <button class="btn btn--ghost" type="button" id="emptyBtn" hidden>Empty the basket</button>
+      </div>
+
+      <div class="counter__usual">
+        <div class="stamp">
+          <p class="stamp__top">Miel Market</p>
+          <h2 class="stamp__title">Your usual</h2>
+          <ul class="stamp__list">
+            <li><span>Small jar of the raw honey</span><span class="stamp__tag">Aisle 6</span></li>
+            <li><span>Two loaves, one plain</span><span class="stamp__tag">Aisle 3</span></li>
+            <li><span>Whatever greens look happiest</span><span class="stamp__tag">Aisle 1</span></li>
+          </ul>
+          <p class="stamp__note">Kept since March. Knocked off automatically if you&rsquo;ve told us to.</p>
+          <button class="btn btn--honey" type="button" id="usualBtn">Add my usual</button>
+        </div>
+        <button class="shutbtn" type="button" id="shutBtn">Shut the shop up again</button>
+      </div>
+    </div>
+    <p class="sr" id="live" role="status" aria-live="polite"></p>
+  </section>
+
+  <!-- ══════════════ HOURS ══════════════ -->
+  <section class="section section--hours" id="hours">
+    <div class="hours">
+      <div class="clockwrap">
+        <h2 class="hours__title">When we&rsquo;re open</h2>
+        <div class="clock">
+          <svg viewBox="0 0 200 200" class="clock__face" role="img" aria-labelledby="clockTitle">
+            <title id="clockTitle">A clock showing the current shop time</title>
+            <circle cx="100" cy="100" r="92" fill="#FFF6E6" stroke="#3B2B24" stroke-width="6"/>
+            <circle cx="100" cy="100" r="80" fill="none" stroke="#9B4963" stroke-width="2" stroke-dasharray="3 9"/>
+            <g stroke="#3B2B24" stroke-width="4" stroke-linecap="round">
+              <path d="M100 22v12M100 166v12M22 100h12M166 100h12"/>
+            </g>
+            <g id="handMin" class="hand hand--min" style="--deg:0deg">
+              <path d="M100 100V38" stroke="#3B2B24" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="100" cy="100" r="6" fill="#E65E4C" stroke="#3B2B24" stroke-width="4"/>
+            </g>
+            <g id="handHour" class="hand hand--hour" style="--deg:0deg">
+              <path d="M100 100V52" stroke="#9B4963" stroke-width="9" stroke-linecap="round"/>
+            </g>
+            <g id="handSec" class="hand hand--sec" style="--sec:0deg">
+              <path d="M100 112V44" stroke="#E65E4C" stroke-width="3" stroke-linecap="round"/>
+            </g>
+            <circle cx="100" cy="100" r="7" fill="#F2B94B" stroke="#3B2B24" stroke-width="4" class="clock__pin"/>
+          </svg>
+          <p class="clock__now" id="clockNow">—</p>
+          <p class="statuspill" id="statusPill">Checking the clock…</p>
+        </div>
+      </div>
+
+      <div class="hours__list">
+        <table class="hours__table">
+          <caption class="sr">Opening hours by day</caption>
+          <tbody>
+            <tr><th scope="row">Monday – Friday</th><td>7:00 – 20:00</td></tr>
+            <tr><th scope="row">Saturday</th><td>7:30 – 20:00</td></tr>
+            <tr><th scope="row">Sunday</th><td>8:00 – 18:00</td></tr>
+            <tr><th scope="row">Tuesday, 2 – 3pm</th><td>the bread comes</td></tr>
+          </tbody>
+        </table>
+        <p class="hours__note">Shutter up at six. On the two weeks a year the Oram road floods we open late and put a chair by the door. There&rsquo;s a note on it, we don&rsquo;t need to announce it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ══════════════ FOOTER — printed as a grocery receipt ══════════════ -->
+<footer class="receipt" id="receipt">
+  <div class="receipt__sheet">
+    <svg class="tear tear--top" aria-hidden="true" viewBox="0 0 1000 12" preserveAspectRatio="none"><path d=""/></svg>
+
+    <div class="receipt__body">
+      <p class="receipt__head">MIEL MARKET</p>
+      <p class="receipt__sub">Fig &amp; Rind Corner · Open since 1998</p>
+      <p class="receipt__meta">— the good general store —</p>
+
+      <ul class="receipt__lines">
+        <li><span class="lname">Aisles, six of them</span><span class="ldots" aria-hidden="true"></span><span class="lsum">6.00</span></li>
+        <li><span class="lname"><a href="#market">What's in them</a></span><span class="ldots" aria-hidden="true"></span><span class="lsum">0.40</span></li>
+        <li><span class="lname"><a href="#shelves">This week's shelves</a></span><span class="ldots" aria-hidden="true"></span><span class="lsum">2.15</span></li>
+        <li><span class="lname"><a href="#counter">Your usual</a></span><span class="ldots" aria-hidden="true"></span><span class="lsum">9.60</span></li>
+        <li><span class="lname"><a href="#hours">When we're open</a></span><span class="ldots" aria-hidden="true"></span><span class="lsum">7.00</span></li>
+        <li><span class="lname"><a href="#top">Back to the door</a></span><span class="ldots" aria-hidden="true"></span><span class="lsum">0.00</span></li>
+      </ul>
+
+      <p class="receipt__total"><span>Subtotal, nav</span><span>25.15</span></p>
+
+      <svg class="barcode" id="barcode" viewBox="0 0 240 44" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <p class="receipt__tiny">VISA ****4417 &nbsp;·&nbsp; APPRVED &nbsp;·&nbsp; A0000 1170 19</p>
+      <p class="receipt__thanks">THANK YOU — COME AGAIN<br>we&rsquo;ll keep the small honey back</p>
+      <p class="receipt__tiny receipt__tiny--dim">Prices invented. Nothing here was ever for sale. No navigation was harmed.</p>
+    </div>
+
+    <svg class="tear tear--bot" aria-hidden="true" viewBox="0 0 1000 12" preserveAspectRatio="none"><path d=""/></svg>
+  </div>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

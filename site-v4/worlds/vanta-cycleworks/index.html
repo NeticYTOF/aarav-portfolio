@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanta Cycleworks — frames built to be repaired</title>
+<meta name="description" content="Boutique bicycle workshop. Steel, titanium and carbon frames built one at a time, documented so they can be repaired for decades.">
+<meta name="theme-color" content="#111214">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111214'/%3E%3Cpath d='M16 4v24M4 16h24' stroke='%23FF6A2A' stroke-width='3.5'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#drawing">Skip to the drawing</a>
+
+<div class="gridfield" aria-hidden="true">
+  <div class="gridfield-layer" data-depth="0.012"></div>
+  <div class="gridfield-layer" data-depth="0.028"></div>
+</div>
+<!-- The tooth: `overlay` is base-preserving and deposits almost nothing on a
+     carbon ground (measured hf delta 0.5). Normal blend at low opacity with a
+     high-amplitude noise deposits real tooth while lifting the blacks least. -->
+<svg class="grainfield" aria-hidden="true" focusable="false" preserveAspectRatio="none">
+  <filter id="benchGrain" x="0" y="0" width="100%" height="100%"
+          color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.55" numOctaves="4"
+                  seed="23" stitchTiles="stitch" result="n"/>
+    <feColorMatrix in="n" type="saturate" values="0" result="g"/>
+    <feComponentTransfer in="g">
+      <feFuncR type="linear" slope="4.5" intercept="-1.75"/>
+      <feFuncG type="linear" slope="4.5" intercept="-1.75"/>
+      <feFuncB type="linear" slope="4.5" intercept="-1.75"/>
+    </feComponentTransfer>
+  </filter>
+  <rect width="100%" height="100%" filter="url(#benchGrain)"/>
+</svg>
+
+<header class="topbar">
+  <a class="mark" href="#top">
+    <svg class="crank" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2v20M2 12h20" />
+      <circle cx="12" cy="12" r="3.1" />
+    </svg>
+    <span>Vanta<span class="mark-thin">Cycleworks</span></span>
+  </a>
+  <nav class="topnav" aria-label="Sections">
+    <a href="#drawing">Drawing</a>
+    <a href="#geometry">Geometry</a>
+    <a href="#build">Build</a>
+    <a href="#gearing">Gearing</a>
+    <a href="#route">Route</a>
+    <a href="#bench">Bench</a>
+    <a href="#record">Record</a>
+  </nav>
+  <a class="topcta" href="#fitting">Book a fitting</a>
+</header>
+
+<main id="top">
+
+  <!-- ============================ 01 DRAWING ============================ -->
+  <section class="hero" id="drawing">
+    <div class="hero-copy">
+      <p class="kicker"><span class="tick"></span>Hand-built frames — bench 03, since 2011</p>
+      <h1 class="display">Frames built to be<br>repaired in ten years,<br><em>not thrown away.</em></h1>
+      <p class="lede">
+        Every Vanta frame leaves with a dimensioned drawing, a materials record and a
+        machinist's stamp. That paperwork is the point: it is what makes the tenth
+        service as easy as the first one.
+      </p>
+      <dl class="hero-figures">
+        <div><dt>Rider-frames since 2011</dt><dd data-count="1412">0</dd></div>
+        <div><dt>Median build time</dt><dd><span data-count="94">0</span> days</dd></div>
+        <div><dt>Frames returned at year 10</dt><dd data-count="61" data-suffix="%">0</dd></div>
+      </dl>
+    </div>
+
+    <div class="stage">
+      <div class="stage-canvas">
+        <div class="bench-light" aria-hidden="true"></div>
+        <div class="bench-dust" aria-hidden="true"></div>
+        <div class="bench-sheen" aria-hidden="true"></div>
+        <p class="stage-tag stage-tag-a">Exploded assembly · all components pulled apart</p>
+        <p class="stage-tag stage-tag-b">Hover a component to draw it out · click for specification</p>
+        <svg id="frameSvg" class="drawing" viewBox="0 0 1180 790" role="img"
+             aria-label="Exploded technical drawing of a Vanta road frame with ten separated components">
+          <defs>
+            <pattern id="weave" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+              <rect width="8" height="8" fill="#1B1D21"/>
+              <rect width="4" height="4" fill="#26292E"/>
+              <rect x="4" y="4" width="4" height="4" fill="#26292E"/>
+            </pattern>
+            <linearGradient id="alu" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#EDEBE5"/>
+              <stop offset="0.45" stop-color="#C9C8C4"/>
+              <stop offset="1" stop-color="#8C8B87"/>
+            </linearGradient>
+            <linearGradient id="ti" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#D8F1FB"/>
+              <stop offset="0.5" stop-color="#A9DDF2"/>
+              <stop offset="1" stop-color="#5E9BB5"/>
+            </linearGradient>
+            <linearGradient id="paint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#FF9A66"/>
+              <stop offset="0.5" stop-color="#FF6A2A"/>
+              <stop offset="1" stop-color="#B93F12"/>
+            </linearGradient>
+            <radialGradient id="tyreG" cx="0.5" cy="0.5" r="0.5">
+              <stop offset="0.72" stop-color="#2A2D32"/>
+              <stop offset="1" stop-color="#111214"/>
+            </radialGradient>
+            <!-- one combined filter: warp the vector edges, then lay brushed metal over them -->
+            <filter id="partFinish" x="-6%" y="-6%" width="112%" height="112%"
+                    filterUnits="objectBoundingBox" primitiveUnits="userSpaceOnUse"
+                    color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3"
+                            seed="11" result="warp"/>
+              <feDisplacementMap in="SourceGraphic" in2="warp" scale="5"
+                                 xChannelSelector="R" yChannelSelector="G" result="bent"/>
+              <feTurbulence type="fractalNoise" baseFrequency="0.85 0.02" numOctaves="2"
+                            seed="4" stitchTiles="stitch" result="brush"/>
+              <feColorMatrix in="brush" type="matrix" result="grey"
+                             values="0 0 0 0 0.5  0 0 0 0 0.5  0 0 0 0 0.5  0.5 0 0 0 -0.24"/>
+              <feComposite in="grey" in2="bent" operator="in" result="clipped"/>
+              <feBlend in="bent" in2="clipped" mode="overlay"/>
+            </filter>
+          </defs>
+
+          <g class="drawing-ground">
+            <line class="datum" x1="40" y1="720" x2="1140" y2="720"></line>
+            <line class="datum datum-soft" x1="538" y1="120" x2="538" y2="760"></line>
+            <text class="datum-label" x="46" y="742">GROUND DATUM 0.000</text>
+          </g>
+
+          <g id="frameParts" class="frame-parts"></g>
+          <g id="frameCallouts" class="frame-callouts"></g>
+          <g id="frameFurniture" class="frame-furniture"></g>
+        </svg>
+
+        <div class="size-rail-wrap">
+          <div class="size-rail" role="group" aria-label="Frame size">
+            <button type="button" class="size-btn" data-size="S" aria-pressed="false">
+              <span class="size-letter">S</span>
+              <span class="size-meta">158–168 cm</span>
+              <span class="size-stack" data-size-stack>S</span>
+            </button>
+            <button type="button" class="size-btn" data-size="M" aria-pressed="true">
+              <span class="size-letter">M</span>
+              <span class="size-meta">166–176 cm</span>
+              <span class="size-stack" data-size-stack>M</span>
+            </button>
+            <button type="button" class="size-btn" data-size="L" aria-pressed="false">
+              <span class="size-letter">L</span>
+              <span class="size-meta">174–184 cm</span>
+              <span class="size-stack" data-size-stack>L</span>
+            </button>
+            <button type="button" class="size-btn" data-size="XL" aria-pressed="false">
+              <span class="size-letter">XL</span>
+              <span class="size-meta">182–194 cm</span>
+              <span class="size-stack" data-size-stack>XL</span>
+            </button>
+          </div>
+          <p class="rail-note">Geometry updates the drawing live. Numbers are the frame we cut to, in millimetres.</p>
+        </div>
+      </div>
+
+      <aside class="specpanel" id="specPanel" aria-live="polite">
+        <div class="specpanel-inner">
+          <p class="specpanel-code" id="specCode">VT-07 · ASSEMBLY</p>
+          <h2 class="specpanel-title" id="specTitle">Full assembly</h2>
+          <p class="specpanel-mat" id="specMat">Select a component on the drawing.</p>
+          <dl class="specpanel-list" id="specList">
+            <div><dt>Frames in build</dt><dd>3</dd></div>
+            <div><dt>Bench lead time</dt><dd>94 days</dd></div>
+          </dl>
+          <p class="specpanel-price" id="specPrice">From $1,840</p>
+          <a class="specpanel-link" href="#build">Open the configurator</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ============ GEOMETRY — the spec sheet: title runs down a left rail ============ -->
+  <section class="sheet" id="geometry" aria-labelledby="geo-h">
+    <header class="sheet-head">
+      <p class="rail-code">VT-07 · dimension sheet</p>
+      <h2 class="rail-title" id="geo-h">Four sizes,<br>one handling.</h2>
+      <p class="rail-unit">all figures in millimetres</p>
+    </header>
+
+    <p class="sheet-lede">
+      Size changes the numbers, never the character. Reach, stack and wheelbase move
+      together so a 181 cm rider and a 168 cm rider get the same front end and the same
+      brake feel at the hands.
+    </p>
+
+    <div class="geo-table-wrap">
+      <table class="geo-table">
+        <caption class="sr-only">Geometry by frame size, in millimetres</caption>
+        <thead>
+          <tr><th scope="col">Size</th><th scope="col">Stack</th><th scope="col">Reach</th><th scope="col">Wheelbase</th><th scope="col">Chainstay</th><th scope="col">Head tube</th><th scope="col">Rider</th></tr>
+        </thead>
+        <tbody id="geoBody"></tbody>
+      </table>
+    </div>
+
+    <dl class="sheet-notes">
+      <div>
+        <dt>Measured, not claimed</dt>
+        <dd>Every frame is set up on the jig, then re-measured cold. The numbers on the sticker match this table to within half a millimetre, or we scrap it and start again.</dd>
+      </div>
+      <div>
+        <dt>Seat angle</dt>
+        <dd>73.5° on all four sizes. We shorten the seatpost instead of sloping it, because a steep angle is harder to replace than a long post.</dd>
+      </div>
+      <div>
+        <dt>Before we cut</dt>
+        <dd>You get this table in full, with every tube spec, before anything is milled. <a class="link-arrow" href="#fitting">Talk it through in person</a></dd>
+      </div>
+    </dl>
+  </section>
+
+  <!-- ============ BUILD — a job docket: masthead bar, controls and drawing ============ -->
+  <section class="docket" id="build" aria-labelledby="build-h">
+    <header class="docket-head">
+      <h2 class="docket-title" id="build-h">Build your frame.</h2>
+      <p class="docket-slug">Five decisions. The drawing and the price move as you choose.</p>
+      <p class="docket-stamp">Docket VT-07 · Rev C · nothing configured later</p>
+    </header>
+
+    <div class="config-controls">
+      <fieldset class="opt">
+        <legend><span class="opt-step">A</span>Material</legend>
+        <div class="opt-row" role="radiogroup" aria-label="Material" data-opt="material">
+          <button type="button" class="opt-btn" data-value="steel" role="radio" aria-checked="true"><b>Stainless steel</b><i>Reynolds 725, butted</i></button>
+          <button type="button" class="opt-btn" data-value="ti" role="radio" aria-checked="false"><b>Titanium</b><i>3Al/2.5V, brushed</i></button>
+          <button type="button" class="opt-btn" data-value="carbon" role="radio" aria-checked="false"><b>Carbon</b><i>Monocoque, toray T800</i></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend><span class="opt-step">B</span>Finish</legend>
+        <div class="opt-row" role="radiogroup" aria-label="Finish" data-opt="finish">
+          <button type="button" class="opt-btn" data-value="raw" role="radio" aria-checked="true"><span class="chip chip-raw"></span><b>Bare</b><i>+$0</i></button>
+          <button type="button" class="opt-btn" data-value="graphite" role="radio" aria-checked="false"><span class="chip chip-graphite"></span><b>Graphite</b><i>+$120</i></button>
+          <button type="button" class="opt-btn" data-value="orange" role="radio" aria-checked="false"><span class="chip chip-orange"></span><b>Signal orange</b><i>+$160</i></button>
+          <button type="button" class="opt-btn" data-value="ice" role="radio" aria-checked="false"><span class="chip chip-ice"></span><b>Ice blue</b><i>+$140</i></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend><span class="opt-step">C</span>Wheelset</legend>
+        <div class="opt-row" role="radiogroup" aria-label="Wheelset" data-opt="wheels">
+          <button type="button" class="opt-btn" data-value="shallow" role="radio" aria-checked="true"><b>30 mm</b><i>Climbing · 1,540 g</i></button>
+          <button type="button" class="opt-btn" data-value="mid" role="radio" aria-checked="false"><b>45 mm</b><i>All-round · 1,760 g</i></button>
+          <button type="button" class="opt-btn" data-value="deep" role="radio" aria-checked="false"><b>65 mm</b><i>Fast · 1,980 g</i></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend><span class="opt-step">D</span>Drivetrain</legend>
+        <div class="opt-row" role="radiogroup" aria-label="Drivetrain" data-opt="group">
+          <button type="button" class="opt-btn" data-value="mech" role="radio" aria-checked="true"><b>Mechanical</b><i>11-speed, cable</i></button>
+          <button type="button" class="opt-btn" data-value="elec" role="radio" aria-checked="false"><b>Electronic</b><i>Wireless shifting</i></button>
+        </div>
+      </fieldset>
+
+      <fieldset class="opt">
+        <legend><span class="opt-step">E</span>Size</legend>
+        <div class="opt-row opt-row-inline" role="radiogroup" aria-label="Size" data-opt="size">
+          <button type="button" class="opt-btn opt-btn-mini" data-value="S" role="radio" aria-checked="false">S</button>
+          <button type="button" class="opt-btn opt-btn-mini" data-value="M" role="radio" aria-checked="true">M</button>
+          <button type="button" class="opt-btn opt-btn-mini" data-value="L" role="radio" aria-checked="false">L</button>
+          <button type="button" class="opt-btn opt-btn-mini" data-value="XL" role="radio" aria-checked="false">XL</button>
+        </div>
+      </fieldset>
+    </div>
+
+    <aside class="config-preview">
+      <p class="mono-label">Live preview</p>
+      <svg id="configSvg" class="drawing drawing-small" viewBox="0 0 1180 790" aria-hidden="true"></svg>
+      <p class="config-name" id="configName">Vanta VT-07 · size M · stainless steel</p>
+      <p class="config-price" id="configPrice">$1,840</p>
+      <ul class="config-lines" id="configLines"></ul>
+      <a class="btn-solid" href="#fitting">Reserve this build slot</a>
+    </aside>
+  </section>
+
+  <!-- ============ GEARING — a bench console: heading first, no wrapper ============ -->
+  <section class="console" id="gearing" aria-labelledby="gear-h">
+    <h2 class="console-title" id="gear-h">Eleven cogs. One honest ratio.</h2>
+    <p class="console-sub">
+      50/34 at the front, 11–34 at the back. Pick a cog and the crank turns against the
+      cassette at exactly the ratio that cog implies — nothing smoothed, nothing lying.
+    </p>
+
+    <div class="console-body">
+      <figure class="console-fig">
+        <svg id="gearSvg" class="drawing drawing-small" viewBox="0 0 620 420" role="img"
+             aria-label="Animated chainring and cassette showing the selected gear ratio">
+          <g transform="translate(400,215)">
+            <g id="chainringSpin" class="spin spin-ring">
+              <g id="chainring"></g>
+            </g>
+          </g>
+          <g transform="translate(140,215)">
+            <g id="cassetteSpin" class="spin spin-cog">
+              <g id="cassette"></g>
+            </g>
+          </g>
+          <g class="chain" id="chainLine"></g>
+        </svg>
+        <figcaption class="gearing-caption mono-label">Chainring 50 t → selected cog <span id="gearCogLabel">17 t</span></figcaption>
+      </figure>
+
+      <div class="console-strip">
+        <output class="ratio-readout" for="gearCogs">
+          <span class="mono-label">Ratio</span>
+          <span class="ratio-value"><span id="ratioValue">2.94</span><span class="ratio-unit">: 1</span></span>
+        </output>
+        <ul class="gear-cogs" id="gearCogs" role="group" aria-label="Select a rear cog"></ul>
+      </div>
+
+      <div class="console-lower">
+        <div class="console-table">
+          <table class="gear-table">
+            <caption class="sr-only">Gear ratio arithmetic for the selected cog</caption>
+            <thead><tr><th scope="col">Cadence</th><th scope="col">Speed</th><th scope="col">Wheels per pedal turn</th></tr></thead>
+            <tbody id="gearMath"></tbody>
+          </table>
+        </div>
+        <p class="gear-note">
+          Switch to the 34 t ring on the steep sections. It saves roughly 14% of the pedal
+          force and costs you 32% of the top end — the trade most riders should take more
+          often than they do.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ROUTE — full-bleed title block, then the survey drawing ============ -->
+  <section class="mapwrap" id="route" aria-labelledby="route-h">
+    <div class="map-plate">
+      <h2 class="map-title" id="route-h">The 118 km test loop.</h2>
+      <p class="map-sub">
+        Every frame is shaken down over one fixed circuit before it is signed off: the
+        reservoir climb, the broken tarmac, the chip shop that shakes the bearings loose.
+      </p>
+      <p class="route-draw" id="routeDraw">drawing survey line…</p>
+    </div>
+
+    <figure class="route-map">
+      <svg id="routeSvg" viewBox="0 0 960 460" role="img" aria-label="Map of the Vanta 118 km shake-down loop">
+        <g class="route-grid"></g>
+        <path id="routePath" class="route-path" d="M120 372 L120 196 L262 196 L262 118 L470 118 L470 226 L636 226 L636 96 L792 96 L792 300 L860 300 L860 396 L470 396 L470 372 Z"></path>
+        <g class="route-marks" id="routeMarks"></g>
+      </svg>
+    </figure>
+
+    <table class="route-table">
+      <caption class="sr-only">Shake-down circuit segments</caption>
+      <thead><tr><th scope="col">Segment</th><th scope="col">Distance</th><th scope="col">Climb</th><th scope="col">Surface</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Workshop → canal path</th><td>14 km</td><td>+40 m</td><td>Smooth</td></tr>
+        <tr><th scope="row">Reservoir climb</th><td>26 km</td><td>+610 m</td><td>Rippled</td></tr>
+        <tr><th scope="row">Quarry loop</th><td>19 km</td><td>+180 m</td><td>Broken</td></tr>
+        <tr><th scope="row">Chip shop run</th><td>31 km</td><td>+90 m</td><td>Deliberately awful</td></tr>
+        <tr><th scope="row">Return through town</th><td>28 km</td><td>+120 m</td><td>Traffic</td></tr>
+      </tbody>
+    </table>
+
+    <figure class="profile">
+      <svg id="profileSvg" viewBox="0 0 520 150" role="img" aria-label="Elevation profile of the shake-down loop"></svg>
+      <figcaption class="mono-label">Elevation · 1,040 m total</figcaption>
+    </figure>
+  </section>
+
+  <!-- ============ BENCH — a wall ledger: margin note beside a timeline ============ -->
+  <section class="ledger" id="bench" aria-labelledby="bench-h">
+    <aside class="ledger-margin">
+      <p class="rail-code">Bench 03 · twelve weeks</p>
+      <h2 class="margin-title" id="bench-h">Documented<br>as we go.</h2>
+      <p class="margin-note">
+        A frame is a stack of decisions other people will have to understand in 2036.
+        Ours are written down while they are being made, not reconstructed afterwards.
+      </p>
+    </aside>
+
+    <ol class="weeks">
+      <li><span class="step-n">Week 01</span><h3>Fit, on the road</h3><p>Ninety minutes out on your bike, on your terrain. We measure reach and stack against how you actually ride, not against a chart.</p></li>
+      <li><span class="step-n">Week 02</span><h3>Drawing issued</h3><p>You get the full drawing before we cut anything: every dimension, every tube spec, every clearance. Approve it or change it.</p></li>
+      <li><span class="step-n">Week 03–05</span><h3>Tubes, mitred</h3><p>Each butt is cut on the milling machine and checked twice. A mitre that is a degree out shows up in the head angle, and we would rather catch it here.</p></li>
+      <li><span class="step-n">Week 06–09</span><h3>Joined and brazed</h3><p>Silver at the joints, hand-finished, then a full heat cycle to relieve stress. The frame goes slightly out of true on the bench and is pulled back afterwards.</p></li>
+      <li><span class="step-n">Week 10–12</span><h3>Filed, stamped, logged</h3><p>Serial, materials record, torque figures, and the date. This is the sheet that makes a repair in 2040 a ten-minute job.</p></li>
+    </ol>
+  </section>
+
+  <!-- ============ RECORD — the returns ledger: figures first, chart below ============ -->
+  <section class="record" id="record" aria-labelledby="record-h">
+    <h2 class="record-title" id="record-h">Ten years of returns.</h2>
+
+    <dl class="record-strip">
+      <div><dt>Repairs logged since 2011</dt><dd><span data-count="11940">0</span></dd></div>
+      <div><dt>Frames still riding</dt><dd><span data-count="1388">0</span></dd></div>
+      <div><dt>Scrapped in ten years</dt><dd><span data-count="1">0</span></dd></div>
+      <div><dt>Mean age at repair</dt><dd>7.3 yr</dd></div>
+    </dl>
+
+    <div class="record-grid">
+      <div class="record-bars" role="img" aria-label="Frames serviced per year: 2015, 38; 2018, 74; 2021, 96; 2024, 61.">
+        <p class="bar-row"><span class="bar-year">2015</span><span class="bar-track"><span class="bar-fill" style="width:40%"></span></span><span class="bar-val">38</span></p>
+        <p class="bar-row"><span class="bar-year">2018</span><span class="bar-track"><span class="bar-fill" style="width:77%"></span></span><span class="bar-val">74</span></p>
+        <p class="bar-row"><span class="bar-year">2021</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">96</span></p>
+        <p class="bar-row"><span class="bar-year">2024</span><span class="bar-track"><span class="bar-fill" style="width:64%"></span></span><span class="bar-val">61</span></p>
+      </div>
+
+      <div class="record-table-wrap">
+        <table class="log-table">
+          <caption class="sr-only">Ten year service record across Vanta frames</caption>
+          <thead><tr><th scope="col">Year</th><th scope="col">Frames serviced</th><th scope="col">Avg. repairs per frame</th><th scope="col">Frames scrapped</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">2015</th><td>38</td><td>1.4</td><td>0</td></tr>
+            <tr><th scope="row">2018</th><td>74</td><td>1.9</td><td>1</td></tr>
+            <tr><th scope="row">2021</th><td>96</td><td>2.3</td><td>2</td></tr>
+            <tr><th scope="row">2024</th><td>61</td><td>2.8</td><td>1</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="record-note">
+      Four frames have been scrapped since 2011. Three were crash damage, one was a fork
+      cracked at the crown after a kerb strike — we logged it, told the owner the same
+      afternoon, and paid for the fork. The table above counts what came back, because
+      that is the only number that matters to somebody buying a frame in 2040.
+    </p>
+  </section>
+
+  <!-- ============ FITTING — a workshop card: everything in one left column ============ -->
+  <section class="house" id="fitting" aria-labelledby="fit-h">
+    <header class="house-head">
+      <p class="rail-code">Bench 03 · Kowloon</p>
+      <h2 class="house-title" id="fit-h">Come and be measured.</h2>
+
+      <dl class="fit-dl">
+        <div><dt>Workshop</dt><dd>Bench 03, Unit 9,<br>Ferrier Works, Kowloon</dd></div>
+        <div><dt>Open</dt><dd>Tue–Sat, 10:00–18:00<br>Closed Sun &amp; Mon</dd></div>
+        <div><dt>Fitting session</dt><dd>90 minutes, $90,<br>credited against a build</dd></div>
+        <div><dt>Current lead time</dt><dd><span id="leadTime">94</span> days</dd></div>
+      </dl>
+
+      <p class="fit-small">
+        Bring a bike you like riding and shoes you wear. We will not sell you a frame you
+        do not need, and we will tell you when your current frame is fine.
+      </p>
+    </header>
+
+    <form class="fit-form" id="fitForm" novalidate>
+      <p class="mono-label">Request a fitting</p>
+      <div class="field">
+        <label for="fName">Name</label>
+        <input id="fName" name="name" type="text" autocomplete="name" required>
+      </div>
+      <div class="field">
+        <label for="fEmail">Email</label>
+        <input id="fEmail" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="field">
+        <label for="fSize">Size we think you need</label>
+        <select id="fSize" name="size">
+          <option value="S">S — 158–168 cm</option>
+          <option value="M" selected>M — 166–176 cm</option>
+          <option value="L">L — 174–184 cm</option>
+          <option value="XL">XL — 182–194 cm</option>
+          <option value="unsure">Not sure</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="fNote">What is going wrong with the bike you have?</label>
+        <textarea id="fNote" name="note" rows="3"></textarea>
+      </div>
+      <button class="btn-solid" type="submit">Request a slot</button>
+      <p class="form-status" id="formStatus" role="status"></p>
+      <p class="fit-honest">
+        This is a fictional workshop on a demonstration site. The form validates and
+        holds your text locally — it does not send anything anywhere, and it will say so
+        every time.
+      </p>
+    </form>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-brand">
+    <svg class="crank crank-lg" viewBox="0 0 24 24" aria-hidden="true">
+      <path d="M12 2v20M2 12h20" />
+      <circle cx="12" cy="12" r="3.1" />
+    </svg>
+    <p>Vanta Cycleworks</p>
+  </div>
+  <p class="foot-mono">Drawing VT-07 · sheet 4 of 4 · every dimension traceable to a serial number</p>
+  <p class="foot-mono foot-mono-dim">A fictional business, built as a portfolio piece. No real frames were harmed.</p>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

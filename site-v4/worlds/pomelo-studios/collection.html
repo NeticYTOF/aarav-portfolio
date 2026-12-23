@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The collection — Pomelo Studios</title>
+<meta name="description" content="Twelve forms from Pomelo Studios, each priced on a hand-punched tag and tagged with the run it came from.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@300..900&family=Nunito:wght@400..800&family=Patrick+Hand&display=swap">
+</head>
+<body>
+<!-- ══ PAINTED SURFACE ══════════════════════════════════════════
+     Declared once per page and referenced from style.css.
+     #ps-grain is the tooth. It renders as GREY noise with alpha 1 and
+     is composited with mix-blend-mode:multiply, never overlay: overlay
+     is base-preserving on a pale ground, so on a porcelain page it
+     leaves near-white pixels near-white and the grain is present in
+     the DOM but invisible on screen.
+     #ps-brush / #ps-brush-fine / #ps-clay displace our vector edges
+     so a circle drawn with a ruler stops being one. -->
+<svg class="paint-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ps-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="17" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" result="g"
+        values="0.33 0.33 0.33 0 0
+                0.33 0.33 0.33 0 0
+                0.33 0.33 0.33 0 0
+                0    0    0    0 1"/>
+      <feComponentTransfer in="g">
+        <feFuncR type="linear" slope="0.5" intercept="0.7"/>
+        <feFuncG type="linear" slope="0.5" intercept="0.7"/>
+        <feFuncB type="linear" slope="0.5" intercept="0.7"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="ps-brush" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="5" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ps-brush-fine" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" seed="9" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ps-clay" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="4" seed="23" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<svg class="paint-grain" aria-hidden="true" focusable="false">
+  <rect width="100%" height="100%" filter="url(#ps-grain)"/>
+</svg>
+<a class="skip" href="#trayFull">skip to the collection</a>
+
+<header class="top">
+  <a class="mark" href="index.html">
+    <svg class="mark-vase" viewBox="0 0 48 60" aria-hidden="true" focusable="false">
+      <path d="M19 6h10v5c0 3 1 4 3 6 5 5 7 12 7 19 0 12-7 18-15 18S9 48 9 36c0-7 2-14 7-19 2-2 3-3 3-6z"/>
+      <path d="M15 34c4 3 14 3 18 0" class="mark-line"/>
+      <path d="M24 6V1" class="mark-stem"/>
+      <path d="M24 4c3-4 8-4 10-1-3 3-7 4-10 1z" class="mark-leaf"/>
+    </svg>
+    <span class="mark-text">
+      <span class="mark-name">pomelo<em>studios</em></span>
+      <span class="mark-sub">ceramics &amp; home objects &middot; est. 2014</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="Pomelo Studios">
+    <a href="collection.html" aria-current="page">the&nbsp;collection</a>
+    <a href="index.html#table">the&nbsp;table</a>
+    <a href="index.html#kiln">the&nbsp;kiln</a>
+    <a href="studio.html">the&nbsp;studio</a>
+  </nav>
+</header>
+
+<main>
+  <section class="page-head">
+    <a class="breadcrumb" href="index.html">← back to the studio table</a>
+    <h1 class="hero-title" style="font-size:clamp(2.2rem,5vw + .4rem,4rem)">everything we have <em>left</em></h1>
+    <p class="lede">Twelve forms. Prices are written on tags at the wheel, in the order
+      they were made. Anything marked down to one has one left and we are not
+      making it again this season.</p>
+
+    <div class="filter-bar" role="group" aria-label="Filter the collection by shape">
+      <button type="button" data-filter="all" aria-pressed="true">all twelve</button>
+      <button type="button" data-filter="mug" aria-pressed="false">mugs</button>
+      <button type="button" data-filter="bowl" aria-pressed="false">bowls</button>
+      <button type="button" data-filter="cup" aria-pressed="false">cups</button>
+      <button type="button" data-filter="vase" aria-pressed="false">vases</button>
+      <button type="button" data-filter="jar" aria-pressed="false">jars</button>
+      <button type="button" data-filter="pitcher" aria-pressed="false">pitchers</button>
+    </div>
+    <p class="hand">prices are as written on the tag — we do not adjust them at checkout.</p>
+
+  <section style="padding-top:0">
+    <div class="tray" id="trayFull"></div>
+    <p class="hand">prices includevat — sorry, prices are as written on the tag.</p>
+  </section>
+
+  <section class="visit">
+    <div>
+      <h2 class="sec-title">the shelf remembers</h2>
+      <p class="sec-note">Whatever you put on the shelf at the bottom of the page stays
+        there when you go back to the studio or across to the kiln. It is the one
+        thing in here we keep for you.</p>
+    </div>
+    <ul class="visit-list">
+      <li><span class="hand">shipping</span><span>free over $80, wrapped in newspaper</span></li>
+      <li><span class="hand">returns</span><span>30 days, we remake anything that breaks in the dishwasher</span></li>
+      <li><span class="hand">repairs</span><span>send it back, we will reglaze the same form</span></li>
+      <li><span class="hand">hold</span><span>we will put one aside for a week, no deposit</span></li>
+    </ul>
+  </section>
+</main>
+
+<aside class="shelf" aria-label="Your studio shelf">
+  <div class="shelf-inner">
+    <p class="shelf-title hand">studio shelf <span id="shelfCount">(empty)</span></p>
+    <div class="shelf-items" id="shelfItems"></div>
+    <button class="shelf-clear" id="shelfClear" type="button" hidden>put them back</button>
+  </div>
+</aside>
+
+<footer class="foot">
+  <p class="foot-mark">pomelo<span>studios</span></p>
+  <p class="hand">a fictional ceramics studio · unit 4, old tannery row</p>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

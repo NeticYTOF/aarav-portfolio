@@ -1,0 +1,97 @@
+/* lazy.css — what a world looks like before it has loaded.
+ *
+ * The desktop shows ten businesses and has fetched none of them. When one is
+ * opened, this covers the frame for the second or two the world takes to paint:
+ * the business's own name, its own accent, and one moving bar to say the fetch
+ * is alive. No spinner GIF, no skeleton pretending to be content, no colour of
+ * its own — the poster borrows the world's accent so the reveal reads as one
+ * object arriving rather than two things swapping.
+ *
+ * Loaded by js/lazy.js on first use, so a visitor who never opens a world never
+ * downloads this either. Nothing here loads a font, an image or a script, which
+ * is the only way a loading state stays cheap enough to ship. */
+
+.lz-poster {
+  position: absolute;
+  inset: 0;
+  z-index: 1;              /* over the frame, under .full__controls (z: 2) */
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: .9rem;
+  padding: 1.5rem;
+  text-align: center;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 90% at 50% 0%,
+      color-mix(in oklab, var(--lz-accent, #6B5B8E) 22%, transparent), transparent 70%),
+    repeating-linear-gradient(45deg, #E6DFD2 0 10px, #EDE6DA 10px 20px);
+  color: var(--ink, #17151F);
+  font: 500 1rem/1.5 ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+/* The world's name, set as the window's title would be. */
+.lz-poster__name {
+  margin: 0;
+  font-size: clamp(1rem, .8rem + 1vw, 1.35rem);
+  font-weight: 700;
+  letter-spacing: -.01em;
+}
+
+/* One bar, moving left to right on a CSS transform — no layout, no paint. */
+.lz-bar {
+  width: min(220px, 60%);
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--lz-accent, #6B5B8E) 24%, #D9D0C0);
+}
+
+.lz-bar > i {
+  display: block;
+  width: 42%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--lz-accent, #6B5B8E);
+  animation: lz-sweep 1.15s cubic-bezier(.5, 0, .3, 1) infinite;
+}
+
+@keyframes lz-sweep {
+  from { transform: translateX(-100%); }
+  to   { transform: translateX(238%); }
+}
+
+/* Slow and dead both want the same escape hatch: the real URL, one click away,
+ * in case this frame never paints at all. */
+.lz-poster__link {
+  padding: .4rem .8rem;
+  border: 1.5px solid var(--ink, #17151F);
+  border-radius: 999px;
+  background: var(--paper, #F6F1E7);
+  color: var(--ink, #17151F);
+  font-size: .78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.lz-poster__link:hover { background: var(--ink, #17151F); color: var(--paper, #F6F1E7); }
+
+/* A frame that failed gets a flat ground rather than an indefinite wait. */
+.lz-poster--error { --lz-accent: #B4232B; }
+.lz-poster--error .lz-bar { display: none; }
+
+/* Full screen sits on near-black, so the poster has to as well or the world's
+ * own colours flash white before it arrives. */
+.full .lz-poster {
+  background: #0B0A10;
+  color: #FFF8EA;
+  --ink: #FFF8EA;
+  --paper: #1B1826;
+}
+.full .lz-bar { background: rgba(255, 248, 234, .22); }
+
+@media (prefers-reduced-motion: reduce) {
+  /* A bar that does not move still has to read as busy, so it becomes a
+     static tint rather than disappearing — silence, not a lie. */
+  .lz-bar > i { animation: none; width: 100%; opacity: .45; }
+}

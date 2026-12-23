@@ -1,0 +1,371 @@
+/* css/os/mobile.css — the phone's own objects.
+ *
+ * Ownership: granted to OS15Mobile (CONTRACTS.md). Scoped entirely under
+ * `html.is-phone-os`, which js/os/mobile.js sets and clears, so every rule
+ * here is inert on a desktop and costs a desktop visitor nothing.
+ *
+ * This file styles the things the PHONE needs that the desktop has no use for
+ * and therefore no existing rule for:
+ *
+ *   .msheet-grip     the grab bar — a full-screen card's drag-to-dismiss handle
+ *   .mswitch         the bottom app switcher, summoned by an edge swipe
+ *   .mswitch__rail   the only permanently visible navigation
+ *   drag states      is-dragging / is-settling / is-dismissing
+ *
+ * The wider phone LAYOUT — the one-column shelf, the full-bleed card, the
+ * bottom sheet for the case study — lives in css/os-mobile.css. That sheet is
+ * authored but was linked from nothing, so the phone rendered the desktop's
+ * five-column grid. js/os/mobile.js loads both, phone-only, so neither costs a
+ * desktop visitor a byte.
+ *
+ * Two rules from CONTRACTS.md are load-bearing here:
+ *   · chrome colour is var(--accent), never a hardcoded violet, so opening a
+ *     different business genuinely re-tints the environment.
+ *   · reduced motion is honoured in CSS via BOTH [data-reduce-motion] and the
+ *     media query, because correctness must not depend on a JS flag arriving.
+ */
+
+/* The grip is a phone object. Every rule for it below is gated on
+   .is-phone-os, which means on a desktop it is an entirely UNSTYLED <button>
+   sitting inside the window body — and an unstyled button still occupies
+   space and still takes pointer events.
+
+   Measured on the assembled desktop: elementFromPoint at the centre of a
+   window titlebar returned .msheet-grip, not .win__bar, so the window could
+   not be dragged. Same failure shape as the closed start menu that owned the
+   top-left 621x527 of the screen — invisible or unstyled furniture over the
+   pointer, which no screenshot, console error or accessibility-tree check
+   can see.
+
+   Specificity does the gating for us: this rule is (0,1,0) and the phone
+   rules are (0,2,0), so .is-phone-os wins where it should and this hides the
+   grip everywhere else. No extra condition needed. */
+[data-sheet-grip] { display: none; }
+
+
+.is-phone-os [data-sheet-grip] {
+  position: absolute;
+  top: calc(.35rem + env(safe-area-inset-top, 0px));
+  left: 50%;
+  translate: -50% 0;
+  z-index: 3;
+  width: 5.5rem;
+  height: 1.5rem;              /* visual bar */
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+/* The visible pill is 4px. That is not a target a thumb can find, so the real
+ * hit area is pulled back out to 44px with an invisible box underneath. */
+.is-phone-os [data-sheet-grip]::before {
+  content: "";
+  position: absolute;
+  top: 50%; left: 50%;
+  translate: -50% -50%;
+  width: 2.75rem; height: 4px;
+  border-radius: 999px;
+  background: rgb(23 21 31 / .3);
+  transition: background-color .18s ease, width .18s ease;
+}
+.is-phone-os [data-sheet-grip]::after {
+  content: "";
+  position: absolute;
+  inset: -1.15rem -3.5rem;     /* the 44px that a thumb actually aims at */
+}
+.is-phone-os [data-sheet-grip]:hover::before,
+.is-phone-os [data-sheet-grip]:focus-visible::before {
+  background: rgb(23 21 31 / .55);
+  width: 3.5rem;
+}
+.is-phone-os [data-sheet-grip]:focus-visible {
+  outline: 3px solid var(--accent, #6D5BD0);
+  outline-offset: 2px;
+  border-radius: 999px;
+}
+
+/* room for the grip, above the card's own bar */
+.is-phone-os .app__bar,
+.is-phone-os .win__bar {
+  padding-top: calc(.5rem + 1.6rem + env(safe-area-inset-top, 0px));
+}
+
+/* ── drag states ───────────────────────────────────────────────────────────
+ * --drag-y is written by js/os/mobile.js during a gesture. No transition while
+ * tracking: the card must stay welded to the finger rather than chase it. */
+.is-phone-os .app.is-dragging,
+.is-phone-os [data-window].is-dragging {
+  transition: none;
+  translate: 0 var(--drag-y, 0px);
+  box-shadow: none;
+}
+.is-phone-os .app.is-settling,
+.is-phone-os [data-window].is-settling {
+  transition: translate .26s cubic-bezier(.2, .9, .25, 1);
+}
+.is-phone-os .app.is-dismissing,
+.is-phone-os [data-window].is-dismissing {
+  translate: 0 100%;
+  opacity: 0;
+  transition: translate .22s ease-in, opacity .2s ease-in;
+}
+
+/* ── the rail ──────────────────────────────────────────────────────────────
+ * The one piece of navigation that is always on screen, because on a 390px
+ * display always-visible chrome is a tax on everything else. */
+.is-phone-os [data-rail] {
+  position: fixed;
+  inset: auto 0 calc(var(--dock-h, 3.6rem) + env(safe-area-inset-bottom, 0px)) 0;
+  z-index: 690;                /* under the sheet (700), over chrome (500) */
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .3rem .5rem;
+  border-top: 2px solid var(--ink, #17151F);
+  background: var(--paper, #F6F1E7);
+  overflow: hidden;            /* a long name cannot widen the rail */
+}
+.is-phone-os [data-rail]:empty { display: none; }
+
+.is-phone-os .mswitch__btn {
+  flex: 1 1 0;
+  min-width: 0;                /* the rail is bounded by the viewport */
+  min-height: 44px;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  justify-items: center;
+  gap: .1rem;
+  padding: .25rem .15rem;
+  border: 1.5px solid transparent;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.is-phone-os .mswitch__btn:active { background: var(--paper-2, #EDE5D6); }
+.is-phone-os .mswitch__btn:focus-visible {
+  outline: 3px solid var(--accent, #6D5BD0);
+  outline-offset: 1px;
+}
+.is-phone-os .mswitch__btn.is-active {
+  border-color: var(--ink, #17151F);
+  background: var(--paper-2, #EDE5D6);
+}
+.is-phone-os .mswitch__btn svg { width: 24px; height: 24px; display: block; }
+.is-phone-os .mswitch__name {
+  max-width: 100%;
+  font-size: .6rem;
+  line-height: 1.1;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── the switcher sheet ────────────────────────────────────────────────────
+ * Full height. Ten apps, one thumb, no scrolling to find the tenth. */
+.is-phone-os [data-switcher] {
+  position: fixed;
+  inset: 0;
+  z-index: 700;                /* CONTRACTS.md: mobile switch is 700 */
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--paper, #F6F1E7);
+  translate: 0 100%;
+  transition: translate .3s cubic-bezier(.2, .9, .25, 1);
+  overscroll-behavior: contain;
+}
+.is-phone-os [data-switcher].is-open { translate: 0 0; }
+
+.is-phone-os .mswitch__bar {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .7rem .8rem calc(.5rem + env(safe-area-inset-top, 0px));
+  border-bottom: 2px solid var(--ink, #17151F);
+}
+.is-phone-os .mswitch__heading {
+  flex: 1 1 auto;
+  margin: 0;
+  font-size: .95rem;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+.is-phone-os .mswitch__shut {
+  flex: 0 0 auto;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 .9rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink, #17151F);
+  border-radius: 12px;
+  background: var(--paper, #F6F1E7);
+  color: var(--ink, #17151F);
+  font: inherit;
+  font-size: .8rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.is-phone-os .mswitch__shut:active { background: var(--ink, #17151F); color: var(--paper, #F6F1E7); }
+
+.is-phone-os .mswitch__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: .5rem;
+  margin: 0;
+  padding: .7rem .8rem 1rem;
+  list-style: none;
+  overflow-y: auto;
+  overflow-x: hidden;          /* the other half of "no sideways scroll" */
+  -webkit-overflow-scrolling: touch;
+}
+.is-phone-os .mswitch__grid li { min-width: 0; }
+.is-phone-os .mswitch__card {
+  width: 100%;
+  min-height: 5rem;
+  display: grid;
+  grid-template-columns: 2.6rem minmax(0, 1fr);
+  align-items: center;
+  gap: .7rem;
+  padding: .5rem .6rem;
+  text-align: left;
+  border: 2px solid var(--ink, #17151F);
+  border-radius: 14px;
+  background: var(--paper, #F6F1E7);
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.is-phone-os .mswitch__card:active { scale: .985; }
+.is-phone-os .mswitch__card:focus-visible {
+  outline: 3px solid var(--accent, #6D5BD0);
+  outline-offset: 2px;
+}
+.is-phone-os .mswitch__card.is-active {
+  background: color-mix(in oklab, var(--accent, #6D5BD0) 16%, var(--paper, #F6F1E7));
+}
+.is-phone-os .mswitch__card svg {
+  width: 100%; height: auto;
+  display: block;
+  border-radius: 8px;
+}
+.is-phone-os .mswitch__card b {
+  display: block;
+  font-size: .95rem;
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+.is-phone-os .mswitch__card span {
+  display: block;
+  margin-top: .1rem;
+  font-size: .7rem;
+  line-height: 1.25;
+  color: rgb(23 21 31 / .7);
+  overflow-wrap: break-word;
+}
+
+.is-phone-os .mswitch__foot {
+  padding: .5rem .8rem calc(.5rem + env(safe-area-inset-bottom, 0px));
+  border-top: 2px solid var(--ink, #17151F);
+}
+.is-phone-os .mswitch__home {
+  width: 100%;
+  min-height: 48px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid var(--ink, #17151F);
+  border-radius: 12px;
+  background: var(--paper-2, #EDE5D6);
+  color: var(--ink, #17151F);
+  font: inherit;
+  font-size: .85rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.is-phone-os .mswitch__home:active { background: var(--ink, #17151F); color: var(--paper, #F6F1E7); }
+
+/* ── thumb floor ───────────────────────────────────────────────────────────
+ * A blanket rule rather than a per-control one: a 44px floor restated for
+ * every new button is a floor that gets forgotten.
+ *
+ * The grip is excluded from touch-action on purpose. This selector is (0,2,1)
+ * and the grip's own is (0,2,0), so if it matched, the browser would take the
+ * downward pan back, fire pointercancel, and the drag would die one move in —
+ * a card that closes on a tap and never tracks a finger. */
+.is-phone-os .os button:not([data-sheet-grip]),
+.is-phone-os .os a:not(.icon),
+.is-phone-os [data-window] button,
+.is-phone-os [data-window] a {
+  touch-action: manipulation;
+  min-height: 44px;
+}
+.is-phone-os [data-sheet-grip] { touch-action: none; }
+
+/* ── nothing scrolls sideways ────────────────────────────────────────────── */
+.is-phone-os,
+.is-phone-os body { overflow-x: clip; }
+.is-phone-os .frame,
+.is-phone-os .app,
+.is-phone-os [data-window],
+.is-phone-os .case { max-width: 100vw; }
+
+/* A coarse pointer has no hover, so :active is the press state. */
+@media (hover: none) {
+  .is-phone-os .icon:active,
+  .is-phone-os .dock__item:active { opacity: .78; }
+}
+
+/* ── reduced motion ────────────────────────────────────────────────────────
+ * Two mechanisms, both live, per Main's ruling:
+ *
+ *   @media (prefers-reduced-motion)  the REAL user preference. Always works
+ *                                     even if every module throws, because no
+ *                                     JS has to run.
+ *   [data-reduce-motion]             the manual in-OS override, for testing
+ *                                     and for a future settings toggle.
+ *
+ * They are additive; the attribute never replaces the media query.
+ *
+ * The attribute selectors come in both shapes ON PURPOSE. `is-phone-os` and
+ * `data-reduce-motion` are both set on <html>, so the descendant form
+ * `[data-reduce-motion] .is-phone-os` would require <html> to be inside
+ * itself and would never match — a silent accessibility failure. The
+ * same-element form is the one that actually fires; the descendant form is
+ * kept only for a host that puts the flag on <body> instead.
+ *
+ * The gesture survives. Drag-to-dismiss still works, it just cuts instead of
+ * animating: a gesture that stops working for some users is not an
+ * enhancement, it is a regression. */
+.is-phone-os[data-reduce-motion] .app.is-settling,
+.is-phone-os[data-reduce-motion] [data-window].is-settling,
+.is-phone-os[data-reduce-motion] .app.is-dismissing,
+.is-phone-os[data-reduce-motion] [data-window].is-dismissing,
+.is-phone-os[data-reduce-motion] [data-switcher],
+.is-phone-os[data-reduce-motion] [data-sheet-grip]::before,
+[data-reduce-motion] .is-phone-os .app.is-settling,
+[data-reduce-motion] .is-phone-os [data-window].is-settling,
+[data-reduce-motion] .is-phone-os .app.is-dismissing,
+[data-reduce-motion] .is-phone-os [data-window].is-dismissing,
+[data-reduce-motion] .is-phone-os [data-switcher],
+[data-reduce-motion] .is-phone-os [data-sheet-grip]::before {
+  transition-duration: .001ms;
+  animation-duration: .001ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .is-phone-os .app.is-settling,
+  .is-phone-os [data-window].is-settling,
+  .is-phone-os .app.is-dismissing,
+  .is-phone-os [data-window].is-dismissing,
+  .is-phone-os [data-switcher],
+  .is-phone-os [data-sheet-grip]::before {
+    transition-duration: .001ms;
+    animation-duration: .001ms;
+  }
+}

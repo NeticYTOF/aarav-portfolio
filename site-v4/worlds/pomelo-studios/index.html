@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pomelo Studios — thrown stoneware for tables you actually eat at</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23F8D86A'/%3E%3C/svg%3E" />
+
+<meta name="description" content="Pomelo Studios is a small ceramics studio making tableware and home objects in short, numbered runs. Every piece is thrown, glazed by hand and fired in our own kiln.">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- the tooth: one fixed fractal-noise plate over the whole scene,
+     multiply-blended. Same construction, every page. -->
+<svg class="paint-grain" aria-hidden="true" focusable="false">
+  <rect width="100%" height="100%" filter="url(#ps-grain)"/>
+</svg>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Petrona:wght@300..900&family=Nunito:wght@400..800&family=Patrick+Hand&display=swap">
+</head>
+<body>
+<!-- ══ PAINTED SURFACE ══════════════════════════════════════════
+     Declared once per page and referenced from style.css.
+     #ps-grain is the tooth. It renders as GREY noise with alpha 1 and
+     is composited with mix-blend-mode:multiply, never overlay: overlay
+     is base-preserving on a pale ground, so on a porcelain page it
+     leaves near-white pixels near-white and the grain is present in
+     the DOM but invisible on screen.
+     #ps-brush / #ps-brush-fine / #ps-clay displace our vector edges
+     so a circle drawn with a ruler stops being one. -->
+<svg class="paint-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="ps-grain" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" seed="17" stitchTiles="stitch" result="n"/>
+      <feColorMatrix in="n" type="matrix" result="g"
+        values="0.33 0.33 0.33 0 0
+                0.33 0.33 0.33 0 0
+                0.33 0.33 0.33 0 0
+                0    0    0    0 1"/>
+      <feComponentTransfer in="g">
+        <feFuncR type="linear" slope="0.5" intercept="0.7"/>
+        <feFuncG type="linear" slope="0.5" intercept="0.7"/>
+        <feFuncB type="linear" slope="0.5" intercept="0.7"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="ps-brush" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.024" numOctaves="3" seed="5" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ps-brush-fine" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.042" numOctaves="3" seed="9" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="4" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <filter id="ps-clay" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves="4" seed="23" result="w"/>
+      <feDisplacementMap in="SourceGraphic" in2="w" scale="11" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+  </defs>
+</svg>
+<a class="skip" href="#table">skip to the studio table</a>
+
+<header class="top">
+  <a class="mark" href="index.html">
+    <svg class="mark-vase" viewBox="0 0 48 60" aria-hidden="true" focusable="false">
+      <path d="M19 6h10v5c0 3 1 4 3 6 5 5 7 12 7 19 0 12-7 18-15 18S9 48 9 36c0-7 2-14 7-19 2-2 3-3 3-6z"/>
+      <path d="M15 34c4 3 14 3 18 0" class="mark-line"/>
+      <path d="M24 6V1" class="mark-stem"/>
+      <path d="M24 4c3-4 8-4 10-1-3 3-7 4-10 1z" class="mark-leaf"/>
+    </svg>
+    <span class="mark-text">
+      <span class="mark-name">pomelo<em>studios</em></span>
+      <span class="mark-sub">ceramics &amp; home objects &middot; est. 2014</span>
+    </span>
+  </a>
+  <nav class="nav" aria-label="Pomelo Studios">
+    <a href="collection.html">the&nbsp;collection</a>
+    <a href="#table">the&nbsp;table</a>
+    <a href="#kiln">the&nbsp;kiln</a>
+    <a href="studio.html">the&nbsp;studio</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ── HERO: a studio table with forms sitting on it ───────────── -->
+  <section class="hero">
+    <div class="hero-copy">
+      <p class="hand">no two alike, on purpose</p>
+      <h1 class="hero-title">pots for the table you <em>actually</em> eat at</h1>
+      <p class="lede">Small-batch stoneware, thrown on a wheel that has opinions.
+        We glaze every piece by hand, fire in our own kiln, and put a number on the
+        bottom so you know which run it came from.</p>
+      <div class="hero-cta">
+        <a class="btn btn-clay" href="collection.html">shop the collection</a>
+        <a class="btn btn-quiet" href="#glaze">pick a glaze</a>
+      </div>
+      <p class="hand hand-note">⤵ the forms turn when you move your pointer</p>
+    </div>
+
+    <div class="hero-stage">
+      <div class="table" aria-hidden="true">
+        <div class="table-edge"></div>
+        <div class="table-grain"></div>
+      </div>
+
+      <!-- dust in the window light over the studio table -->
+      <div class="motes" aria-hidden="true">
+        <i style="--x:6%;  --dur:19s; --del:-2s;  --sz:3px"></i>
+        <i style="--x:17%; --dur:24s; --del:-11s; --sz:2px"></i>
+        <i style="--x:28%; --dur:21s; --del:-6s;  --sz:4px"></i>
+        <i style="--x:39%; --dur:27s; --del:-17s; --sz:2px"></i>
+        <i style="--x:47%; --dur:22s; --del:-3s;  --sz:3px"></i>
+        <i style="--x:56%; --dur:25s; --del:-14s; --sz:2px"></i>
+        <i style="--x:64%; --dur:20s; --del:-8s;  --sz:3px"></i>
+        <i style="--x:73%; --dur:26s; --del:-19s; --sz:4px"></i>
+        <i style="--x:82%; --dur:23s; --del:-5s;  --sz:2px"></i>
+        <i style="--x:91%; --dur:28s; --del:-22s; --sz:3px"></i>
+      </div>
+
+      <div class="forms" id="forms">
+        <figure class="pot" data-pot="vase" style="--i:0">
+          <svg viewBox="0 0 130 220" role="img" aria-label="Tall glazed vase">
+            <ellipse class="pot-cast" cx="65" cy="205" rx="46" ry="10"/>
+            <g class="pot-turn">
+              <path class="pot-body" d="M52 24h26v9c0 7 2 11 7 17 10 11 15 26 15 46 0 42-18 84-35 84s-35-42-35-84c0-20 5-35 15-46 5-6 7-10 7-17z"/>
+              <path class="pot-rim" d="M52 24h26v7H52z"/>
+              <path class="pot-gloss" d="M44 118c-4 22-2 40 4 54 5-4 6-16 5-28-1-10-4-19-9-26z"/>
+              <path class="pot-wet" d="M52 24h26v9c0 7 2 11 7 17 10 11 15 26 15 46 0 42-18 84-35 84s-35-42-35-84c0-20 5-35 15-46 5-6 7-10 7-17z"/>
+              <path class="pot-throw" d="M36 96c18 8 40 8 58 0M33 128c20 9 44 9 64 0"/>
+              <path class="pot-sprig" d="M65 24V6M65 14c6-9 16-10 21-5-6 8-14 10-21 5z"/>
+              <path class="pot-shimmer" d="M30 130c14 10 40 14 62 10 6 22 8 44 4 62-16 8-42 8-58-2-6-20-8-44-8-70z"/>
+            </g>
+          </svg>
+        </figure>
+
+        <figure class="pot" data-pot="bowl" style="--i:1">
+          <svg viewBox="0 0 170 130" role="img" aria-label="Wide serving bowl">
+            <ellipse class="pot-cast" cx="85" cy="112" rx="64" ry="12"/>
+            <g class="pot-turn">
+              <path class="pot-body" d="M10 40h150c0 44-32 74-75 74S10 84 10 40z"/>
+              <path class="pot-rim" d="M10 40h150v9H10z"/>
+              <path class="pot-gloss" d="M28 52c8 26 28 44 52 50-22-16-38-32-52-50z"/>
+              <path class="pot-wet" d="M10 40h150c0 44-32 74-75 74S10 84 10 40z"/>
+              <path class="pot-throw" d="M16 62c22 10 116 10 138 0"/>
+              <path class="pot-shimmer" d="M18 56c22 12 112 12 134 0-4 18-16 32-34 40-20 8-46 8-66-2-16-8-28-22-34-38z"/>
+            </g>
+          </svg>
+        </figure>
+
+        <figure class="pot" data-pot="mug" style="--i:2">
+          <svg viewBox="0 0 150 150" role="img" aria-label="Handleless mug">
+            <ellipse class="pot-cast" cx="70" cy="134" rx="44" ry="9"/>
+            <g class="pot-turn">
+              <path class="pot-body" d="M26 34h88c4 34 3 66-4 88-3 10-13 16-40 16s-37-6-40-16c-7-22-8-54-4-88z"/>
+              <path class="pot-rim" d="M26 34h88v8H26z"/>
+              <path class="pot-gloss" d="M38 46c4 26 3 52 0 70-6-4-8-14-8-28 0-16 3-30 8-42z"/>
+              <path class="pot-shimmer" d="M34 96c22 9 50 9 72 0-2 20-4 38-10 52-16 6-38 6-52-2-6-14-8-32-10-50z"/>
+              <path class="pot-wet" d="M26 34h88c4 34 3 66-4 88-3 10-13 16-40 16s-37-6-40-16c-7-22-8-54-4-88z"/>
+              <path class="pot-throw" d="M32 66c24 7 62 7 86 0"/>
+            </g>
+          </svg>
+        </figure>
+
+        <figure class="pot" data-pot="jar" style="--i:3">
+          <svg viewBox="0 0 150 170" role="img" aria-label="Lidded storage jar">
+            <ellipse class="pot-cast" cx="75" cy="152" rx="48" ry="10"/>
+            <g class="pot-turn">
+              <path class="pot-body" d="M30 52h90c6 32 5 62-4 82-6 13-17 18-41 18s-35-5-41-18c-9-20-10-50-4-82z"/>
+              <path class="pot-lid" d="M28 38c0-11 21-18 47-18s47 7 47 18v14H28z"/>
+              <path class="pot-knob" d="M66 8h18c4 0 6 3 6 8s-2 8-6 8H66c-4 0-6-3-6-8s2-8 6-8z"/>
+              <path class="pot-gloss" d="M42 66c5 24 4 46 1 62-7-5-9-16-9-30 0-13 3-24 8-32z"/>
+              <path class="pot-wet" d="M30 52h90c6 32 5 62-4 82-6 13-17 18-41 18s-35-5-41-18c-9-20-10-50-4-82z"/>
+              <path class="pot-wet-lid" d="M28 38c0-11 21-18 47-18s47 7 47 18v14H28z"/>
+              <path class="pot-throw" d="M36 84c26 9 52 9 78 0"/>
+              <path class="pot-shimmer" d="M34 96c22 9 50 9 72 0-2 20-4 38-10 52-16 6-38 6-52-2-6-14-8-32-10-50z"/>
+            </g>
+          </svg>
+        </figure>
+      </div>
+
+      <div class="placard">
+        <span class="hand">studio table, 2pm</span>
+        <span class="placard-rule"></span>
+        <span class="hand">4 of 41 forms</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── GLAZE BAR: paints the forms ───────────────────────────── -->
+  <section class="glaze" id="glaze">
+    <h2 class="glaze-title" id="glazeTitle">six glazes, mixed in our own buckets</h2>
+    <p class="sec-note">Tap one. It paints every form on the table, the way a dipped
+      glaze climbs the clay.</p>
+    <div class="swatches" id="swatches" role="radiogroup" aria-label="Choose a glaze">
+      <button class="swatch" type="button" role="radio" aria-checked="true" data-glaze="butter"  style="--c:#F8D86A"><span class="sw-dot"></span><span class="sw-name">butter</span><span class="sw-hex">#F8D86A</span></button>
+      <button class="swatch" type="button" role="radio" aria-checked="false" data-glaze="tangerine" style="--c:#F48C4A"><span class="sw-dot"></span><span class="sw-name">tangerine</span><span class="sw-hex">#F48C4A</span></button>
+      <button class="swatch" type="button" role="radio" aria-checked="false" data-glaze="rose"     style="--c:#D98992"><span class="sw-dot"></span><span class="sw-name">dusty rose</span><span class="sw-hex">#D98992</span></button>
+      <button class="swatch" type="button" role="radio" aria-checked="false" data-glaze="sage"     style="--c:#A9B98E"><span class="sw-dot"></span><span class="sw-name">sage</span><span class="sw-hex">#A9B98E</span></button>
+      <button class="swatch" type="button" role="radio" aria-checked="false" data-glaze="plum"     style="--c:#67405C"><span class="sw-dot"></span><span class="sw-name">plum</span><span class="sw-hex">#67405C</span></button>
+      <button class="swatch" type="button" role="radio" aria-checked="false" data-glaze="porcelain" style="--c:#FFFDF7"><span class="sw-dot"></span><span class="sw-name">porcelain</span><span class="sw-hex">#FFFDF7</span></button>
+    </div>
+    <p class="hand glaze-status" id="glazeStatus" aria-live="polite">butter — matte, eats its own colour</p>
+  </section>
+
+  <!-- ── THE TABLE: drag a mug, leave a shadow ─────────────────── -->
+  <section class="bench" id="table">
+    <div class="bench-copy">
+      <h2 class="bench-title">wobble is the point</h2>
+      <p class="hand bench-tag">the one thing we refuse to fix</p>
+      <dl class="facts">
+        <div><dt>clay</dt><dd>stoneware, cone 6</dd></div>
+        <div><dt>water</dt><dd>dishwasher safe, always</dd></div>
+        <div><dt>run</dt><dd>never more than 60</dd></div>
+      </dl>
+      <p class="sec-note">Every mug is thrown, trimmed by hand and set down slightly
+        off-round. Drag the mug across the bench — it leaves the shadow it would
+        leave in real afternoon light.</p>
+    </div>
+    <div class="bench-stage" id="benchStage">
+      <div class="bench-top"></div>
+      <div class="smudges" id="smudges" aria-hidden="true"></div>
+      <div class="dragpot" id="dragpot" tabindex="0" role="button"
+           aria-label="Drag the mug across the bench, or use the arrow keys">
+        <svg viewBox="0 0 150 150" aria-hidden="true" focusable="false">
+          <ellipse class="drag-shadow" cx="70" cy="136" rx="46" ry="9"/>
+          <path class="drag-body" d="M26 34h88c4 34 3 66-4 88-3 10-13 16-40 16s-37-6-40-16c-7-22-8-54-4-88z"/>
+          <path class="drag-rim" d="M26 34h88v8H26z"/>
+          <path class="drag-gloss" d="M38 46c4 26 3 52 0 70-6-4-8-14-8-28 0-16 3-30 8-42z"/>
+          <path class="drag-mark" d="M52 116c6 3 12 3 18 0"/>
+        </svg>
+      </div>
+      <p class="hand bench-hint">drag me →</p>
+    </div>
+  </section>
+
+  <!-- ── KILN ──────────────────────────────────────────────────── -->
+  <section class="kiln-sec" id="kiln">
+    <div class="kiln-art">
+      <svg class="kiln" viewBox="0 0 320 300" role="img" aria-label="Our kiln: a brick chamber with a fire that changes as the temperature dial turns">
+        <defs>
+          <radialGradient id="glow" cx="50%" cy="62%" r="58%">
+            <stop offset="0%"  stop-color="var(--fire-a)"/>
+            <stop offset="60%" stop-color="var(--fire-b)" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="var(--fire-b)" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <ellipse class="kiln-floor" cx="160" cy="262" rx="128" ry="20"/>
+        <rect class="kiln-body" x="52" y="72" width="216" height="176" rx="18"/>
+        <rect class="kiln-brick" x="66" y="88" width="188" height="144" rx="12"/>
+        <circle class="kiln-fire" cx="160" cy="160" r="96" fill="url(#glow)"/>
+        <path class="kiln-peel" d="M66 232h188v-6c-38 10-150 10-188 0z"/>
+        <g class="kiln-cone">
+          <path class="cone" d="M244 214c-2-22-3-44 2-64 5 20 4 42 2 64z"/>
+          <path class="cone-shadow" d="M246 214h4l2-6h-8z"/>
+        </g>
+        <g class="kiln-flame" aria-hidden="true">
+          <path class="fl fl1" d="M132 214c0-20 8-30 8-46 10 14 18 26 18 46z"/>
+          <path class="fl fl2" d="M162 214c0-14 6-22 6-34 8 10 12 20 12 34z"/>
+          <path class="fl fl3" d="M190 214c0-17 7-26 7-38 8 12 13 22 13 38z"/>
+        </g>
+        <g class="kiln-haze" aria-hidden="true">
+          <path class="hz hz1" d="M104 216c0-40 12-60 12-92 14 26 26 50 26 92z"/>
+          <path class="hz hz2" d="M150 216c0-30 10-46 10-70 12 18 18 38 18 70z"/>
+          <path class="hz hz3" d="M190 216c0-36 11-54 11-84 13 24 22 46 22 84z"/>
+          <path class="hz hz4" d="M228 216c0-24 8-36 8-54 9 14 14 28 14 54z"/>
+        </g>
+      </svg>
+    </div>
+    <div class="kiln-controls">
+      <h2 class="kiln-title">fire it until the cone bends</h2>
+      <p class="hand kiln-tag">the whole studio waits on this dial</p>
+      <p class="sec-note">Orton cone 6 sits at 1222&deg;C. Drag the dial — the fire, the
+        glow and the cone all answer it.</p>
+      <div class="dial-row">
+        <div class="dial" id="dial" role="slider" tabindex="0"
+             aria-label="Kiln temperature" aria-valuemin="900" aria-valuemax="1300"
+             aria-valuenow="1222" aria-valuetext="1222 degrees Celsius, cone 6">
+          <svg viewBox="0 0 140 140" aria-hidden="true" focusable="false">
+            <circle class="dial-face" cx="70" cy="70" r="62"/>
+            <circle class="dial-ring" cx="70" cy="70" r="50"/>
+            <g class="dial-ticks">
+              <path d="M70 12v9"/><path d="M104.6 28.7l-4.5 7.8"/><path d="M121.3 63.2h-9"/>
+              <path d="M113.8 105.3l-7.8-4.5"/><path d="M70 128v-9"/><path d="M26.2 105.3l7.8-4.5"/>
+              <path d="M18.7 63.2h9"/><path d="M35.4 28.7l4.5 7.8"/>
+            </g>
+            <g class="dial-needle" id="needle">
+              <path d="M70 70 70 18" />
+              <circle cx="70" cy="70" r="7"/>
+            </g>
+          </svg>
+        </div>
+        <div class="readout">
+          <p class="temp"><span id="tempOut">1222</span><span class="deg">&deg;C</span></p>
+          <p class="hand" id="coneOut">cone 6 — stoneware, vitrified</p>
+          <div class="heat-bar" aria-hidden="true"><span id="heatFill"></span></div>
+          <p class="hand" id="firingOut">soak 15 min · cool slow</p>
+        </div>
+      </div>
+      <p class="hand dial-hint">drag the dial, or focus it and use ← →</p>
+    </div>
+  </section>
+
+  <!-- ── COLLECTION TEASER ─────────────────────────────────────── -->
+  <section class="teaser">
+    <h2 class="teaser-title">the collection, with prices on tags</h2>
+    <p class="hand teaser-tag">twelve forms · one kiln · no repeats</p>
+    <div class="tray" id="trayTeaser"></div>
+    <p class="hand"><a class="link-hand" href="collection.html">see all twelve →</a></p>
+  </section>
+
+  <!-- ── VISIT ─────────────────────────────────────────────────── -->
+  <section class="visit" id="visit">
+    <div>
+      <h2 class="visit-title">come stand in the shed</h2>
+      <p class="visit-note">The wheel room is open on Saturdays. You can hold things,
+        that is the whole point.</p>
+    </div>
+    <ul class="visit-list">
+      <li><span class="hand">saturday</span><span>10:00 – 16:00</span></li>
+      <li><span class="hand">address</span><span>Unit 4, Old Tannery Row</span></li>
+      <li><span class="hand">classes</span><span>wheel intro, six weeks</span></li>
+      <li><span class="hand">mail</span><span>hello@pomelo.example</span></li>
+    </ul>
+  </section>
+
+</main>
+
+<!-- ── STUDIO SHELF: persists across pages ─────────────────────── -->
+<aside class="shelf" id="shelf" aria-label="Your studio shelf">
+  <div class="shelf-inner">
+    <p class="shelf-title hand">studio shelf <span id="shelfCount">(empty)</span></p>
+    <div class="shelf-items" id="shelfItems"></div>
+    <button class="shelf-clear" id="shelfClear" type="button" hidden>put them back</button>
+  </div>
+</aside>
+
+<footer class="foot">
+  <p class="foot-mark">pomelo<span>studios</span></p>
+  <p class="hand">a fictional ceramics studio · palette butter, porcelain, tangerine, dusty rose, plum, sage</p>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

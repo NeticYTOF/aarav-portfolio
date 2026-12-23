@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Soluna House — a small hotel on the Ligurian coast</title>
+<meta name="description" content="Six rooms and one long horizon. A small design hotel on the Ligurian coast, with a courtyard, a lemon tree and breakfast until eleven.">
+<meta name="theme-color" content="#FFF8EE">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='%236D5BD0'/><circle cx='16' cy='18' r='6.5' fill='%23FFF8EE'/><rect y='18' width='32' height='14' fill='%236D5BD0'/></svg>">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Jost:wght@300;400;500&display=swap">
+</head>
+<body>
+<a class="skip" href="#rooms">Skip to the rooms</a>
+
+<header class="topbar" id="topbar">
+  <a class="topbar__mark" href="#home">
+    <svg class="mark" viewBox="0 0 34 34" aria-hidden="true" focusable="false">
+      <circle cx="17" cy="17" r="16" fill="none" stroke="currentColor" stroke-width="1"/>
+      <path d="M3 21h28" stroke="currentColor" stroke-width="1" fill="none"/>
+      <path d="M9 21a8 8 0 0 1 16 0z" fill="currentColor"/>
+    </svg>
+    <span class="topbar__word">Soluna&nbsp;House</span>
+  </a>
+  <nav class="topbar__nav" id="nav" aria-label="Sections">
+    <a href="#rooms">Rooms</a>
+    <a href="#house">The House</a>
+    <a href="#around">Around</a>
+    <a href="#journal">Journal</a>
+  </nav>
+  <a class="btn btn--pill topbar__cta" href="#booking">Booking</a>
+  <button class="navtoggle" id="navtoggle" aria-expanded="false" aria-controls="nav">
+    <span class="navtoggle__lines" aria-hidden="true"><i></i><i></i></span>
+    <span class="sr">Menu</span>
+  </button>
+</header>
+
+<main id="main">
+
+  <!-- ───────────────────────── HOME ───────────────────────── -->
+  <section class="hero" id="home">
+    <div class="hero__sticky">
+
+      <div class="hero__scene" aria-hidden="true">
+        <!-- the hand-painted filters: every edge in this scene is displaced,
+             so no shape is ever mathematically perfect -->
+        <svg class="scenefx" aria-hidden="true" focusable="false" width="0" height="0"><defs>
+          <filter id="orbWarp" x="-24%" y="-24%" width="148%" height="148%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.016" numOctaves="4" seed="7" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="8" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="0.7"/>
+          </filter>
+          <filter id="cloudWarp" x="-22%" y="-40%" width="144%" height="180%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.019" numOctaves="3" seed="23" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="7" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="1.6"/>
+          </filter>
+          <filter id="haloWarp" x="-24%" y="-24%" width="148%" height="148%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves="3" seed="11" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+          </filter>
+          <filter id="plateWarp" x="-8%" y="-6%" width="116%" height="112%" color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="17" result="w"/>
+            <feDisplacementMap in="SourceGraphic" in2="w" scale="5" xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="0.5"/>
+          </filter>
+        </defs></svg>
+        <div class="sky"></div>
+        <svg class="stars" id="stars" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice"></svg>
+        <div class="cloud cloud--a"><div class="cloud__puff"></div></div>
+        <div class="cloud cloud--b"><div class="cloud__puff"></div></div>
+        <div class="cloud cloud--c"><div class="cloud__puff"></div></div>
+        <div class="cloud cloud--d"><div class="cloud__puff"></div></div>
+        <div class="orbwrap">
+          <span class="orb__halo"></span>
+          <div class="orb"><span class="orb__moon"></span></div>
+        </div>
+        <!-- the coastal photograph: a duotone plate, arch-topped, in front of the sun -->
+        <figure class="plate">
+          <svg class="plate__art" viewBox="0 0 600 760" role="img" aria-label="A plate of the Ligurian coast: a headland, open water and a single small boat.">
+            <defs>
+              <linearGradient id="skyPlate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#6d5bd0"/>
+                <stop offset=".46" stop-color="#a493e6"/>
+                <stop offset=".72" stop-color="#c7b8ff"/>
+              </linearGradient>
+              <linearGradient id="seaPlate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#8b7bd8"/>
+                <stop offset=".35" stop-color="#5a4bb0"/>
+                <stop offset="1" stop-color="#1f1b3c"/>
+              </linearGradient>
+              <linearGradient id="rockPlate" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#2a2450"/>
+                <stop offset="1" stop-color="#141128"/>
+              </linearGradient>
+            </defs>
+            <rect width="600" height="440" fill="url(#skyPlate)"/>
+            <circle cx="228" cy="392" r="60" fill="#e8dcff" opacity=".35"/>
+            <!-- far headland -->
+            <path d="M0 372 C 52 360 84 344 132 348 C 176 351 196 366 214 372 Z" fill="#4c4194"/>
+            <path d="M404 380 C 452 366 494 356 600 350 L600 380 Z" fill="#4c4194"/>
+            <rect y="374" width="600" height="386" fill="url(#seaPlate)"/>
+            <!-- water light -->
+            <g fill="#c9bcff" opacity=".5">
+              <rect x="60" y="392" width="150" height="3"/>
+              <rect x="256" y="404" width="94" height="2.5"/>
+              <rect x="392" y="418" width="164" height="3"/>
+              <rect x="96" y="436" width="210" height="3"/>
+              <rect x="330" y="452" width="120" height="2.5"/>
+              <rect x="40" y="474" width="300" height="3.5"/>
+              <rect x="286" y="500" width="180" height="3"/>
+              <rect x="120" y="530" width="380" height="4"/>
+              <rect x="60" y="566" width="250" height="4"/>
+            </g>
+            <!-- the boat -->
+            <g transform="translate(430 436)">
+              <path d="M0 0 L0 -46 L26 -4 Z" fill="#f4ecff"/>
+              <path d="M-22 0 L34 0 L26 12 L-16 12 Z" fill="#1a1636"/>
+            </g>
+            <!-- near headland, right -->
+            <path d="M600 330 C 540 336 500 360 476 392 C 452 424 438 470 436 520 C 470 536 520 544 600 546 Z" fill="url(#rockPlate)"/>
+            <path d="M600 372 C 552 384 520 412 504 448" fill="none" stroke="#4a3f86" stroke-width="2" opacity=".7"/>
+            <!-- parapet, foreground -->
+            <path d="M0 640 C 60 616 128 606 190 612 L 190 760 L 0 760 Z" fill="#100d20"/>
+            <path d="M0 664 C 74 638 140 632 206 640" fill="none" stroke="#3a3170" stroke-width="2.5"/>
+            <!-- plant on the parapet -->
+            <g fill="#181432">
+              <path d="M150 614 C 138 574 146 548 158 532 C 158 556 160 578 172 606 Z"/>
+              <path d="M170 610 C 178 572 198 552 216 546 C 202 574 190 592 184 614 Z"/>
+              <path d="M128 616 C 116 588 112 566 116 546 C 130 566 140 590 144 616 Z"/>
+            </g>
+            <!-- birds -->
+            <g stroke="#2a2450" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8">
+              <path d="M300 210 q 10 -9 20 0 q 10 -9 20 0"/>
+              <path d="M352 240 q 7 -6 14 0 q 7 -6 14 0"/>
+            </g>
+          </svg>
+          <span class="plate__wash" aria-hidden="true"></span>
+          <span class="plate__grain" aria-hidden="true"></span>
+          <figcaption class="plate__cap"><span>Cala Soluna</span><span>plate 01 / 06</span></figcaption>
+        </figure>
+      </div>
+
+      <div class="hero__stage">
+        <p class="coords" data-reveal>
+          <span>Cal&nbsp;Soluna</span><i>·</i><span>Costa&nbsp;Ligure</span><i>·</i><span>44°10′51″N</span><i>·</i><span>9°49′44″E</span>
+        </p>
+        <h1 class="display" data-reveal>
+          <span class="display__line">Six rooms.</span>
+          <span class="display__line">One long <em>horizon</em>.</span>
+        </h1>
+        <p class="lede" data-reveal>
+          A watch-house from 1938, rebuilt slowly. Eleven minutes' walk from the water,
+          breakfast until eleven, one table at eight. Nothing else is scheduled.
+        </p>
+        <p class="hero__actions" data-reveal>
+          <a class="btn btn--pill" href="#rooms">See the rooms</a>
+          <a class="btn btn--ghost" href="#house">How the house runs</a>
+        </p>
+
+        <!-- ── signature: time of day ── -->
+        <div class="dial" id="dial" data-reveal>
+          <div class="dial__head">
+            <span class="label">Time of day</span>
+            <span class="dial__read" id="dialRead" aria-live="polite">06:00 · first light</span>
+          </div>
+          <div class="dial__track" id="dialTrack">
+            <svg class="dial__arc" id="dialArc" aria-hidden="true"><path id="dialPath" d="" fill="none"/></svg>
+            <span class="dial__sun" id="dialSun" aria-hidden="true"></span>
+            <input class="dial__input" id="dialInput" type="range" min="6" max="22" step="0.25" value="6"
+                   aria-label="Time of day, from 6am to 10pm">
+          </div>
+          <div class="dial__ticks" aria-hidden="true">
+            <span>06</span><span>09</span><span>12</span><span>15</span><span>18</span><span>21</span><span>22</span>
+          </div>
+          <p class="dial__mode">
+            <span id="dialMode">Scrolling moves the sun.</span>
+            <button class="linkbtn" id="dialAuto" hidden>give the sun back to the page</button>
+          </p>
+        </div>
+      </div>
+
+      <p class="hero__cue" id="heroCue" aria-hidden="true"><span>scroll</span></p>
+    </div>
+  </section>
+
+  <div class="sea" id="sea" aria-hidden="true"></div>
+
+  <!-- ───────────────────── arrival / house ───────────────────── -->
+  <section class="arrival" id="house">
+    <div class="wrap">
+      <p class="label" data-reveal>Soluna House · since 1938</p>
+      <h2 class="display display--2" data-reveal>The house runs on a <em>slow</em> clock.</h2>
+      <div class="arrival__cols">
+        <p data-reveal>Soluna House was a watch-house in 1938 — one room, one window, one man awake for the
+          boats. It is now six rooms and the same window, facing the same water, with a courtyard where the
+          bins used to be.</p>
+        <p data-reveal>We keep breakfast until eleven because nobody on this coast wakes early and nobody should
+          be asked to pretend otherwise. Lunch is whatever the boat brought. Dinner is at one table, at eight,
+          and you are welcome to be late to it.</p>
+      </div>
+      <dl class="facts" data-reveal>
+        <div><dt>House</dt><dd>A 1938 watch-house, rebuilt over four years</dd></div>
+        <div><dt>Rooms</dt><dd>Six. No two alike, no two next to each other</dd></div>
+        <div><dt>Breakfast</dt><dd>Served until 11:00, every day of the year</dd></div>
+        <div><dt>Dinner</dt><dd>One table, 20:00, whatever the market had</dd></div>
+        <div><dt>Swimming</dt><dd>The sea, and a cold pool cut into the rock</dd></div>
+        <div><dt>Screens</dt><dd>None in the rooms, by design and by vote</dd></div>
+        <div><dt>Dogs</dt><dd>Welcome. A towel is in the boot room</dd></div>
+        <div><dt>Cat</dt><dd>Vespa. Fed at seven, indifferent after</dd></div>
+      </dl>
+      <blockquote class="pull" data-reveal>
+        <p>“We keep the lamp lit for the boats. It is not decoration.”</p>
+        <cite>— Ada, who has run the house since 2019</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ───────────────────── rooms ───────────────────── -->
+  <section class="roomsec" id="rooms">
+    <div class="wrap">
+      <p class="label" data-reveal>Rooms · six of them</p>
+      <h2 class="display display--2" data-reveal>Every room has a <em>number</em> before it has a name.</h2>
+
+      <div class="plan">
+        <div class="plan__draw" data-reveal>
+          <svg viewBox="0 0 760 420" class="plan__svg" role="group" aria-label="Hand-drawn plan of the house, upper floor">
+            <defs>
+              <filter id="sketch" x="-6%" y="-8%" width="112%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.018" numOctaves="2" seed="9" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+              <filter id="sketch2" x="-6%" y="-8%" width="112%" height="116%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.021" numOctaves="2" seed="4" result="n"/>
+                <feDisplacementMap in="SourceGraphic" in2="n" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+              </filter>
+            </defs>
+            <g class="plan__sketch" filter="url(#sketch)">
+              <path class="plan__wall" d="M60 96 L700 88 L706 316 L64 324 Z"/>
+              <path class="plan__wall plan__wall--thin" d="M60 96 L700 88 L706 316 L64 324 Z"/>
+              <path class="plan__wall" d="M300 92 L304 208 L300 320"/>
+              <path class="plan__wall" d="M500 90 L502 214 L498 318"/>
+              <path class="plan__wall plan__wall--thin" d="M300 208 L500 206"/>
+              <path class="plan__wall plan__wall--thin" d="M300 250 L500 248"/>
+              <path class="plan__wall plan__wall--thin" d="M60 214 L304 210"/>
+              <path class="plan__wall plan__wall--thin" d="M502 214 L706 214"/>
+            </g>
+            <g class="plan__sketch" filter="url(#sketch2)" opacity=".45">
+              <path class="plan__wall" d="M64 100 L696 92"/>
+              <path class="plan__wall" d="M66 320 L702 312"/>
+              <path class="plan__wall" d="M304 214 L498 212"/>
+            </g>
+            <g class="plan__hatch" filter="url(#sketch2)">
+              <path d="M64 84 L66 60 M76 83 L78 59 M88 82 L90 58 M100 82 L102 58 M112 81 L114 57
+                       M124 81 L126 57 M136 80 L138 56 M148 80 L150 56 M160 79 L162 55
+                       M600 74 L602 50 M612 74 L614 50 M624 73 L626 49 M636 73 L638 49
+                       M648 72 L650 48 M660 72 L662 48 M672 71 L674 47 M684 71 L686 47"/>
+            </g>
+            <g class="plan__water" filter="url(#sketch)">
+              <path d="M700 88 q 18 8 4 22 q 18 10 2 24 q 16 12 2 26 q 14 12 2 26 q 12 12 0 26"/>
+              <path d="M694 84 q 22 10 6 26 q 22 12 4 28 q 20 14 4 30 q 16 14 4 30 q 14 14 2 30"/>
+            </g>
+            <g class="plan__labels" id="planLabels"></g>
+          </svg>
+          <p class="plan__hint">Upper floor · the sea is on the right</p>
+        </div>
+
+        <div class="plan__stamp" data-reveal>
+          <div class="stamp" id="stamp" aria-hidden="true">
+            <svg viewBox="0 0 200 200" class="stamp__svg">
+              <defs>
+                <path id="stampArcTop" d="M100 100 m-74 0 a74 74 0 0 1 148 0" fill="none"/>
+                <path id="stampArcBot" d="M100 100 m-70 0 a70 70 0 0 0 140 0" fill="none"/>
+              </defs>
+              <circle cx="100" cy="100" r="94" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <circle cx="100" cy="100" r="84" fill="none" stroke="currentColor" stroke-width=".8" stroke-dasharray="2 5"/>
+              <circle cx="100" cy="100" r="62" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <text class="stamp__ring"><textPath href="#stampArcTop" startOffset="50%" text-anchor="middle">CALA SOLUNA · COSTA LIGURE · SOLUNA HOUSE ·</textPath></text>
+              <text class="stamp__ring stamp__ring--b"><textPath href="#stampArcBot" startOffset="50%" text-anchor="middle">KEYS · SIX ROOMS · SINCE 1938 ·</textPath></text>
+              <text class="stamp__num" id="stampNum" x="100" y="112">09</text>
+              <text class="stamp__sub" x="100" y="140">ROOM</text>
+            </svg>
+          </div>
+          <p class="plan__stampnote">Every room carries its number stamped into the door. Pick one to see it.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="railwrap">
+      <div class="rooms" id="rail" role="list"></div>
+      <p class="rail__hint">Select a room — it opens sideways, not down.</p>
+    </div>
+  </section>
+
+  <!-- ───────────────────── the house ───────────────────── -->
+  <section class="thehouse">
+    <div class="wrap">
+      <p class="label" data-reveal>The House</p>
+      <h2 class="display display--2" data-reveal>A tower, a courtyard, and <em>one</em> kitchen.</h2>
+      <div class="thehouse__grid">
+        <article class="card" data-reveal>
+          <h3>The stair</h3>
+          <p>It creaks on the third step and nowhere else. We have stopped trying to fix it. Guests learn the
+            noise in the first night and sleep better for it.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>The salotto</h3>
+          <p>One long room on the ground floor with the salt doors open. Wet swimsuits, books, a dog, a deck of
+            cards nobody finishes. It is the reason the house feels bigger than six rooms.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>The kitchen</h3>
+          <p>Ada cooks, Chiara does the wine, and the oven is the only modern appliance in the building. Dinner
+            is served once, at the table, and is the closest thing to a scheduled event.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>The library</h3>
+          <p>Two thousand paperbacks, mostly donated and mostly unread, plus eleven books of Ligurian weather
+            that nobody is allowed to take upstairs.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>The lemon terrace</h3>
+          <p>Six chairs, one tree, and the only reliable press on the coast. Guests are trusted with the lever
+            and the results are their own problem.</p>
+        </article>
+        <article class="card" data-reveal>
+          <h3>The cold pool</h3>
+          <p>Cut into the rock below the terrace, fed by the sea and empty from November to March. There is no
+            heating and there will never be any.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────── around soluna ───────────────────── -->
+  <section class="around" id="around">
+    <div class="wrap">
+      <p class="label" data-reveal>Around Soluna</p>
+      <h2 class="display display--2" data-reveal>The coast is <em>very</em> walkable.</h2>
+
+      <div class="around__grid">
+        <div class="coast" id="coast" tabindex="0" role="group"
+             aria-label="A small drawn map of the coast. Use the arrow keys to move it.">
+          <svg viewBox="0 0 800 470" class="coast__svg">
+            <rect width="800" height="470" class="coast__sea"/>
+            <g class="coast__gulls" aria-hidden="true">
+              <path d="M120 96 q 9 -8 18 0 q 9 -8 18 0"/>
+              <path d="M160 76 q 6 -6 12 0 q 6 -6 12 0"/>
+            </g>
+            <g id="coastInner" class="coast__inner">
+              <path class="coast__land" d="M0 0 H470 C 452 44 486 74 470 118 C 456 160 496 186 476 226
+                                          C 458 262 500 292 480 330 C 462 366 498 396 478 470 H0 Z"/>
+              <path class="coast__shallow" d="M470 0 C 452 44 486 74 470 118 C 456 160 496 186 476 226
+                                             C 458 262 500 292 480 330 C 462 366 498 396 478 470"/>
+              <g class="coast__roads">
+                <path d="M60 430 C 140 372 176 300 210 232 C 240 172 300 122 400 96"/>
+                <path d="M212 232 C 300 214 372 196 470 190"/>
+                <path d="M150 120 C 236 140 300 128 372 92"/>
+              </g>
+              <g class="coast__town">
+                <rect x="118" y="214" width="26" height="20"/><rect x="150" y="206" width="20" height="26"/>
+                <rect x="176" y="220" width="24" height="18"/><rect x="206" y="196" width="20" height="24"/>
+                <rect x="236" y="212" width="22" height="20"/><rect x="262" y="196" width="18" height="22"/>
+              </g>
+              <g class="coast__hills">
+                <path d="M60 96 C 96 58 150 46 196 66 C 232 82 244 106 232 124 C 200 106 160 100 122 112 Z"/>
+                <path d="M300 70 C 340 40 400 38 440 62 C 452 70 456 82 452 92 C 410 74 360 74 316 90 Z"/>
+              </g>
+              <g class="coast__trees">
+                <circle cx="94" cy="300" r="9"/><circle cx="120" cy="316" r="7"/><circle cx="146" cy="292" r="8"/>
+                <circle cx="176" cy="312" r="10"/><circle cx="208" cy="290" r="7"/><circle cx="238" cy="308" r="9"/>
+                <circle cx="272" cy="284" r="8"/><circle cx="308" cy="302" r="10"/><circle cx="340" cy="278" r="7"/>
+                <circle cx="376" cy="298" r="9"/><circle cx="410" cy="276" r="8"/><circle cx="440" cy="296" r="9"/>
+              </g>
+              <g class="coast__marks">
+                <g class="coast__mark coast__mark--home" transform="translate(468 236)">
+                  <circle r="13"/><circle r="4.5" class="coast__markdot"/>
+                  <text x="20" y="5">SOLUNA HOUSE</text>
+                </g>
+                <g class="coast__mark" transform="translate(430 150)"><circle r="6"/><text x="14" y="4">Cala Soluna</text></g>
+                <g class="coast__mark" transform="translate(394 232)"><circle r="6"/><text x="14" y="4">Porto Vecchio</text></g>
+                <g class="coast__mark" transform="translate(352 320)"><circle r="6"/><text x="14" y="4">Spiaggia di Sabbia</text></g>
+                <g class="coast__mark" transform="translate(300 120)"><circle r="6"/><text x="14" y="4">Torre di Punta</text></g>
+              </g>
+              <g class="coast__compass" transform="translate(700 96)">
+                <circle r="30" class="coast__compassring"/><path d="M0 -20 L7 6 L0 0 L-7 6 Z"/>
+                <text x="0" y="22" text-anchor="middle">N</text>
+              </g>
+              <g class="coast__grid" aria-hidden="true">
+                <path d="M0 78 H800 M0 156 H800 M0 234 H800 M0 312 H800 M0 390 H800
+                         M80 0 V470 M160 0 V470 M240 0 V470 M320 0 V470 M400 0 V470 M480 0 V470 M560 0 V470 M640 0 V470 M720 0 V470"/>
+              </g>
+            </g>
+          </svg>
+          <p class="coast__hint" id="coastHint"><span class="coast__arrow">↔</span> drag the coast</p>
+        </div>
+
+        <ul class="around__list">
+          <li data-reveal><span class="mono">0 min</span><b>Cala Soluna</b><i>Down the steps and the lane. The only beach we recommend.</i></li>
+          <li data-reveal><span class="mono">6 min</span><b>Porto Vecchio</b><i>Two working boats and one coffee worth the walk.</i></li>
+          <li data-reveal><span class="mono">11 min</span><b>Spiaggia di Sabbia</b><i>Towels at the kiosk, shade by nine, lunch by one.</i></li>
+          <li data-reveal><span class="mono">24 min</span><b>Torre di Punta</b><i>The old signal tower. Closed, rusted, spectacular in fog.</i></li>
+          <li data-reveal><span class="mono">40 min</span><b>Salina market</b><i>Tuesdays only. The best tomatoes on the whole coast.</i></li>
+          <li data-reveal><span class="mono">55 min</span><b>Sentiero degli Ulivi</b><i>Seven kilometres under olive trees. Bring water.</i></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────── journal ───────────────────── -->
+  <section class="journal" id="journal">
+    <div class="wrap">
+      <p class="label" data-reveal>Journal</p>
+      <h2 class="display display--2" data-reveal>Notes from the <em>house</em>.</h2>
+      <div class="journal__list">
+        <a class="entry" href="#journal" data-reveal>
+          <span class="mono">04.10.26</span>
+          <h3>On the hour of the light</h3>
+          <p>Nadia has photographed the same corner of the terrace every morning at 07:20 for a year. We gave her
+            the north room so she would stop walking past our door to get there.</p>
+          <span class="entry__more">read</span>
+        </a>
+        <a class="entry" href="#journal" data-reveal>
+          <span class="mono">22.09.26</span>
+          <h3>What we did with the salt courtyard</h3>
+          <p>It held rain, weeds and one enormous bin. Now it holds a lemon tree, six chairs, and whatever Ada is
+            doing to the anchovies.</p>
+          <span class="entry__more">read</span>
+        </a>
+        <a class="entry" href="#journal" data-reveal>
+          <span class="mono">09.08.26</span>
+          <h3>A short defence of breakfast at eleven</h3>
+          <p>People come here to be on time. They then discover that nothing on this coast happens before noon,
+            and that this is the entire point of the place.</p>
+          <span class="entry__more">read</span>
+        </a>
+        <a class="entry" href="#journal" data-reveal>
+          <span class="mono">30.06.26</span>
+          <h3>The two minutes we miss the boats</h3>
+          <p>The last boat back leaves at 19:40 and the second is gone. Most guests learn this on the first
+            evening. Nobody has ever left angry about it twice.</p>
+          <span class="entry__more">read</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ───────────────────── booking ───────────────────── -->
+  <section class="booking" id="booking">
+    <div class="wrap">
+      <p class="label" data-reveal>Booking</p>
+      <h2 class="display display--2" data-reveal>Ask for the <em>room</em>, not the rate.</h2>
+      <p class="booking__intro" data-reveal>
+        There are six rooms and one price for the season, so it is less a booking form and more a note.
+        Tell us when, tell us who, and we will tell you which room the light suits.
+      </p>
+
+      <div class="booking__grid">
+        <div class="cal" id="cal" data-reveal>
+          <div class="cal__head">
+            <h3 class="cal__month" id="calMonth">Ottobre 2026</h3>
+            <div class="cal__modes" role="group" aria-label="Arrival light">
+              <button type="button" class="chip chip--on" id="modeDay">arrive by day</button>
+              <button type="button" class="chip" id="modeNight">arrive by night</button>
+            </div>
+          </div>
+          <div class="cal__dows" aria-hidden="true"><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></div>
+          <div class="cal__grid" id="calGrid">
+            <svg class="cal__arc" id="calArc" aria-hidden="true"><path id="calPath" d="" fill="none"/></svg>
+            <span class="cal__marker cal__marker--sun" id="calSun" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="9"/><g class="cal__rays"><path d="M20 3v5M20 32v5M3 20h5M32 20h5M8 8l3.5 3.5M28.5 28.5L32 32M32 8l-3.5 3.5M11.5 28.5L8 32"/></g></svg>
+            </span>
+            <span class="cal__marker cal__marker--moon" id="calMoon" aria-hidden="true">
+              <svg viewBox="0 0 40 40"><path d="M25 6a15 15 0 1 0 9 20A16 16 0 0 1 25 6z"/></svg>
+            </span>
+          </div>
+          <p class="cal__legend">
+            <span><i class="dot dot--open"></i>open</span>
+            <span><i class="dot dot--last"></i>one left</span>
+            <span><i class="dot dot--full"></i>full</span>
+          </p>
+        </div>
+
+        <form class="req" id="req" novalidate data-reveal>
+          <p class="req__summary" id="reqSummary">Pick a night — the house will hold it for a day.</p>
+          <p class="req__line"><label class="label" for="rname">Name</label><input id="rname" name="name" type="text" autocomplete="name" required></p>
+          <p class="req__line"><label class="label" for="rmail">Email</label><input id="rmail" name="email" type="email" autocomplete="email" required></p>
+          <p class="req__line"><label class="label" for="rguest">Who is coming</label><input id="rguest" name="guests" type="text" placeholder="two, quietly" autocomplete="off"></p>
+          <button class="btn btn--pill btn--ink" type="submit">Send the note</button>
+          <p class="req__note" id="reqNote" role="status">Six rooms. One price. No deposit, no card.</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__grid">
+    <div>
+      <p class="foot__mark">Soluna House</p>
+      <p class="coords coords--foot">
+        <span>Cal&nbsp;Soluna</span><i>·</i><span>Costa&nbsp;Ligure</span><i>·</i><span>44°10′51″N</span><i>·</i><span>9°49′44″E</span>
+      </p>
+      <p class="foot__addr">Strada della Lanterna 6, 17058 Cala Soluna<br>eleven minutes' walk from the water</p>
+    </div>
+    <nav class="foot__nav" aria-label="Footer">
+      <p class="label">Pages</p>
+      <a href="#home">Home</a><a href="#rooms">Rooms</a><a href="#house">The House</a>
+      <a href="#around">Around Soluna</a><a href="#journal">Journal</a><a href="#booking">Booking</a>
+    </nav>
+    <div class="foot__contact">
+      <p class="label">Write to us</p>
+      <a class="foot__mail" href="mailto:stay@solunahouse.example">stay@solunahouse.example</a>
+      <p>+39 0187 000 118<br>+39 340 118 0044</p>
+      <p class="foot__made">Made slowly. Last opened in June.</p>
+    </div>
+  </div>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

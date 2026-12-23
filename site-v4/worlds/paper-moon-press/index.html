@@ -1,0 +1,459 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Paper Moon Press — independent publishing, printed slowly</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232F2A4A'/%3E%3C/svg%3E" />
+
+<meta name="description" content="Paper Moon Press is a small independent publishing studio: art books, zines and experimental print objects, set by hand and printed in runs of three hundred." />
+<meta name="color-scheme" content="light" />
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&amp;family=Source+Serif+4:ital,opsz,wght@0,8..60,200..900;1,8..60,200..900&amp;display=swap" />
+</head>
+<body>
+
+<!-- ── the room: paper tooth, raking light, dust in the beam ─────────────── -->
+<!-- filter definitions live here so every painted surface on the page
+     (grain, press, moon) can be drawn rather than measured -->
+<div class="grain" aria-hidden="true">
+  <svg class="grain__svg" focusable="false" role="presentation">
+    <defs>
+      <filter id="pm-tooth" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.84" numOctaves="3" seed="17" stitchTiles="stitch" result="n"/>
+        <feColorMatrix in="n" type="saturate" values="0"/>
+      </filter>
+      <filter id="pm-fibre" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.023 0.36" numOctaves="4" seed="5" stitchTiles="stitch" result="n"/>
+        <feColorMatrix in="n" type="saturate" values="0"/>
+      </filter>
+      <filter id="pm-ink-edge" x="-14%" y="-14%" width="128%" height="128%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.016 0.023" numOctaves="3" seed="3" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="6" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="pm-wobble" x="-16%" y="-16%" width="132%" height="132%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="9" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="3.4" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+      <filter id="pm-soft-wash" x="-22%" y="-22%" width="144%" height="144%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="2" seed="11" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="16" xChannelSelector="R" yChannelSelector="G" result="d"/>
+        <feGaussianBlur in="d" stdDeviation="8"/>
+      </filter>
+      <filter id="pm-moon-edge" x="-18%" y="-18%" width="136%" height="136%" color-interpolation-filters="sRGB">
+        <feTurbulence type="fractalNoise" baseFrequency="0.026" numOctaves="3" seed="21" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="5" xChannelSelector="R" yChannelSelector="G"/>
+      </filter>
+    </defs>
+    <rect class="grain__tooth" width="100%" height="100%" filter="url(#pm-tooth)"/>
+    <rect class="grain__fibre" width="100%" height="100%" filter="url(#pm-fibre)"/>
+  </svg>
+</div>
+
+<div class="rake" aria-hidden="true"></div>
+
+<div class="motes" data-drift="pressroom" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span>
+</div>
+
+<!-- ── registration overlay: the fake press plates ───────────────────────── -->
+<div class="reg" aria-hidden="true">
+  <div class="reg__plate reg__plate--cobalt"></div>
+  <div class="reg__plate reg__plate--tomato"></div>
+  <div class="reg__plate reg__plate--fluor"></div>
+  <div class="reg__marks">
+    <span class="reg__mark reg__mark--tl"></span>
+    <span class="reg__mark reg__mark--tr"></span>
+    <span class="reg__mark reg__mark--bl"></span>
+    <span class="reg__mark reg__mark--br"></span>
+    <span class="reg__cross reg__cross--h"></span>
+    <span class="reg__cross reg__cross--v"></span>
+  </div>
+</div>
+<p class="reg-status" aria-hidden="true"><span class="reg-status__text">plates out of register</span></p>
+
+<a class="skip" href="#catalogue">Skip to the catalogue</a>
+
+<header class="masthead">
+  <div class="masthead__inner">
+    <a class="masthead__back" href="../../index.html#os" title="Return to the Works OS">&#8592; works os</a>
+    <p class="masthead__name"><span class="masthead__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="22" height="22" role="presentation" focusable="false">
+        <path d="M4 3h9l7 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M13 3v7h7" fill="none" stroke="currentColor" stroke-width="1.3"/>
+        <path d="M13.4 15.6a3.1 3.1 0 1 0 3.4 3.1A3.6 3.6 0 0 1 13.4 15.6Z" fill="currentColor"/>
+      </svg>
+    </span>Paper Moon Press</p>
+    <nav class="masthead__nav" aria-label="Sections of this site">
+      <a href="#stack">the stack</a>
+      <a href="#catalogue">catalogue</a>
+      <a href="#imposition">imposition</a>
+      <a href="#colophon">colophon</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ── hero: the stack ─────────────────────────────────────────────────── -->
+  <section class="hero leaf" id="stack" aria-labelledby="hero-title">
+
+    <!-- ── the press, drawn: a platen press mid-stroke, as an under-impression
+         of itself. The moving parts are the platen, the screw, the flywheel,
+         the rollers and the sheet coming off the bed. ──────────────────── -->
+    <div class="pressroom" data-parallax="pressroom" aria-hidden="true">
+      <svg class="pressroom__svg" viewBox="0 0 520 640" preserveAspectRatio="xMidYMax meet" focusable="false" role="presentation">
+        <defs>
+          <pattern id="pm-ribs" width="11" height="11" patternUnits="userSpaceOnUse" patternTransform="rotate(26)">
+            <rect width="4.4" height="11" class="p-rib"/>
+          </pattern>
+        </defs>
+
+        <!-- the washes: ink and dust in the air of the shop -->
+        <g class="p-wash" filter="url(#pm-soft-wash)">
+          <ellipse class="p-wash-cobalt a-wash" cx="250" cy="150" rx="200" ry="126"/>
+          <ellipse class="p-wash-tomato a-wash" cx="404" cy="252" rx="146" ry="106"/>
+          <ellipse class="p-wash-fluor a-wash" cx="168" cy="86" rx="126" ry="94"/>
+        </g>
+
+        <!-- the moon outside the window, hung where the lamp would be -->
+        <g filter="url(#pm-moon-edge)">
+          <path class="p-moon a-moon" d="M176,50 a58,58 0 1,0 0,116 a45,45 0 1,1 0,-116 Z"/>
+          <path class="p-moon-limb" d="M176,50 a58,58 0 0,1 46,102 a45,45 0 0,0 -46,-102 Z"/>
+        </g>
+
+        <!-- crop marks and a register cross, drawn into the scene itself -->
+        <g class="p-marks" filter="url(#pm-wobble)">
+          <path class="p-mark" d="M18,42 h30 M33,27 v30"/>
+          <path class="p-mark" d="M472,42 h30 M487,27 v30"/>
+          <path class="p-mark p-mark--weak" d="M258,596 h26 M271,583 v26"/>
+        </g>
+
+        <!-- the machine -->
+        <g class="p-frame" filter="url(#pm-ink-edge)">
+          <path class="p-floor" d="M22,600 C150,596 372,602 500,597"/>
+          <path class="p-plinth" d="M84,560 h300 v24 h-300 Z"/>
+          <path class="p-upright" d="M96,176 h32 v386 h-32 Z"/>
+          <path class="p-upright" d="M344,176 h32 v386 h-32 Z"/>
+          <path class="p-beam" d="M84,152 h304 v40 h-304 Z"/>
+          <path class="p-crank" d="M392,250 L350,230"/>
+          <path class="p-leg" d="M156,472 v88 M320,472 v88"/>
+          <path class="p-bed" d="M136,452 h200 v20 h-200 Z"/>
+          <path class="p-board" d="M336,470 h164 v14 h-164 Z"/>
+        </g>
+
+        <!-- the flywheel turns, so it sits OUTSIDE the displaced frame group:
+             rotating inside it would force the turbulence filter to re-run
+             on every frame, which is the cost this whole scene avoids -->
+        <g class="a-flywheel">
+          <circle class="p-wheel" cx="440" cy="250" r="50"/>
+          <g class="p-wheel-spokes">
+            <path class="p-spoke" d="M390,250 h100"/>
+            <path class="p-spoke" d="M440,200 v100"/>
+            <path class="p-spoke" d="M409,219 l62,62"/>
+            <path class="p-spoke" d="M471,219 l-62,62"/>
+          </g>
+          <circle class="p-hub" cx="440" cy="250" r="9"/>
+        </g>
+
+        <!-- the screw and the platen: the stroke of the press -->
+        <g class="a-platen">
+          <path class="p-screw" d="M228,192 h24 v118 h-24 Z"/>
+          <path class="p-platen" d="M142,318 h192 v26 h-192 Z"/>
+          <path class="p-tympan" d="M152,302 h172 v16 h-172 Z"/>
+          <path class="p-tympan p-tympan--sheet" d="M162,290 h152 v12 h-152 Z"/>
+        </g>
+
+        <!-- the rollers on the bed, turning, with the ink standing on them -->
+        <g filter="url(#pm-wobble)">
+          <rect class="p-roller" x="148" y="424" width="192" height="24" rx="12"/>
+          <rect class="p-ribs a-ribs" x="148" y="424" width="192" height="24" rx="12"/>
+          <rect class="p-inkfilm a-ink" x="148" y="424" width="192" height="7" rx="3.5"/>
+        </g>
+
+        <!-- the sheet coming off the bed, printed with the moon -->
+        <g class="a-sheet">
+          <rect class="p-sheet" x="344" y="428" width="150" height="38"/>
+          <path class="p-sheet-moon" d="M362,438 a10,10 0 1,0 0,20 a8,8 0 1,1 0,-20 Z"/>
+          <path class="p-sheet-rule" d="M392,442 h80 M392,450 h64 M392,458 h72"/>
+        </g>
+
+        <!-- the pile of what has already come off -->
+        <g class="a-stack" filter="url(#pm-wobble)">
+          <path class="p-stack" d="M402,556 h96 v-8 h-96 Z"/>
+          <path class="p-stack" d="M406,548 h88 v-8 h-88 Z"/>
+          <path class="p-stack" d="M410,540 h80 v-8 h-80 Z"/>
+          <path class="p-stack p-stack--top" d="M414,532 h72 v-8 h-72 Z"/>
+        </g>
+      </svg>
+    </div>
+    <p class="marginalia marginalia--hero">
+      <span>imprint no. 7</span>
+      <span>est. MMXI</span>
+      <span>three hundred at a time</span>
+    </p>
+
+    <h1 class="hero__title" id="hero-title">
+      <span class="hero__title-line">Books made</span>
+      <span class="hero__title-line hero__title-line--em">slowly<span class="hl">.</span></span>
+    </h1>
+
+    <p class="hero__standfirst">
+      An independent publishing studio. Art books, zines, and print objects
+      that did not want to be made any faster than this.
+    </p>
+
+    <div class="stack-block">
+      <div class="stack-block__head">
+        <h2 class="stack-block__title">The stack</h2>
+        <p class="stack-block__hint" id="stack-hint">
+          Drag a spine, or focus one and use the arrows, to reorder the pile.
+          The order of the shelf is the order of the sentence.
+        </p>
+      </div>
+
+      <ul class="stack" id="stack-list" aria-describedby="stack-hint"></ul>
+
+      <p class="stack__slot" aria-hidden="true">
+        <span class="stack__slot-label">the reading</span>
+        <span class="stack__slot-text" id="reading">&nbsp;</span>
+      </p>
+
+      <div class="sentence" aria-live="polite">
+        <p class="sentence__text" id="sentence">&nbsp;</p>
+        <p class="sentence__note">
+          <span id="perm-note">imposition 1 of 720</span>
+          <button type="button" class="linkbtn" id="shuffle">reshuffle the press</button>
+          <button type="button" class="linkbtn" id="restore">restore the shelf</button>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── catalogue: covers that peel ─────────────────────────────────────── -->
+  <section class="cat leaf" id="catalogue" aria-labelledby="cat-title">
+    <div class="cat__head">
+      <p class="marginalia marginalia--inline">section two &middot; the list</p>
+      <h2 class="cat__title" id="cat-title">Four things we printed<br /><em>recently, reluctantly</em></h2>
+      <p class="cat__note">
+        Lift a corner. Under the paper there is usually a second opinion &mdash;
+        an erratum, a colour note, or the name of the person who cut the sheets.
+      </p>
+    </div>
+
+    <ul class="shelf">
+      <li class="book">
+        <article class="book__card">
+          <div class="book__cover">
+            <div class="book__face">
+              <p class="book__kicker">no. 41 &middot; art book</p>
+              <p class="book__title">A Grammar<br />of Weather</p>
+              <p class="book__author">Ilse Vanterpool</p>
+              <p class="book__mark" aria-hidden="true">PM</p>
+            </div>
+            <div class="book__under" aria-hidden="true">
+              <p>Erratum, third printing: the rain on page 40 is a mist.</p>
+              <p class="book__under-sig">&mdash; cut by R. Okonkwo</p>
+            </div>
+          </div>
+          <div class="book__meta">
+            <p class="book__line"><span>edition</span><span>300 + 30 proofs</span></p>
+            <p class="book__line"><span>paper</span><span>160gsm mould-made</span></p>
+            <p class="book__line"><span>press</span><span>2 days, 11 hours</span></p>
+          </div>
+        </article>
+      </li>
+
+      <li class="book">
+        <article class="book__card">
+          <div class="book__cover book__cover--tomato">
+            <div class="book__face">
+              <p class="book__kicker">no. 42 &middot; zine</p>
+              <p class="book__title">Nine Ways<br />to Leave a Room</p>
+              <p class="book__author">ed. by the press</p>
+              <p class="book__mark" aria-hidden="true">PM</p>
+            </div>
+            <div class="book__under" aria-hidden="true">
+              <p>Two hundred copies. Nine exits, one of them is a window.</p>
+              <p class="book__under-sig">&mdash; folded on a Tuesday</p>
+            </div>
+          </div>
+          <div class="book__meta">
+            <p class="book__line"><span>edition</span><span>200</span></p>
+            <p class="book__line"><span>paper</span><span>90gsm newsprint</span></p>
+            <p class="book__line"><span>press</span><span>1 day, 3 hours</span></p>
+          </div>
+        </article>
+      </li>
+
+      <li class="book">
+        <article class="book__card">
+          <div class="book__cover book__cover--cobalt">
+            <div class="book__face">
+              <p class="book__kicker">no. 43 &middot; object</p>
+              <p class="book__title">Plate Book,<br />Ink Unfixed</p>
+              <p class="book__author">with S. Marchetti</p>
+              <p class="book__mark" aria-hidden="true">PM</p>
+            </div>
+            <div class="book__under" aria-hidden="true">
+              <p>Every spread is a different smear. No two buyers get the same.</p>
+              <p class="book__under-sig">&mdash; ink mixed by weight</p>
+            </div>
+          </div>
+          <div class="book__meta">
+            <p class="book__line"><span>edition</span><span>40</span></p>
+            <p class="book__line"><span>paper</span><span>300gsm board</span></p>
+            <p class="book__line"><span>press</span><span>dipped, not printed</span></p>
+          </div>
+        </article>
+      </li>
+
+      <li class="book">
+        <article class="book__card">
+          <div class="book__cover book__cover--plain">
+            <div class="book__face">
+              <p class="book__kicker">no. 44 &middot; catalogue</p>
+              <p class="book__title">Everything<br />We Own</p>
+              <p class="book__author">the press, self-portrait</p>
+              <p class="book__mark" aria-hidden="true">PM</p>
+            </div>
+            <div class="book__under" aria-hidden="true">
+              <p>A list of the tools, the shelves, and the two chairs that disagree.</p>
+              <p class="book__under-sig">&mdash; revised twice a year</p>
+            </div>
+          </div>
+          <div class="book__meta">
+            <p class="book__line"><span>edition</span><span>500</span></p>
+            <p class="book__line"><span>paper</span><span>120gsm offset</span></p>
+            <p class="book__line"><span>press</span><span>4 days</span></p>
+          </div>
+        </article>
+      </li>
+    </ul>
+  </section>
+
+  <!-- ── imposition: print proof from a crop mark ────────────────────────── -->
+  <section class="imp leaf" id="imposition" aria-labelledby="imp-title">
+    <p class="marginalia marginalia--inline">section three &middot; the sheet</p>
+    <h2 class="imp__title" id="imp-title">A proof, pulled from the crop mark</h2>
+    <p class="imp__body">
+      Before a run we lay the pages out on one large sheet and print it upside
+      down, so the last page of the book falls off first. Here is the sheet for
+      <em>no. 41</em>, exactly as the press would see it.
+    </p>
+
+    <button type="button" class="crop" id="crop-open" aria-haspopup="dialog" aria-expanded="false">
+      <span class="crop__mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="40" height="40" focusable="false">
+          <path d="M2 14V2h12M2 2l13 13" fill="none" stroke="currentColor" stroke-width="1.4"/>
+        </svg>
+      </span>
+      <span class="crop__label">pull a proof</span>
+    </button>
+
+    <div class="proof" id="proof" role="dialog" aria-modal="true" aria-labelledby="proof-title" hidden>
+      <div class="proof__scrim" data-proof-close></div>
+      <div class="proof__sheet">
+        <header class="proof__head">
+          <p class="proof__id">paper moon press &middot; sheet 1 of 1 &middot; <span id="proof-title">no. 41, imposed</span></p>
+          <button type="button" class="proof__close" data-proof-close>close<span class="proof__esc">esc</span></button>
+        </header>
+
+        <div class="proof__body">
+          <div class="proof__grid" aria-hidden="true">
+            <span class="pg pg--f"><i>1</i></span><span class="pg"><i>64</i></span>
+            <span class="pg"><i>2</i></span><span class="pg"><i>63</i></span>
+            <span class="pg"><i>3</i></span><span class="pg"><i>62</i></span>
+            <span class="pg"><i>4</i></span><span class="pg"><i>61</i></span>
+          </div>
+          <ol class="proof__legend">
+            <li><b>C</b> cobalt plate &mdash; weather lines</li>
+            <li><b>M</b> tomato plate &mdash; the erratum mark</li>
+            <li><b>Y</b> fluorescent yellow &mdash; crop only, never printed</li>
+            <li><b>K</b> ink &mdash; everything that is meant to be read</li>
+          </ol>
+        </div>
+
+        <footer class="proof__foot">
+          <span>8 pages up</span>
+          <span>4 pages down</span>
+          <span>saddle, 6mm creep</span>
+          <span>ink: 4 + fluoro</span>
+        </footer>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── colophon: tiny print under a loupe ──────────────────────────────── -->
+  <section class="col leaf" id="colophon" aria-labelledby="col-title">
+    <p class="marginalia marginalia--inline">section four &middot; the small print</p>
+    <h2 class="col__title" id="col-title">The colophon, at reading size</h2>
+    <p class="col__body">
+      Everything we can fit into the last page. Move the pointer across it and
+      the loupe will hold still over whatever you are looking for.
+    </p>
+
+    <div class="micro-wrap" id="micro-wrap">
+      <div class="micro" id="micro">
+        <p>Set in whatever the press owned that week: a Cheltenham for the
+        titles, a grotesque for the running heads, and a typewriter for the
+        numbers, because a typewriter does not care how you feel about
+        kerning. Composed on a stone, locked in a wooden frame, printed on a
+        1908 Platina at two hundred and forty kilograms of pressure. Sheets
+        are cut one at a time by R. Okonkwo, who has refused, politely and
+        permanently, to explain the scoring system. The ink is tomato where a
+        correction was made and cobalt where a correction will be needed. Paper
+        is mould-made, 160gsm, dampened overnight in the flat next to the
+        kettle. Edition sizes are three hundred, except for the object books,
+        which are forty, and the zines, which are two hundred because zines
+        should be findable. We do not print on demand. We print, we count, we
+        shelve, and then we wait to see whether anyone writes to us. Unsold
+        copies are not pulped; they are re-read. Corrections appear in the next
+        impression, in the same colour, at the same size, without apology.
+        This edition was finished on a Thursday. The moon outside was not
+        especially round, but it was present, and we have decided to take that
+        as sufficient.</p>
+      </div>
+
+      <div class="loupe" id="loupe" aria-hidden="true">
+        <div class="loupe__glass"><div class="loupe__inner" id="loupe-inner"></div></div>
+        <span class="loupe__ring" aria-hidden="true"></span>
+        <span class="loupe__read" id="loupe-read">2.4&times;</span>
+      </div>
+    </div>
+
+    <button type="button" class="linkbtn linkbtn--wide" id="loupe-toggle" aria-pressed="false">
+      hold the loupe still
+    </button>
+
+    <dl class="colophon-facts">
+      <div><dt>Founded</dt><dd>2011, in a room above a locksmith</dd></div>
+      <div><dt>People</dt><dd>four, one of whom is mostly the kettle</dd></div>
+      <div><dt>Submissions</dt><dd>read in the slow months only</dd></div>
+      <div><dt>Correspondence</dt><dd>letters, ideally handwritten, no rush</dd></div>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot__inner">
+    <p class="foot__mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="34" height="34" focusable="false">
+        <path d="M4 3h9l7 7v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1Z" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M13 3v7h7" fill="none" stroke="currentColor" stroke-width="1.1"/>
+        <path d="M13.4 15.6a3.1 3.1 0 1 0 3.4 3.1A3.6 3.6 0 0 1 13.4 15.6Z" fill="currentColor"/>
+      </svg>
+    </p>
+    <p class="foot__line">Paper Moon Press &mdash; an imaginary publisher, printed as a demonstration world.</p>
+    <p class="foot__fine">Set in Perpetua, Gill Sans and Courier &mdash; faces the press already owns. No webfonts were harmed.</p>
+    <a class="foot__back" href="../../index.html#os">&#8592; back to the works os</a>
+  </div>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

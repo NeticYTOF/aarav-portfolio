@@ -1,0 +1,182 @@
+/* boot.css — the power-on splash.
+ *
+ * Owned by the boot sequence (js/os/boot.js) and scoped entirely to [data-boot]
+ * so it can never reach the desktop underneath it.
+ *
+ * Two rules this file exists to enforce:
+ *   1. The splash sits at z-index 1000 — above the OS chrome scale (windows
+ *      10-100, chrome 500, peek 600, mobile switch 700, search 700, start menu
+ *      800, context menu 900). A splash covers all of it, and pinning it below
+ *      900 would let a context menu float over a visitor who has not reached
+ *      the desktop yet.
+ *   2. Reduced motion is honoured HERE, not by JS setting an attribute. Both
+ *      @media (prefers-reduced-motion: reduce) and [data-reduce-motion] are
+ *      present, so the sequence still degrades correctly if the boot script
+ *      never runs. The script reads matchMedia only to decide whether to paint
+ *      the splash at all.
+ *
+ * The skip button is declared last in js/os/boot.js's markup but leads the tab
+ * order: boot.js inserts the splash ahead of the page's own content, so a
+ * visitor who does not want an animation escapes it on the first Tab rather
+ * than hunting for the button.
+ */
+
+.boot {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(120% 90% at 50% 30%, #2A2340 0%, #17151F 62%, #120F19 100%);
+  color: #F6F1E7;
+  font-family: var(--sans, ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif);
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.boot.is-mounted { opacity: 1; }
+
+/* Fading out, and never a click-blocker on the desktop underneath: the reveal
+ * must hand the visitor a page they can use, not a page they can only wait for. */
+.boot.is-out {
+  opacity: 0;
+  transition-duration: 320ms;
+  pointer-events: none;
+}
+
+.boot__inner {
+  display: grid;
+  justify-items: center;
+  gap: .55rem;
+  padding: 1.5rem;
+  text-align: center;
+  max-width: min(34rem, 92vw);
+}
+
+.boot__mark {
+  width: 52px;
+  height: 52px;
+  opacity: 0;
+  transform: translateY(6px) scale(.94);
+  transition: opacity 380ms ease-out, transform 420ms cubic-bezier(.2, .9, .25, 1);
+}
+.boot.is-mounted .boot__mark { opacity: 1; transform: none; }
+
+.boot__mark-b {
+  transform-origin: 16px 21px;
+  animation: boot-pulse 1.1s 420ms ease-in-out 2;
+}
+@keyframes boot-pulse { 50% { transform: scale(1.28); } }
+
+.boot__who {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  opacity: 0;
+  transition: opacity 300ms 120ms ease-out;
+}
+.boot.is-mounted .boot__who { opacity: 1; }
+
+.boot__sub {
+  margin: 0;
+  font-size: .78rem;
+  color: #B9AFD6;
+  letter-spacing: .06em;
+  opacity: 0;
+  transition: opacity 300ms 200ms ease-out;
+}
+.boot.is-mounted .boot__sub { opacity: 1; }
+
+.boot__log {
+  list-style: none;
+  margin: .9rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: .2rem;
+  font-family: var(--mono, ui-monospace, "SF Mono", "Cascadia Mono", Consolas, monospace);
+  font-size: .72rem;
+  color: #9E93BF;
+  text-align: left;
+}
+
+.boot__line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 240ms ease-out, transform 240ms ease-out;
+}
+.boot__line.is-shown { opacity: 1; transform: none; }
+
+.boot__bar {
+  width: 170px;
+  height: 2px;
+  margin-top: 1rem;
+  border-radius: 2px;
+  background: rgba(246, 241, 231, .16);
+  overflow: hidden;
+}
+
+/* The one accent in the splash, and it is the themed one: the OS re-tints per
+ * business, so the progress bar follows var(--accent) rather than a fixed hue. */
+.boot__bar-fill {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent, #6D5BD0);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+}
+
+.boot__skip {
+  position: fixed;
+  left: 50%;
+  bottom: clamp(1.2rem, 5vh, 2.6rem);
+  translate: -50% 0;
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .45rem .9rem;
+  border-radius: 999px;
+  border: 1px solid rgba(246, 241, 231, .28);
+  background: rgba(246, 241, 231, .06);
+  color: #DCD5F0;
+  font: 600 .72rem/1 var(--sans, ui-sans-serif, system-ui, "Segoe UI", Helvetica, Arial, sans-serif);
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+.boot__skip:hover { border-color: rgba(246, 241, 231, .6); color: #fff; }
+.boot__skip:focus-visible { outline: 3px solid #F7B267; outline-offset: 3px; }
+.boot__skip kbd { font: inherit; letter-spacing: .06em; opacity: .7; }
+
+.boot__hint {
+  position: fixed;
+  right: clamp(.9rem, 3vw, 1.6rem);
+  bottom: clamp(1.2rem, 5vh, 2.6rem);
+  margin: 0;
+  font-size: .7rem;
+  color: #7E7399;
+  letter-spacing: .08em;
+}
+
+.boot__live {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  clip-path: inset(50%);
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+html.is-booting, html.is-booting body { overflow: hidden; height: 100%; }
+
+@media (prefers-reduced-motion: reduce) {
+  .boot, .boot * { transition-duration: 1ms !important; animation: none !important; }
+}
+
+[data-reduce-motion] .boot,
+[data-reduce-motion] .boot * { transition-duration: 1ms !important; animation: none !important; }

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Orbital Common — creative technology research studio</title>
+<meta name="description" content="Orbital Common is a small experimental lab building tools for artists, designers and creative technologists." />
+<meta name="theme-color" content="#111B3A" />
+<link rel="stylesheet" href="style.css" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@300;500;700&family=Space+Mono:wght@400;700&display=swap">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cg fill='none' stroke='%23A98CFF' stroke-width='1.6'%3E%3Cellipse cx='16' cy='16' rx='14' ry='5.6'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5.6' transform='rotate(60 16 16)'/%3E%3Cellipse cx='16' cy='16' rx='14' ry='5.6' transform='rotate(120 16 16)'/%3E%3C/g%3E%3Ccircle cx='16' cy='16' r='3' fill='%23C8F36B'/%3E%3C/svg%3E" />
+</head>
+<body>
+<a class="skip" href="#experiments">Skip to experiments</a>
+
+<div class="grain" aria-hidden="true"></div>
+
+<header class="topbar">
+  <a class="mark" href="#top">
+    <svg class="mark__glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" />
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(60 16 16)" />
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(120 16 16)" />
+      </g>
+      <circle cx="16" cy="16" r="3" class="mark__core" />
+    </svg>
+    <span class="mark__name">Orbital Common</span>
+  </a>
+
+  <nav class="nav" aria-label="Sections">
+    <a href="#lab">Lab</a>
+    <a href="#experiments">Experiments</a>
+    <a href="#panel">Controls</a>
+    <a href="#journal">Journal</a>
+    <a href="#join">Join</a>
+  </nav>
+
+  <div class="sig" role="status" aria-live="polite">
+    <span class="sig__label">Signal</span>
+    <span class="sig__bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+    <span class="sig__val" data-sig-val>00%</span>
+  </div>
+</header>
+
+<main id="top">
+  <!-- ══ HERO — the orbit surrounds the studio name ══ -->
+  <section class="hero" aria-labelledby="hero-title">
+    <p class="hero__eyebrow">
+      <span class="tick" aria-hidden="true"></span>
+      Est. 2031 · Bench 04 · Somewhere with bad weather and good bandwidth
+    </p>
+
+    <div class="field" id="field" data-mode="drift" tabindex="0" role="group"
+         aria-label="Orbital field. Drag it, or focus it and use the arrow keys, to change the camera angle and reveal a different experiment.">
+      <div class="field__glow" aria-hidden="true"></div>
+      <!-- the painted field: a nebula ground, a bloom at the centre and
+           drifting dust. Everything here is displaced by turbulence so no
+           edge in it is mathematically straight. -->
+      <svg class="field__scene" viewBox="0 0 1000 1000"
+           preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+        <defs>
+          <radialGradient id="oc-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0"    stop-color="#E7DEFF" stop-opacity=".5"/>
+            <stop offset=".1"   stop-color="#A98CFF" stop-opacity=".46"/>
+            <stop offset=".34"  stop-color="#5D4CC4" stop-opacity=".3"/>
+            <stop offset=".68"  stop-color="#5D4CC4" stop-opacity=".1"/>
+            <stop offset="1"    stop-color="#5D4CC4" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="oc-heat" cx="50%" cy="50%" r="50%">
+            <stop offset="0"   stop-color="#F4FFC9" stop-opacity=".9"/>
+            <stop offset=".3"  stop-color="#C8F36B" stop-opacity=".5"/>
+            <stop offset="1"   stop-color="#C8F36B" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="oc-neb-a" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0"   stop-color="#5D4CC4" stop-opacity=".34"/>
+            <stop offset=".55" stop-color="#7B6AE0" stop-opacity=".17"/>
+            <stop offset="1"   stop-color="#5D4CC4" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="oc-neb-b" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0"   stop-color="#A98CFF" stop-opacity=".24"/>
+            <stop offset=".6"  stop-color="#84E7E0" stop-opacity=".11"/>
+            <stop offset="1"   stop-color="#84E7E0" stop-opacity="0"/>
+          </linearGradient>
+          <!-- the painted bank: crest near white, falling through lavender
+               and cyan into the violet shadow it casts on itself -->
+          <linearGradient id="oc-bank" x1=".2" y1="0" x2=".7" y2="1">
+            <stop offset="0"   stop-color="#F2ECFF" stop-opacity=".62"/>
+            <stop offset=".22" stop-color="#A98CFF" stop-opacity=".5"/>
+            <stop offset=".58" stop-color="#5D4CC4" stop-opacity=".26"/>
+            <stop offset="1"   stop-color="#111B3A" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="oc-bank2" x1=".3" y1="0" x2=".6" y2="1">
+            <stop offset="0"   stop-color="#DFF6F3" stop-opacity=".42"/>
+            <stop offset=".3"  stop-color="#84E7E0" stop-opacity=".32"/>
+            <stop offset=".7"  stop-color="#5D4CC4" stop-opacity=".18"/>
+            <stop offset="1"   stop-color="#111B3A" stop-opacity="0"/>
+          </linearGradient>
+          <!-- a dark scrim over the bloom's core: the painted glow must not
+               eat the logotype, so the type always sits on its own ground -->
+          <radialGradient id="oc-scrim" cx="50%" cy="50%" r="50%">
+            <stop offset="0"    stop-color="#0B1229" stop-opacity=".66"/>
+            <stop offset=".38"  stop-color="#0B1229" stop-opacity=".42"/>
+            <stop offset="1"    stop-color="#0B1229" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="oc-plane" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"   stop-color="#5D4CC4" stop-opacity="0"/>
+            <stop offset=".45" stop-color="#A98CFF" stop-opacity=".26"/>
+            <stop offset="1"   stop-color="#84E7E0" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="oc-scanfill" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0"   stop-color="#A98CFF" stop-opacity="0"/>
+            <stop offset=".5"  stop-color="#C8F36B" stop-opacity=".22"/>
+            <stop offset="1"   stop-color="#A98CFF" stop-opacity="0"/>
+          </linearGradient>
+
+          <!-- organic edge: perfect geometry pushed around by low-frequency noise -->
+          <filter id="oc-warp" x="-30%" y="-30%" width="160%" height="160%"
+                  color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".0062" numOctaves="5" seed="23" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="104"
+                               xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="16"/>
+          </filter>
+          <filter id="oc-warp2" x="-30%" y="-30%" width="160%" height="160%"
+                  color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".019" numOctaves="4" seed="71" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="44"
+                               xChannelSelector="R" yChannelSelector="G"/>
+            <feGaussianBlur stdDeviation="7"/>
+          </filter>
+          <!-- the focal bloom: displaced, blurred, then re-added sharp on top
+               so it has a hot centre and a soft painted corona -->
+          <filter id="oc-bloom" x="-70%" y="-70%" width="240%" height="240%"
+                  color-interpolation-filters="sRGB">
+            <feTurbulence type="fractalNoise" baseFrequency=".013" numOctaves="3" seed="41" result="n"/>
+            <feDisplacementMap in="SourceGraphic" in2="n" scale="30"
+                               xChannelSelector="R" yChannelSelector="G" result="d"/>
+            <feGaussianBlur in="d" stdDeviation="10" result="b"/>
+            <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <g class="scene__plane" filter="url(#oc-warp)">
+          <ellipse cx="500" cy="560" rx="760" ry="150" fill="url(#oc-plane)"/>
+        </g>
+
+        <g class="scene__neb scene__neb--a" filter="url(#oc-warp)">
+          <path fill="url(#oc-neb-a)" d="M-60 300C40 180 230 130 350 205c105 66 92 176-22 236-124 65-300 22-388-141Z"/>
+          <path fill="url(#oc-neb-a)" d="M744 106c124-38 268 30 282 148 14 116-124 178-234 130-92-40-160-168-48-278Z"/>
+        </g>
+        <g class="scene__neb scene__neb--b" filter="url(#oc-warp2)">
+          <path fill="url(#oc-neb-b)" d="M686 508c136-54 296 22 328 152 32 128-116 236-256 186-118-42-172-186-72-338Z"/>
+          <path fill="url(#oc-neb-b)" d="M64 726c98-68 230-34 252 56 22 92-96 172-196 140-84-27-132-142-56-196Z"/>
+        </g>
+
+        <!-- PAINTED BANK. This is the one form in the scene built to carry
+             value rather than tint: a crest that runs almost to white and a
+             shadowed underside, across enough area to move the p95. A
+             filter or an opacity tweak cannot widen a hero's value range —
+             only painted area with light falling across it can. -->
+        <g class="scene__bank" filter="url(#oc-warp)">
+          <path fill="url(#oc-bank)" d="M596 132c118-46 268 4 322 116 46 96-14 214-118 246-124 38-268-16-292-140-18-94 8-186 88-222Z"/>
+          <path fill="url(#oc-bank2)" d="M120 232c96-52 214-18 246 68 28 76-38 158-134 164-98 6-198-58-192-148 4-40 34-70 80-84Z"/>
+        </g>
+
+        <ellipse class="scene__halo" cx="500" cy="500" rx="470" ry="470" fill="url(#oc-halo)"/>
+
+        <g class="scene__heat" filter="url(#oc-bloom)">
+          <ellipse cx="500" cy="500" rx="196" ry="196" fill="url(#oc-heat)"/>
+        </g>
+
+        <!-- the logotype sits on this, not on the bloom — the glow becomes
+             a halo AROUND the type instead of a wash under it -->
+        <ellipse class="scene__scrim" cx="500" cy="500" rx="330" ry="230" fill="url(#oc-scrim)"/>
+
+        <g class="scene__dust">
+          <circle cx="188" cy="196" r="1.6" fill="#A98CFF" opacity=".8"/>
+          <circle cx="322" cy="452" r="1.1" fill="#84E7E0" opacity=".7"/>
+          <circle cx="418" cy="162" r="1.9" fill="#F7F7FF" opacity=".55"/>
+          <circle cx="556" cy="238" r="1.2" fill="#A98CFF" opacity=".75"/>
+          <circle cx="672" cy="336" r="1.7" fill="#C8F36B" opacity=".5"/>
+          <circle cx="792" cy="212" r="1.1" fill="#84E7E0" opacity=".65"/>
+          <circle cx="846" cy="452" r="1.5" fill="#A98CFF" opacity=".6"/>
+          <circle cx="742" cy="596" r="2"   fill="#F7F7FF" opacity=".45"/>
+          <circle cx="898" cy="682" r="1.2" fill="#A98CFF" opacity=".7"/>
+          <circle cx="636" cy="742" r="1.6" fill="#84E7E0" opacity=".6"/>
+          <circle cx="486" cy="806" r="1.3" fill="#C8F36B" opacity=".65"/>
+          <circle cx="344" cy="688" r="1.8" fill="#A98CFF" opacity=".55"/>
+          <circle cx="252" cy="782" r="1.1" fill="#F7F7FF" opacity=".5"/>
+          <circle cx="152" cy="596" r="1.5" fill="#84E7E0" opacity=".6"/>
+          <circle cx="96"  cy="366" r="1.2" fill="#C8F36B" opacity=".5"/>
+          <circle cx="268" cy="272" r="1.4" fill="#F7F7FF" opacity=".5"/>
+
+          <circle cx="606" cy="132" r="1.1" fill="#84E7E0" opacity=".6"/>
+          <circle cx="706" cy="86"  r="1.6" fill="#A98CFF" opacity=".55"/>
+          <circle cx="466" cy="902" r="1.3" fill="#A98CFF" opacity=".6"/>
+          <circle cx="860" cy="356" r="1.2" fill="#F7F7FF" opacity=".45"/>
+          <circle cx="212" cy="864" r="1.5" fill="#84E7E0" opacity=".5"/>
+        </g>
+        <!-- atmosphere the wireframe sits inside: painted haze arcs and a
+             dust lane crossing the orbit, all turbulence-displaced -->
+        <g class="scene__atmo" filter="url(#oc-warp2)">
+          <ellipse cx="500" cy="500" rx="392" ry="146" fill="none"
+                   stroke="#A98CFF" stroke-width="16" opacity=".13"/>
+          <ellipse cx="500" cy="500" rx="300" ry="330" fill="none"
+                   stroke="#84E7E0" stroke-width="10" opacity=".1"/>
+          <ellipse cx="500" cy="500" rx="452" ry="212" fill="none"
+                   stroke="#5D4CC4" stroke-width="26" opacity=".22"/>
+        </g>
+        <g class="scene__lane" filter="url(#oc-warp)">
+          <path fill="#84E7E0" opacity=".07"
+                d="M-40 660C180 560 360 604 520 552c168-55 320-168 520-96v188c-190-70-330 44-520 100-172 51-350-6-560 78Z"/>
+        </g>
+
+        <g class="scene__scan">
+          <rect x="-260" y="0" width="260" height="1000" fill="url(#oc-scanfill)"/>
+        </g>
+      </svg>
+
+      <svg class="field__rings" id="rings" aria-hidden="true" focusable="false">
+        <path class="ring ring--1" data-ring="0"></path>
+        <path class="ring ring--2" data-ring="1"></path>
+        <path class="ring ring--3" data-ring="2"></path>
+        <path class="ring ring--4" data-ring="3"></path>
+      </svg>
+
+      <div class="field__reticle" aria-hidden="true">
+        <span></span><span></span><span></span><span></span>
+      </div>
+
+      <div class="core">
+        <p class="core__over">Creative technology research</p>
+        <h1 class="core__name" id="hero-title"><span>Orbital</span><span>Common</span></h1>
+        <p class="core__sub">Tools for people who make things on screens.</p>
+      </div>
+
+      <!-- Project satellites -->
+      <a class="sat" href="#exp-grail" data-code="OC-01" data-ring="0" data-a="210" data-spd="9" style="--px:-302px;--py:-173px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Grail</span>
+      </a>
+      <a class="sat" href="#exp-halo" data-code="OC-02" data-ring="1" data-a="300" data-spd="-13" style="--px:147px;--py:-229px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Halo</span>
+      </a>
+      <a class="sat" href="#exp-plinth" data-code="OC-03" data-ring="2" data-a="25" data-spd="7" style="--px:217px;--py:73px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Plinth</span>
+      </a>
+      <a class="sat" href="#exp-tidepool" data-code="OC-04" data-ring="1" data-a="120" data-spd="16" style="--px:-147px;--py:229px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Tidepool</span>
+      </a>
+      <a class="sat" href="#exp-carrier" data-code="OC-05" data-ring="3" data-a="340" data-spd="-11" style="--px:177px;--py:-32px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Carrier</span>
+      </a>
+      <a class="sat" href="#exp-orrery" data-code="OC-06" data-ring="0" data-a="160" data-spd="5" style="--px:-328px;--py:118px">
+        <span class="sat__body"><i></i></span><span class="sat__tag">Orrery</span>
+      </a>
+
+      <div class="lock" aria-hidden="true">
+        <p class="lock__row"><span class="lock__k">Tracking</span><span class="lock__v" data-lock-code>—</span></p>
+        <div class="lock__meter"><i data-lock-fill></i></div>
+        <p class="lock__hint" data-hint>Drag the field — the camera follows.</p>
+      </div>
+    </div>
+
+    <p class="hero__foot">
+      <a class="cta" href="#experiments">Enter the bench</a>
+      <span class="hero__note">Six experiments running. None of them are products yet.</span>
+    </p>
+  </section>
+
+  <!-- ══ MANIFEST — a nameplate plate, not a section heading ══ -->
+  <section class="manifest" id="lab" aria-labelledby="lab-title">
+    <div class="manifest__plate">
+      <p class="manifest__stamp">Bench 04 · manifest · 2031—</p>
+
+      <h2 class="manifest__h" id="lab-title">A lab that finishes the thing it starts</h2>
+
+      <p class="manifest__brief">We are four engineers, two illustrators and one very patient machinist. We take a question from someone who makes things, and we carry it all the way to a prototype that sits on their desk and does the thing.</p>
+
+      <dl class="manifest__tallies">
+        <div><dt>Running</dt><dd>06</dd></div>
+        <div><dt>Resident makers</dt><dd>11</dd></div>
+        <div><dt>Notes published</dt><dd>148</dd></div>
+        <div><dt>Since</dt><dd>2031</dd></div>
+      </dl>
+    </div>
+
+    <div class="manifest__cols">
+      <div class="manifest__col">
+        <h3>What we build</h3>
+        <p>Instruments. Colour readers for people who mix their own paint. Type engines that breathe. A haptic brush that lets you feel a texture before you commit to it. Small, sharp, opinionated tools.</p>
+      </div>
+      <div class="manifest__col">
+        <h3>What we won't</h3>
+        <p>We don't do growth loops, we don't take equity, and we don't call a prototype finished because a launch deck said so. If it isn't in someone's hands and being complained about, it isn't done.</p>
+      </div>
+      <div class="manifest__col">
+        <h3>How it runs</h3>
+        <p>Six benches, a rotating cast of residents, one rule: every experiment ships with its lab notes public. If we got something wrong you should be able to read exactly how.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SWEEP — heading leads full-bleed, no wrapper ══ -->
+  <section class="sweep" id="experiments" aria-labelledby="exp-title">
+    <h2 class="sweep__h" id="exp-title">Current experiments</h2>
+
+    <div class="sweep__tray">
+      <p class="sweep__state"><i class="sweep__led" aria-hidden="true"></i>Sweep running · six channels</p>
+      <p class="sweep__caption">Every card has a lab note folded in behind the tab. It is where the failures live, and they are the more useful half.</p>
+    </div>
+
+    <div class="sweep__grid">
+
+      <article class="exp" id="exp-grail" data-code="OC-01" style="--tx:-9vw;--ty:-70px;--tr:-7deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-01 · running</p>
+          <h3 class="exp__name">Grail</h3>
+          <p class="exp__desc">A contact colour reader that samples pigment off a real sheet of paper and reports it as a value you can mix again tomorrow.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:78%"></i></div>
+          <p class="exp__stat">Read accuracy <b>78%</b> on uncoated stock</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-grail">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 01
+        </button>
+        <div class="note" id="note-grail" hidden>
+          <div class="note__inner">
+            <p class="note__meta">14 Aug · bench 2 · 3 revisions</p>
+            <p>The first sensor loved gloss paper and hated everything a painter actually uses. We swapped the light source twice and moved the aperture down to 4&nbsp;mm. The miss now reads as neutral instead of wrong, which is the whole trick.</p>
+            <p>Still broken on newsprint. We know.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp" id="exp-halo" data-code="OC-02" style="--tx:8vw;--ty:-90px;--tr:6deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-02 · running</p>
+          <h3 class="exp__name">Halo</h3>
+          <p class="exp__desc">A soft-light rig that measures the falloff of a desk lamp so you can screen print the shadow it actually throws, not the one in your head.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:91%"></i></div>
+          <p class="exp__stat">Falloff match <b>91%</b> across 400–900&nbsp;nm</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-halo">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 02
+        </button>
+        <div class="note" id="note-halo" hidden>
+          <div class="note__inner">
+            <p class="note__meta">02 Sep · bench 1 · 1 revision</p>
+            <p>Nine hours of this was us learning that a lamp tilted 3° changes the penumbra by a fifth. Now the rig refuses to calibrate unless the arm is level, which has annoyed exactly one person and that person was us.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp" id="exp-plinth" data-code="OC-03" style="--tx:-6vw;--ty:-120px;--tr:9deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-03 · running</p>
+          <h3 class="exp__name">Plinth</h3>
+          <p class="exp__desc">A spatial grid that snaps to the beat, for animators who keep re-timing the same twelve frames by hand and pretending it was intentional.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:64%"></i></div>
+          <p class="exp__stat">Snap tolerance <b>±4&nbsp;ms</b> at 120&nbsp;fps</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-plinth">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 03
+        </button>
+        <div class="note" id="note-plinth" hidden>
+          <div class="note__inner">
+            <p class="note__meta">27 Sep · bench 4 · 6 revisions</p>
+            <p>Six revisions were all the same bug: our clock assumed a steady display. It never is. We now sample the refresh and give up gracefully rather than lying about where the beat is.</p>
+            <p>Resident Hannah called this "snapping like a good editor". We took it as a specification.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp" id="exp-tidepool" data-code="OC-04" style="--tx:7vw;--ty:-110px;--tr:-8deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-04 · running</p>
+          <h3 class="exp__name">Tidepool</h3>
+          <p class="exp__desc">A haptic texture brush. Drag it across the page and you feel the surface you are drawing — grit, weave, the tooth of the paper — before the ink goes down.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:83%"></i></div>
+          <p class="exp__stat">Texture bands <b>18</b>, continuous</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-tidepool">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 04
+        </button>
+        <div class="note" id="note-tidepool" hidden>
+          <div class="note__inner">
+            <p class="note__meta">19 Oct · bench 3 · 4 revisions</p>
+            <p>Everything felt like sand for the first month. Turns out the driver had a 40&nbsp;ms rise time and we were asking it to be a fingertip. Fixed the rise, fixed the entire product.</p>
+            <p>Field test with six illustrators. Four asked to keep it. Two said it was "too honest". Both useful.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp" id="exp-carrier" data-code="OC-05" style="--tx:-8vw;--ty:-140px;--tr:5deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-05 · hold</p>
+          <h3 class="exp__name">Carrier</h3>
+          <p class="exp__desc">A variable type engine that breathes a headline to fit its measure instead of truncating it. Currently on hold while we argue about descenders.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:41%"></i></div>
+          <p class="exp__stat">Optics range <b>0.92–1.18</b>, unsettled</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-carrier">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 05
+        </button>
+        <div class="note" id="note-carrier" hidden>
+          <div class="note__inner">
+            <p class="note__meta">03 Oct · bench 2 · on hold</p>
+            <p>Every setting that made the caps look right made the descenders look seasick. We spent a fortnight proving that this is not a bug you can letter-space away, and then we stopped.</p>
+            <p>Parked, not abandoned. The notes stay public either way.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="exp" id="exp-orrery" data-code="OC-06" style="--tx:6vw;--ty:-130px;--tr:-6deg">
+        <div class="exp__frame">
+          <p class="exp__code">OC-06 · prototyping</p>
+          <h3 class="exp__name">Orrery</h3>
+          <p class="exp__desc">A small mechanical arm that takes its light cues from the scene you are animating, so a turntable renders with the same shadows you saw on the desk.</p>
+          <div class="exp__meter" aria-hidden="true"><i style="--w:55%"></i></div>
+          <p class="exp__stat">Joint backlash <b>0.4°</b> after re-cut</p>
+        </div>
+        <button class="tab" type="button" aria-expanded="false" aria-controls="note-orrery">
+          <span class="tab__grip" aria-hidden="true"></span>Lab note 06
+        </button>
+        <div class="note" id="note-orrery" hidden>
+          <div class="note__inner">
+            <p class="note__meta">30 Oct · bench 4 · 9 revisions</p>
+            <p>Nine revisions is mostly one bush we machined wrong. The replacement cost more than the original arm. Worth it: the shadow is finally the shadow.</p>
+            <p>Drawing above is to scale. The arm is 340&nbsp;mm.</p>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ══ CONSOLE — the heading IS the console legend, no shell around it ══ -->
+  <section class="console" id="panel" aria-labelledby="panel-title">
+    <div class="console__frame">
+      <h2 class="console__legend" id="panel-title">Field controls</h2>
+
+      <div class="console__modes" role="group" aria-label="Field visual mode">
+        <p class="console__label">Visual mode</p>
+        <div class="modes">
+          <button class="mode" type="button" data-mode="drift" aria-pressed="true"><span class="mode__i mode__i--drift" aria-hidden="true"></span>Drift</button>
+          <button class="mode" type="button" data-mode="array" aria-pressed="false"><span class="mode__i mode__i--array" aria-hidden="true"></span>Array</button>
+          <button class="mode" type="button" data-mode="echo" aria-pressed="false"><span class="mode__i mode__i--echo" aria-hidden="true"></span>Echo</button>
+        </div>
+        <p class="console__hint" data-mode-note>Continuous motion. Satellites accelerate as your cursor comes near them.</p>
+      </div>
+
+      <div class="console__scope">
+        <p class="console__label">Telemetry</p>
+        <dl class="tele">
+          <div><dt>Yaw</dt><dd data-t-yaw>+000.0°</dd></div>
+          <div><dt>Pitch</dt><dd data-t-pitch>+00.0°</dd></div>
+          <div><dt>Field</dt><dd data-t-mode>drift</dd></div>
+          <div><dt>Track</dt><dd data-t-track>none</dd></div>
+          <div><dt>Samples</dt><dd data-t-samples>0</dd></div>
+          <div><dt>Bench load</dt><dd data-t-load>12%</dd></div>
+        </dl>
+        <div class="scope" aria-hidden="true">
+          <span class="scope__grid"></span>
+          <span class="scope__beam" data-beam></span>
+        </div>
+      </div>
+    </div>
+
+    <p class="console__foot">The orbital field is not decoration. It is a readout. Change how it draws and you change what it is telling you.</p>
+  </section>
+
+  <!-- ══ LEDGER — heading lives in a left rail, not above the body ══ -->
+  <section class="ledger" id="journal" aria-labelledby="journal-title">
+    <div class="ledger__rail">
+      <p class="ledger__window">Log · 05 Oct → 02 Nov 2031</p>
+      <h2 class="ledger__h" id="journal-title">From the bench</h2>
+    </div>
+
+    <div class="ledger__body">
+      <p class="ledger__caption">Short, dated, unedited by marketing. If it went badly, it goes in here.</p>
+
+      <ol class="ledger__entries">
+        <li class="entry">
+          <p class="entry__date">02 Nov 2031</p>
+          <h3 class="entry__h">We threw out a whole month of shader work</h3>
+          <p>The interesting result was a comment in the code we left behind, about how the first approach was "obviously right" and obviously wrong. Both things at once. It now heads every repo we start.</p>
+          <p class="entry__by">— Ravi, bench 4</p>
+        </li>
+        <li class="entry">
+          <p class="entry__date">19 Oct 2031</p>
+          <h3 class="entry__h">Nobody asked for a control panel</h3>
+          <p>Three residents asked for one this quarter. We built it in a day. It has become the most argued-about object in the building, which we take as a good sign about most objects.</p>
+          <p class="entry__by">— Ilse, director</p>
+        </li>
+        <li class="entry">
+          <p class="entry__date">05 Oct 2031</p>
+          <h3 class="entry__h">Reading a texture is harder than drawing one</h3>
+          <p>Tidepool took five months and most of it was calibration, not engineering. Every illustrator we tested with described the same missing thing: the paper. We had been ignoring the paper.</p>
+          <p class="entry__by">— Noor, bench 3</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- ══ INQUIRY — heading right-aligned and spanning two rows ══ -->
+  <section class="inquiry" id="join" aria-labelledby="join-title">
+    <p class="inquiry__tag">Channel open · four a year</p>
+
+    <h2 class="inquiry__h" id="join-title">Bring us a stubborn problem</h2>
+
+    <div class="inquiry__terms">
+      <p>We take four external collaborations a year. Makers, illustrators, typographers, people with a workshop and an argument. We ask that you can come to the bench at least once.</p>
+      <p class="inquiry__actions">
+        <a class="cta cta--big" href="mailto:bench@orbitalcommon.example">Write to the bench</a>
+        <span class="inquiry__meta">bench@orbitalcommon.example · Open Thu 14:00–19:00 · Hall 2, Bench Row</span>
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <p class="foot__mark">
+    <svg class="mark__glyph" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+      <g fill="none" stroke="currentColor" stroke-width="1.5">
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" />
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(60 16 16)" />
+        <ellipse cx="16" cy="16" rx="14" ry="5.5" transform="rotate(120 16 16)" />
+      </g>
+      <circle cx="16" cy="16" r="3" class="mark__core" />
+    </svg>
+    Orbital Common
+  </p>
+  <p class="foot__legal">A fictional studio, built as a demonstration. All experiments, notes and people are invented.</p>
+  <p class="foot__legal">Specimen set in geometric display, neutral sans and technical mono. No webfonts loaded.</p>
+</footer>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

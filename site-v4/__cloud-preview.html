@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>cloud preview (throwaway)</title>
+<link rel="stylesheet" href="./css/clouds.css" />
+<style>
+  html { background: transparent; }
+  body { margin: 0; font: 16px/1.5 system-ui, sans-serif; color: #17151F; background: #F6F1E7; }
+  main { position: relative; z-index: 1; }
+  section { min-height: 100vh; padding: 3rem clamp(1rem, 6vw, 6rem); box-sizing: border-box; }
+  h1 { font-size: clamp(2rem, 8vw, 5rem); margin: 0 0 1rem; }
+  p { max-width: 34ch; font-size: 1.05rem; }
+</style>
+</head>
+<body>
+<main>
+  <section><h1>one</h1><p>Home. The weather is overhead.</p></section>
+  <section><h1>two</h1><p>Same weather, same page.</p></section>
+  <section><h1>three</h1><p>Continuity, not decoration.</p></section>
+  <section><h1>four</h1><p>Four depth tiers.</p></section>
+  <section><h1>five</h1><p>End of the scroll.</p></section>
+</main>
+<script type="module">
+  import { initClouds } from './js/clouds.js';
+  window.__sky = initClouds({ preset: 'open' });
+</script>
+</body>
+</html>

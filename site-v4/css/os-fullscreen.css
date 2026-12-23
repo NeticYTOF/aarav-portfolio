@@ -1,0 +1,416 @@
+/* os-fullscreen.css — the full-screen expansion, stage two.
+ *
+ * os.css draws the OS and the app window. This file draws the moment an app
+ * takes the whole screen: the window's own rectangle opens out into the
+ * viewport, the world's accent floods the content area and then dissolves, and
+ * one floating control stays put so the way back is never a guess.
+ *
+ * It owns no state and moves no DOM. It reads only what the shell already
+ * sets, and everything it draws degrades: with no promotion the world still
+ * fills the viewport, with no .is-leaving the exit is instant, with no
+ * --accent the wash falls back to the OS violet, with no data-full-title the
+ * name plate never renders.
+ *
+ * ── contract with the shell (js/os.js) ────────────────────────────────────
+ *   body.is-full          full screen is open                      [os.js]
+ *   .full.is-leaving      run the collapse before hiding            [os.js]
+ *   --accent              the world's accent, set on .full         [os.js]
+ *   data-full-title       the world's name, plate at top-left       [os.js]
+ *
+ * ONE FRAME. The world is the app window's own [data-app-frame], promoted to
+ * full screen by geometry rather than re-parented, so entering full screen
+ * costs no second download of the site. That single fact drives most of what
+ * follows: the frame cannot leave .app__view, so this file has to dissolve the
+ * app window around it instead of building a new layer around it.
+ * ────────────────────────────────────────────────────────────────────────── */
+
+
+/* ══ state ═════════════════════════════════════════════════════════════════
+ * Two things live here rather than in os.css because they are properties of
+ * full screen specifically.
+ *
+ * 1. Scroll. The OS lives inside .os, and .os runs past the bottom of the
+ *    viewport, so without a lock the document still scrolls under a fixed
+ *    overlay and leaves the desktop scrolled away when you come back. Locking
+ *    html (not just body) is what stops it, and it takes the scrollbar with
+ *    it, which is what lets the promoted frame cover the full width. Reserving
+ *    a stable scrollbar gutter instead would leave the world a scrollbar width
+ *    short of the viewport, with no way to reach the difference. `clip` beats
+ *    `hidden` because `hidden` still leaves a scrollable box that one stray
+ *    programmatic scroll can push; the height clamp removes the range outright.
+ *
+ * 2. Visibility. os.css hides .os in full screen so the desktop cannot peek
+ *    out from behind the world. The world is INSIDE .os — inside .app, inside
+ *    .app__view — and visibility is inherited, so the world would inherit
+ *    hidden along with the desktop and vanish. The chain back to the frame has
+ *    to be told, explicitly, that it is the one thing that stays visible.
+ */
+
+html:has(body.is-full), body.is-full { height: 100%; overflow: hidden; overflow: clip; }
+body.is-full { overscroll-behavior: none; }
+body.is-full .frame { display: none; }
+
+body.is-full .app,
+body.is-full .app__view,
+body.is-full .app__frame { visibility: visible; }
+
+
+/* ══ the promoted world ═══════════════════════════════════════════════════
+ * One frame serves the window and full screen. js/lazy.js promote() pins that
+ * frame to the viewport with inline position/inset/width/height/z-index and
+ * never moves it, because reparenting a live iframe unloads its browsing
+ * context and refetches the whole world. So the geometry is already correct
+ * by the time this file sees it, and the work here is everything promote()
+ * deliberately leaves out: the expansion, the reveal, and the return.
+ *
+ * The app window around the frame has to be undone first. It is a fixed box
+ * inset from the viewport, with a border, a radius, an opaque paper
+ * background, and a `window-in` animation whose filled end state is
+ * `scale: 1` — and a transform, even the identity one, makes an element the
+ * containing block for fixed descendants. Left in place, that transform
+ * would resolve the frame's pinned `inset: 0` against the app window rather
+ * than the viewport and the world would stop short of the edges. Dropping the
+ * animation is what hands the viewport back.
+ *
+ * These rules are deliberately written against `.is-expanded` — the class the
+ * shell toggles — and not against `body.is-full` alone, so the layer is torn
+ * down by the same signal that builds it up.
+ */
+
+body.is-full .app,
+.app.is-expanded {
+  --edge: clamp(.5rem, 3vw, 2.4rem);
+  --radius: 18px;
+
+  visibility: visible;
+  animation: none;
+  inset: 0;
+  z-index: 59;
+  display: block;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  overflow: visible;
+}
+
+/* the window's own furniture is OS chrome, and OS chrome is what just left */
+.app.is-expanded :is(.app__bar, .app__foot, .app__notes) { display: none; }
+
+/* The app window's "nothing painted yet" strip is window chrome, and in full
+ * screen it lies: the world IS painted, underneath it. js/lazy.js supplies its
+ * own poster for a world that genuinely fails, so this one has nothing left
+ * to say once the window has gone. */
+.app.is-expanded .app__fallback { display: none; }
+
+.app.is-expanded .app__view {
+  position: fixed; inset: 0; z-index: 0;
+  height: 100dvh;
+  background: #0B0A10;
+  /* the diagonal "nothing loaded yet" hatch is window chrome too */
+  background-image: none;
+}
+
+@supports not (height: 100dvh) {
+  .app.is-expanded, .app.is-expanded .app__view { height: 100vh; }
+}
+
+/* The frame is the world, and the world is what expands. The clip opens from
+ * the app window's own bounds — the same values os.css gives .app — so the
+ * two read as one continuous rectangle rather than a fade between two sizes.
+ * Only the clip moves: the page inside the frame is never reflowed, which is
+ * what keeps this at frame rate however heavy the world is.
+ *
+ * z-index 71 is one above the 70 promote() pins inline, so the wash, the
+ * plate and the controls all land over the world instead of under it.
+ */
+.app.is-expanded .app__frame,
+.app__frame.is-expanded {
+  border: 0;
+  background: #0B0A10;
+  z-index: 71;
+  animation: full-open .46s cubic-bezier(.2, .85, .2, 1) both;
+}
+
+/* the app window's own rectangle opens out to the viewport */
+@keyframes full-open {
+  from { clip-path: inset(var(--edge) var(--edge) round var(--radius)); scale: .996; }
+  60%  { scale: 1.001; }
+  to   { clip-path: inset(0 0 round 0); scale: 1; }
+}
+
+@keyframes full-world { from { opacity: 0; } to { opacity: 1; } }
+
+
+/* ══ the overlay ═════════════════════════════════════════════════════════
+ * No world inside this layer any more — it holds the wash, the plate and the
+ * controls, all of which must paint OVER the promoted frame. It sits at a
+ * higher z-index than .app for exactly that reason, which means its own
+ * background would cover the world; so it has none. It is also a full-viewport
+ * box that is mostly empty, so it must not catch the pointer, or it would
+ * swallow every click aimed at the site underneath.
+ */
+
+.full {
+  --edge: clamp(.5rem, 3vw, 2.4rem);
+  --radius: 18px;
+  --accent: #6D5BD0;
+  --paper: #F6F1E7;
+
+  /* Between the two layers it has to out-rank and be out-ranked by: the
+   * promoted world is pinned at 70 (os.css, matching lazy.js's inline value),
+   * and the case-study overlay is 80. Anything under 70 puts the wash, the
+   * plate and the way back underneath the world they belong on top of. */
+  position: fixed; inset: 0; z-index: 75;
+  /* .full sits inside .os, which os.css hides in full screen; without this
+   * the way back would be laid out and focusable but never painted. */
+  visibility: visible;
+  color: var(--paper);
+  pointer-events: none;
+}
+
+.full :is(.full__controls, .full__fallback) { pointer-events: auto; }
+
+
+/* ══ the world's colour takes over ════════════════════════════════════════
+ * A flat wash pinned to the window's own rectangle, scaled past the viewport
+ * so it always covers it, then dissolved. Composited transforms only — no
+ * layout, and none of the world's own pixels repainted.
+ */
+
+.full::before {
+  content: "";
+  position: absolute; inset: var(--edge); z-index: 1;
+  border-radius: var(--radius);
+  background:
+    radial-gradient(120% 120% at 50% 30%,
+      color-mix(in srgb, var(--accent) 62%, #fff) 0%,
+      var(--accent) 58%,
+      color-mix(in srgb, var(--accent) 70%, #000) 100%);
+  pointer-events: none;
+  animation: full-wash .54s cubic-bezier(.2, .85, .2, 1) both;
+}
+
+@keyframes full-wash {
+  0%   { opacity: 1; scale: 1; }
+  56%  { opacity: .92; scale: 1.35; }
+  100% { opacity: 0; scale: 1.35; }
+}
+
+
+/* ══ the name plate ══════════════════════════════════════════════════════
+ * The last thing to arrive, so the world lands before the chrome does.
+ * Absent attribute, absent element — the guard is what keeps an empty
+ * attribute from painting an empty pill in the corner.
+ */
+
+.full[data-full-title]::after {
+  content: attr(data-full-title);
+  position: absolute; z-index: 2;
+  top: clamp(.7rem, 2.5vh, 1.4rem); left: clamp(.7rem, 2.5vw, 1.6rem);
+  max-width: min(58vw, 30ch);
+  padding: .38rem .8rem;
+  border-left: 3px solid var(--accent);
+  border-radius: 0 10px 10px 0;
+  background: rgba(11, 10, 16, .74);
+  backdrop-filter: blur(6px);
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .72rem; font-weight: 700;
+  letter-spacing: .14em; text-transform: uppercase;
+  color: var(--paper);
+  overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  pointer-events: none;
+  animation: full-plate .34s ease .34s both;
+}
+
+@keyframes full-plate {
+  from { opacity: 0; translate: 0 -8px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+
+
+/* ══ the way back ════════════════════════════════════════════════════════
+ * The one piece of chrome that survives. It sits on its own scrim with a
+ * light-on-dark ring rather than relying on the world's palette, because it
+ * has to stay legible over all ten of them, and it is the last thing to
+ * animate in and the first thing to leave.
+ */
+
+.full__controls {
+  position: absolute; z-index: 3;
+  left: 50%; bottom: clamp(.7rem, 3vh, 1.5rem);
+  translate: -50% 0;
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .4rem;
+  max-width: calc(100% - 1.4rem);
+  padding: .4rem;
+  border: 1.5px solid rgba(246, 241, 231, .34);
+  border-radius: 999px;
+  background: rgba(11, 10, 16, .84);
+  box-shadow: 0 10px 34px -10px rgba(0, 0, 0, .7);
+  backdrop-filter: blur(8px);
+  animation: full-controls .34s cubic-bezier(.2, .85, .2, 1) .3s both;
+}
+
+@keyframes full-controls {
+  from { opacity: 0; translate: -50% 12px; }
+  to   { opacity: 1; translate: -50% 0; }
+}
+
+.full__back, .full__case, .full__direct {
+  min-height: 40px;
+  padding: .45rem .9rem;
+  border: 1.5px solid rgba(246, 241, 231, .5);
+  border-radius: 999px;
+  background: none;
+  color: var(--paper);
+  font: inherit; font-size: .78rem; font-weight: 700;
+  letter-spacing: .01em;
+  text-decoration: none; white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .18s ease, border-color .18s ease, color .18s ease;
+}
+
+/* the obvious one: filled, and the only filled thing down there */
+.full__back {
+  display: inline-flex; align-items: center; gap: .55rem;
+  background: var(--paper); color: #0B0A10; border-color: var(--paper);
+}
+.full__back::after {
+  content: "esc";
+  padding: .1rem .38rem;
+  border: 1.5px solid rgba(11, 10, 16, .34); border-radius: 5px;
+  font-family: var(--mono, ui-monospace, monospace);
+  font-size: .64rem; font-weight: 700; letter-spacing: .08em;
+}
+
+.full__back:hover, .full__case:hover, .full__direct:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+.full__back:hover::after, .full__back:focus-visible::after { border-color: currentColor; }
+
+/* a two-tone focus ring: visible on paper-white worlds and on black ones */
+.full__controls :is(button, a):focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 6px var(--accent), 0 0 0 7px rgba(11, 10, 16, .9);
+  border-radius: 999px;
+}
+
+.full__fallback {
+  position: absolute; inset: 0; margin: 0;
+  display: grid; place-content: center; gap: .6rem;
+  padding: 1.5rem;
+  text-align: center;
+  background: #0B0A10;
+  font-size: .9rem;
+}
+.full__fallback a { color: var(--paper); font-weight: 700; }
+
+
+/* ══ going back ══════════════════════════════════════════════════════════
+ * The reverse of the open, run on the way out. The control goes first, so the
+ * world is never hidden behind chrome you cannot get rid of, and the rectangle
+ * closes back onto the app window's own bounds.
+ *
+ * The shell adds `.is-leaving` to both .full and .app, and removes it when the
+ * collapse finishes — so the exit is driven by the same class the exit path
+ * already owns, and needs no timing of its own here.
+ */
+
+.full.is-leaving .full__controls { animation: full-controls-out .16s ease both; }
+.app.is-leaving .app__frame { animation: full-close .4s cubic-bezier(.6, 0, .8, .3) both; }
+.full.is-leaving::before,
+.full.is-leaving::after { animation: full-out .26s ease both; }
+
+@keyframes full-close {
+  from { clip-path: inset(0 0 round 0); scale: 1; }
+  to   { clip-path: inset(var(--edge) var(--edge) round var(--radius)); scale: .996; }
+}
+@keyframes full-out { to { opacity: 0; } }
+@keyframes full-controls-out {
+  from { opacity: 1; translate: -50% 0; }
+  to   { opacity: 0; translate: -50% 10px; }
+}
+
+
+/* ══ 390 ═════════════════════════════════════════════════════════════════
+ * The pill cannot hold three controls across a phone, so it becomes a bar:
+ * the way back takes the whole top row at a thumb-sized height, the other two
+ * share the row under it. Nothing overflows and nothing is hidden.
+ */
+
+@media (max-width: 560px) {
+  .full__controls {
+    left: .5rem; right: .5rem; translate: none;
+    max-width: none;
+    padding: .35rem;
+    border-radius: 20px;
+    animation-name: full-controls-sm;
+  }
+  .full__back {
+    flex: 1 0 100%;
+    justify-content: center;
+    min-height: 46px;
+    font-size: .82rem;
+  }
+  .full__case, .full__direct {
+    flex: 1 1 0; min-width: 0;
+    justify-content: center;
+    font-size: .72rem;
+    padding-inline: .5rem;
+    overflow: hidden; text-overflow: ellipsis;
+  }
+  .full.is-leaving .full__controls { animation-name: full-controls-sm-out; }
+  .full[data-full-title]::after { max-width: calc(100% - 1.4rem); font-size: .64rem; }
+}
+
+@keyframes full-controls-sm {
+  from { opacity: 0; translate: 0 12px; }
+  to   { opacity: 1; translate: 0 0; }
+}
+@keyframes full-controls-sm-out {
+  from { opacity: 1; translate: 0 0; }
+  to   { opacity: 0; translate: 0 10px; }
+}
+
+
+/* ══ reduced motion ══════════════════════════════════════════════════════
+ * The expansion IS the motion, so removing it must not remove the layer: the
+ * world appears instantly, already filling the viewport, with the same control
+ * in the same place. Durations only — nothing is left hidden at the end.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  .app, .app__view, .app__frame, .full::before, .full::after,
+  .full__controls, .full.is-leaving .full__controls {
+    animation: none;
+  }
+  .app, .app__view, .app__frame { clip-path: none; scale: none; }
+  .full::before { display: none; }
+}
+
+
+/* ══ forced colours ══════════════════════════════════════════════════════
+ * The scrims and the accent carry the layout here, so under a forced palette
+ * the plate and the bar fall back to the system colours instead of going
+ * invisible against the system's own choice of background.
+ */
+
+@media (forced-colors: active) {
+  .full::before { display: none; }
+  .full[data-full-title]::after {
+    background: Canvas; color: CanvasText;
+    border-left-color: CanvasText; backdrop-filter: none;
+  }
+  .full__controls {
+    background: Canvas; border-color: CanvasText; backdrop-filter: none;
+  }
+  .full__back, .full__case, .full__direct {
+    background: Canvas; color: CanvasText; border-color: CanvasText;
+  }
+  .full__back { background: Highlight; color: HighlightText; }
+  .full__back::after { border-color: currentColor; }
+  .full__controls :is(button, a):focus-visible { outline-color: CanvasText; box-shadow: none; }
+}

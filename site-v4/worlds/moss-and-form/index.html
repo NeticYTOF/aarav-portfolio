@@ -1,0 +1,755 @@
+<!doctype html>
+<!--
+  MOSS & FORM — botanical architecture & interior studio.
+
+  Design system is local to this file's sibling style.css. Nothing here borrows
+  a token, a type stack or a layout rhythm from another world: the whole site is
+  drawn as one architectural drawing sheet, on paper, in ink.
+
+  Grammar: the page is one A1 sheet, not a stack of pages. Every topic after the
+  hero is a PLATE — a measured margin column that runs the full height of the
+  sheet and is never tinted, a drawing field beside it, a running title up the
+  trimmed edge, and the title block at the FOOT of the plate. No section opens
+  with a number, a kicker and a big heading stacked above its paragraph.
+
+  Identity, from the studio brief:
+    palette   limestone #EDE7DA · moss #5E6F4D · dark forest #263126
+              clay #B8795B · pale sage #C8D0BA · paper #FAF8F1
+    type      large condensed grotesk · narrow technical labels · serif captions
+    hero      a giant architectural section drawing occupying the viewport,
+              with plant silhouettes growing through the floor plan
+    signature the page is a flat blueprint; hovering a project zone builds that
+              zone out of the plan into an isometric room
+    detail    a material drawer that slides out of the left edge
+    icon      a geometric house containing a leaf
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Moss &amp; Form — botanical architecture &amp; interiors</title>
+<meta name="description" content="Moss &amp; Form is a botanical architecture and interior studio. We design buildings around plants, light and earth — houses, reading rooms, glasshouses and cold stores.">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#EDE7DA">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<!-- The two faces this sheet is drawn in: Archivo Narrow, which --grotesk and
+     --tech already name, for the title block and the narrow technical labels;
+     Spectral for the serif captions, whose stack otherwise led with an
+     OS-only face and fell through to Times New Roman off this machine. -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;600;700&family=Spectral:ital,wght@0,400;1,400&display=swap">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23FAF8F1'/%3E%3Cpath d='M4 17 16 6l12 11v11H4z' fill='none' stroke='%23263126' stroke-width='2'/%3E%3Cpath d='M16 25c-4-2-5-7-1-10 4 1 6 6 1 10z' fill='%235E6F4D'/%3E%3C/svg%3E">
+</head>
+<body data-world="moss-and-form">
+
+<!-- Leaf and plan-tree symbols. One leaf outline, reused at many scales. -->
+<svg class="defs" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <symbol id="g-leaf" viewBox="0 0 100 160">
+      <path class="lf-fill" pathLength="1" d="M50 157C6 131 2 61 50 3c48 58 44 128 0 154Z"/>
+      <g class="lf-vein">
+        <path pathLength="1" d="M50 152V11"/>
+        <path pathLength="1" d="M50 58 21 37M50 86l27-22M50 114l-24-18M50 134l23-19"/>
+      </g>
+    </symbol>
+    <symbol id="g-tree" viewBox="0 0 100 100">
+      <circle class="tp-ring" cx="50" cy="50" r="38" pathLength="1"/>
+      <path class="tp-cross" pathLength="1" d="M50 8v84M8 50h84M21 21l58 58M79 21 21 79"/>
+    </symbol>
+    <symbol id="g-tuft" viewBox="0 0 120 60">
+      <path class="tp-cross" pathLength="1" d="M8 56C18 34 26 18 34 6M26 56C33 36 40 22 48 10M44 56c4-19 9-32 15-42M62 56c1-17 4-29 9-38M80 56c-2-15-2-26 1-36M98 56c-5-13-8-23-9-31"/>
+    </symbol>
+    <symbol id="g-treesec" viewBox="0 0 120 200">
+      <path class="ts-trunk" d="M60 200V96M60 150l-19-22M60 132l20-24"/>
+      <path class="ts-canopy" d="M60 4c30 6 46 32 44 60-2 30-22 50-44 56-24-6-44-26-45-56-1-28 15-54 45-60Z"/>
+      <path class="ts-line" d="M60 22c22 10 32 30 31 50M60 40 30 62M60 78l30-20M60 100 33 84"/>
+    </symbol>
+  </defs>
+</svg>
+
+<a class="skip" href="#projects">Skip to work</a>
+
+<header class="masthead">
+  <a class="masthead__mark" href="#top" aria-label="Moss and Form — back to the drawing">
+    <!-- OS icon: a geometric house containing a leaf. -->
+    <svg viewBox="0 0 44 40" aria-hidden="true" focusable="false" class="mark">
+      <path class="mark__shell" d="M4 20 22 4l18 16v17H4Z"/>
+      <path class="mark__leaf" d="M22 33c-8-4-10-14-2-21 9 2 13 13 2 21Z"/>
+      <path class="mark__vein" d="M22 33V12"/>
+    </svg>
+    <span class="mark__type">Moss <em>&amp;</em> Form</span>
+  </a>
+  <p class="masthead__line">Botanical architecture &amp; interiors — buildings designed around plants, light and earth</p>
+  <nav class="masthead__nav" aria-label="Plates on the sheet">
+    <a href="#projects">A-201 Work</a>
+    <a href="#sequence">A-301 Sequence</a>
+    <a href="#sun">A-401 Light</a>
+    <a href="#practice">A-501 Practice</a>
+    <a href="#notes">A-501b Notes</a>
+    <a href="#enquiries">A-601 Enquiries</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       THE SHEET. Hero = a full-viewport architectural drawing. Section band
+       across the top, plan stage beneath it, title block in the corner.
+       Plant silhouettes grow through the plan on load.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="hero" aria-labelledby="sheet-title">
+    <div class="sheet" id="sheet" data-built="">
+
+      <!-- ── Section A–A ─────────────────────────────────────────────── -->
+      <svg class="sect" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="sect-t">
+        <title id="sect-t">Section A–A through the Ryegrass Pavilion: raft slab, courtyard void with a mature tree, sloping roof, and a person for scale.</title>
+        <defs>
+          <pattern id="p-ground" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="9" stroke="currentColor" stroke-width="1"/>
+          </pattern>
+          <pattern id="p-slab" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <line x1="0" y1="0" x2="0" y2="7" stroke="currentColor" stroke-width="1.5"/>
+          </pattern>
+        </defs>
+
+        <g class="sect__sun" aria-hidden="true">
+          <path d="M40 24 300 168M92 8l260 144M140 8l260 144M188 8l260 144"/>
+          <circle class="sect__disc" cx="58" cy="14" r="15"/>
+        </g>
+
+        <!-- ground -->
+        <path class="sect__ground" d="M0 248h1200"/>
+        <rect class="sect__soil" x="0" y="248" width="1200" height="22" fill="url(#p-ground)"/>
+        <text class="sect__txt" x="16" y="284">EXISTING GROUND LEVEL ±0.000</text>
+
+        <!-- trees in section -->
+        <g class="sect__trees" aria-hidden="true">
+          <use href="#g-treesec" x="96" y="56" width="104" height="192"/>
+          <use href="#g-treesec" x="196" y="88" width="76" height="160"/>
+          <use href="#g-treesec" x="928" y="72" width="90" height="176"/>
+          <use href="#g-treesec" x="1024" y="104" width="68" height="144"/>
+        </g>
+
+        <!-- building -->
+        <g class="sect__bld">
+          <rect class="sect__slab" x="360" y="236" width="520" height="14" fill="url(#p-slab)"/>
+          <path class="sect__thick" d="M372 236V222h16v14zM852 236V222h16v14z"/>
+          <path class="sect__floor" d="M372 222h496"/>
+          <path class="sect__wall" d="M372 222V96h16v126z"/>
+          <path class="sect__wall" d="M852 222V78h16v144z"/>
+          <path class="sect__roof" d="M372 96 868 78v-14L372 82z"/>
+          <path class="sect__roofcut" d="M372 82 868 64"/>
+          <!-- courtyard: roof stops either side of the void -->
+          <path class="sect__roof" d="M556 88 700 84v-14l-144 4z"/>
+          <path class="sect__fascia" d="M556 88v-14M700 84v-14"/>
+          <!-- glazing grid in the west wall -->
+          <g class="sect__mull">
+            <path d="M372 112h16M372 140h16M372 168h16M372 196h16"/>
+            <path d="M380 96v126"/>
+          </g>
+          <!-- courtyard tree growing through -->
+          <use class="sect__voidtree" href="#g-treesec" x="590" y="24" width="78" height="198"/>
+          <path class="sect__voidedge" d="M556 88V222M700 84V222"/>
+
+          <!-- person, 1.75 m -->
+          <g class="sect__fig"><path d="M520 222v-13M520 209l-4 8M520 209l4 8"/></g>
+
+          <!-- dimensions -->
+          <g class="sect__dim">
+            <path d="M372 52h496M372 46v12M868 46v12"/>
+            <text x="620" y="44" text-anchor="middle">19.600</text>
+            <path d="M336 96v126M330 96h12M330 222h12"/>
+            <text x="326" y="163" text-anchor="end">3.400</text>
+          </g>
+          <!-- section arrows -->
+          <g class="sect__cut">
+            <path d="M0 306h1200"/>
+            <path d="M56 306l-14-7v14zM1144 306l14-7v14z"/>
+            <text x="600" y="298" text-anchor="middle">A</text>
+            <text x="620" y="298" text-anchor="middle">A</text>
+          </g>
+        </g>
+
+        <!-- scale bar -->
+        <g class="scalebar" aria-hidden="true">
+          <path d="M40 314h200M40 306v16M240 306v16M140 309v10M90 309v10M190 309v10"/>
+          <text x="34" y="338" text-anchor="end">0</text>
+          <text x="140" y="338" text-anchor="middle">5</text>
+          <text x="246" y="338">10 M</text>
+        </g>
+        <text class="sect__cap" x="40" y="34">SECTION A–A · 1:100 · RYEGRASS PAVILION</text>
+      </svg>
+
+      <!-- ── Plan stage: flat blueprint → isometric room ──────────────── -->
+      <div class="stage">
+        <aside class="notes notes--l" aria-hidden="true">
+          <p><b>00.0</b>Setting out</p>
+          <p><b>±0.000</b>Datum at threshold</p>
+          <p><b>3 No.</b>Retained beech, TPO</p>
+          <p><b>1:200</b>Plot scale</p>
+          <p class="notes__mark">Hover a zone.<br>The plan builds.</p>
+        </aside>
+
+        <div class="plan">
+          <div class="plan__frame">
+            <div class="plan__scaler">
+              <div class="planplate" id="plate">
+
+                <!-- the plan itself, drawn flat, in ink on paper -->
+                <svg class="art" viewBox="0 0 760 560" role="img" aria-labelledby="art-t">
+                  <title id="art-t">Site plan of the studio's three current projects: Ryegrass Pavilion, The Understory and the Seed Vault Annex.</title>
+
+                  <g class="art__field" aria-hidden="true">
+                    <path class="field" d="M30 30h700v500H30Z"/>
+                    <path class="contour" d="M62 44c96 22 128-18 214-6s118 44 208 30 160-40 214-16"/>
+                    <path class="contour" d="M56 512c104-26 150 16 232 4s140-38 226-24 148 30 196 12"/>
+                    <use class="pl pl--a" href="#g-tree" x="640" y="46" width="72" height="72" style="--dl:.1s"/>
+                    <use class="pl" href="#g-tree" x="36" y="360" width="58" height="58" style="--dl:.55s"/>
+                    <use class="pl" href="#g-tree" x="26" y="252" width="44" height="44" style="--dl:.4s"/>
+                    <use class="pl" href="#g-tuft" x="330" y="512" width="90" height="45" style="--dl:.7s"/>
+                    <use class="pl" href="#g-tuft" x="24" y="30" width="80" height="40" style="--dl:.85s"/>
+                  </g>
+
+                  <!-- footprints -->
+                  <g class="art__fp">
+                    <path class="fp" d="M64 86h248v196H64z"/>
+                    <path class="fp" d="M352 86h344v150H352z"/>
+                    <path class="fp" d="M352 316h344v170H352z"/>
+                  </g>
+                  <g class="art__part" aria-hidden="true">
+                    <path d="M170 170v112M170 170h142M470 156h150"/>
+                    <path d="M470 356v130M470 356h180"/>
+                  </g>
+
+                  <!-- beds, thresholds, stairs -->
+                  <g class="art__fit" aria-hidden="true">
+                    <rect class="bed" x="88" y="110" width="96" height="46"/>
+                    <rect class="bed" x="376" y="110" width="130" height="40"/>
+                    <rect class="bed" x="376" y="340" width="120" height="46"/>
+                    <path class="stair" d="M520 108h44M520 116h44M520 124h44M520 132h44M520 140h44M520 148h44"/>
+                    <path class="stair" d="M604 466h48M604 474h48"/>
+                    <path class="door" d="M262 240a26 26 0 0 1 26 26"/>
+                    <path class="thr" d="M64 132h248M64 190h248"/>
+                  </g>
+
+                  <!-- dimensions + north point -->
+                  <g class="art__dim" aria-hidden="true">
+                    <path d="M64 66h248M64 60v12M312 60v12M64 70 76 66M312 70l-12-4"/>
+                    <text x="188" y="58" text-anchor="middle">14.200</text>
+                    <path d="M352 66h344M352 60v12M696 60v12"/>
+                    <text x="524" y="58" text-anchor="middle">18.800</text>
+                    <path d="M40 86v500M34 86h12M34 586h12"/>
+                    <text x="34" y="336" transform="rotate(-90 34 336)" text-anchor="middle">27.400</text>
+                  </g>
+                  <g class="art__north" aria-hidden="true" transform="translate(716 486)">
+                    <path d="M0 26V-26M-9 -12 0-26l9 14"/>
+                    <text y="-32" text-anchor="middle">N</text>
+                  </g>
+
+                  <!-- planting silhouettes, growing through the plan -->
+                  <g class="art__plants" aria-hidden="true">
+                    <use class="lf" href="#g-leaf" x="102" y="84" width="56" height="90" style="--dl:.15s;--gd:4.4s"/>
+                    <use class="lf" href="#g-leaf" x="150" y="118" width="34" height="55" style="--dl:.5s;--gd:3.8s"/>
+                    <use class="lf" href="#g-leaf" x="244" y="150" width="46" height="74" style="--dl:.95s;--gd:4.2s"/>
+                    <use class="lf" href="#g-leaf" x="392" y="84" width="50" height="80" style="--dl:1.25s;--gd:4.6s"/>
+                    <use class="lf" href="#g-leaf" x="470" y="112" width="38" height="61" style="--dl:1.6s;--gd:4s"/>
+                    <use class="lf" href="#g-leaf" x="386" y="316" width="54" height="87" style="--dl:1.95s;--gd:4.8s"/>
+                    <use class="lf" href="#g-leaf" x="452" y="352" width="36" height="58" style="--dl:2.3s;--gd:3.9s"/>
+                    <use class="lf" href="#g-leaf" x="596" y="392" width="44" height="71" style="--dl:2.65s;--gd:4.3s"/>
+                    <use class="lf" href="#g-leaf" x="672" y="150" width="32" height="52" style="--dl:2.9s;--gd:3.6s"/>
+                    <use class="lf" href="#g-leaf" x="46" y="424" width="40" height="64" style="--dl:3.15s;--gd:4.1s"/>
+                    <use class="lf" href="#g-leaf" x="636" y="496" width="30" height="48" style="--dl:3.4s;--gd:3.5s"/>
+                  </g>
+                </svg>
+
+                <!-- 3D. Each zone is five walls, a planter and a tree. Hover builds them. -->
+                <div class="walls" aria-hidden="true">
+
+                  <div class="zone3d" data-zone="a">
+                    <span class="w" style="--x:64px;--y:86px;--r:180deg"><span class="wb" style="--h:132px;--t:11px;--d:60ms"></span></span>
+                    <span class="w" style="--x:64px;--y:282px;--r:0deg"><span class="wb" style="--h:132px;--t:11px;--d:120ms"></span></span>
+                    <span class="w" style="--x:64px;--y:282px;--r:90deg"><span class="wb" style="--h:196px;--t:11px;--d:180ms"></span></span>
+                    <span class="w" style="--x:312px;--y:86px;--r:-90deg"><span class="wb" style="--h:196px;--t:11px;--d:240ms"></span></span>
+                    <span class="w" style="--x:170px;--y:282px;--r:-90deg"><span class="wb" style="--h:112px;--t:9px;--d:300ms"></span></span>
+                    <span class="w w--low" style="--x:88px;--y:110px;--r:180deg"><span class="wb" style="--h:24px;--t:9px;--d:20ms"></span></span>
+                    <span class="w w--low" style="--x:88px;--y:156px;--r:90deg"><span class="wb" style="--h:96px;--t:9px;--d:40ms"></span></span>
+                    <span class="w w--low" style="--x:184px;--y:110px;--r:-90deg"><span class="wb" style="--h:46px;--t:9px;--d:60ms"></span></span>
+                    <span class="w w--low" style="--x:88px;--y:156px;--r:0deg"><span class="wb" style="--h:96px;--t:9px;--d:80ms"></span></span>
+                    <span class="wb w--tree" style="--x:136px;--y:132px;--h:168px;--t:9px;--d:330ms"><span class="canopy"></span><span class="canopy canopy--2"></span></span>
+                  </div>
+
+                  <div class="zone3d" data-zone="b">
+                    <span class="w" style="--x:352px;--y:86px;--r:180deg"><span class="wb" style="--h:150px;--t:11px;--d:60ms"></span></span>
+                    <span class="w" style="--x:352px;--y:236px;--r:0deg"><span class="wb" style="--h:150px;--t:11px;--d:120ms"></span></span>
+                    <span class="w" style="--x:352px;--y:236px;--r:90deg"><span class="wb" style="--h:150px;--t:11px;--d:180ms"></span></span>
+                    <span class="w" style="--x:696px;--y:86px;--r:-90deg"><span class="wb" style="--h:150px;--t:11px;--d:240ms"></span></span>
+                    <span class="w" style="--x:470px;--y:236px;--r:-90deg"><span class="wb" style="--h:80px;--t:9px;--d:300ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:110px;--r:180deg"><span class="wb" style="--h:24px;--t:9px;--d:20ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:150px;--r:90deg"><span class="wb" style="--h:130px;--t:9px;--d:40ms"></span></span>
+                    <span class="w w--low" style="--x:506px;--y:110px;--r:-90deg"><span class="wb" style="--h:40px;--t:9px;--d:60ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:150px;--r:0deg"><span class="wb" style="--h:130px;--t:9px;--d:80ms"></span></span>
+                    <span class="wb w--tree" style="--x:441px;--y:130px;--h:196px;--t:10px;--d:330ms"><span class="canopy"></span><span class="canopy canopy--2"></span></span>
+                  </div>
+
+                  <div class="zone3d" data-zone="c">
+                    <span class="w" style="--x:352px;--y:316px;--r:180deg"><span class="wb" style="--h:170px;--t:11px;--d:60ms"></span></span>
+                    <span class="w" style="--x:352px;--y:486px;--r:0deg"><span class="wb" style="--h:170px;--t:11px;--d:120ms"></span></span>
+                    <span class="w" style="--x:352px;--y:486px;--r:90deg"><span class="wb" style="--h:170px;--t:11px;--d:180ms"></span></span>
+                    <span class="w" style="--x:696px;--y:316px;--r:-90deg"><span class="wb" style="--h:170px;--t:11px;--d:240ms"></span></span>
+                    <span class="w" style="--x:470px;--y:486px;--r:-90deg"><span class="wb" style="--h:130px;--t:9px;--d:300ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:340px;--r:180deg"><span class="wb" style="--h:24px;--t:9px;--d:20ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:386px;--r:90deg"><span class="wb" style="--h:120px;--t:9px;--d:40ms"></span></span>
+                    <span class="w w--low" style="--x:496px;--y:340px;--r:-90deg"><span class="wb" style="--h:46px;--t:9px;--d:60ms"></span></span>
+                    <span class="w w--low" style="--x:376px;--y:386px;--r:0deg"><span class="wb" style="--h:120px;--t:9px;--d:80ms"></span></span>
+                    <span class="wb w--tree" style="--x:436px;--y:363px;--h:224px;--t:11px;--d:330ms"><span class="canopy"></span><span class="canopy canopy--2"></span></span>
+                  </div>
+                </div>
+              </div><!-- /.planplate -->
+
+              <!-- 2D hit targets, above the tilted plate, so labels stay readable -->
+              <div class="zones" id="zones">
+                <button class="zone" type="button" data-zone="a" aria-pressed="false">
+                  <span class="zone__no">01</span>
+                  <span class="zone__name">Ryegrass Pavilion</span>
+                  <span class="zone__tag">Hover to build</span>
+                </button>
+                <button class="zone" type="button" data-zone="b" aria-pressed="false">
+                  <span class="zone__no">02</span>
+                  <span class="zone__name">The Understory</span>
+                  <span class="zone__tag">Hover to build</span>
+                </button>
+                <button class="zone" type="button" data-zone="c" aria-pressed="false">
+                  <span class="zone__no">03</span>
+                  <span class="zone__name">Seed Vault Annex</span>
+                  <span class="zone__tag">Hover to build</span>
+                </button>
+              </div>
+            </div><!-- /.scaler -->
+          </div><!-- /.frame -->
+
+          <p class="plan__hint" aria-hidden="true"><span>Hover a zone to build it</span><span>Tap a zone to build it</span></p>
+          <p class="vh" aria-live="polite" id="build-say">The plan is flat.</p>
+        </div>
+
+        <aside class="notes notes--r" aria-hidden="true">
+          <p><b>SHEET</b>A-101</p>
+          <p><b>DRAWN</b>March</p>
+          <p><b>SCALE</b>1:200 @ A1</p>
+          <p><b>REVISION</b>C</p>
+          <button class="reset" type="button" id="reset">Reset sheet</button>
+        </aside>
+      </div>
+
+      <!-- cursor pencil: temporary graphite over the blueprint -->
+      <svg class="pencil" id="pencil" aria-hidden="true"></svg>
+
+      <!-- title block -->
+      <div class="tb">
+        <h1 class="tb__name" id="sheet-title"><span>Moss</span> <span>&amp;</span> <span>Form</span></h1>
+        <dl class="tb__rows">
+          <div><dt>Project</dt><dd>Botanical architecture &amp; interiors</dd></div>
+          <div><dt>Sheet</dt><dd>A-101 — Site plan &amp; section, current work</dd></div>
+          <div><dt>Drawing</dt><dd>Hover a zone. The plan builds itself.</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       PLATES. The page is one A1 sheet with a measured left margin, so the
+       text is not stacked in pages. Each topic is a plate: an annotation
+       column in the margin, the drawing field to its right, and the title
+       block set at the foot of the plate, where a sheet carries it.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="plate" id="projects" aria-labelledby="projects-h">
+    <div class="plate__rail">
+      <p class="ref"><b>A-201</b><span>Current work</span></p>
+      <p class="plate__note">We are not stylists and we are not gardeners. We are a small studio that draws sections for a living, and we have never once been asked to choose between light and a plant.</p>
+      <p class="plate__mark">Scale 1:200 · A1 · rev C</p>
+    </div>
+    <div class="plate__field">
+      <ol class="works">
+
+      <li class="work" id="w-a" data-material="limestone">
+        <div class="work__txt">
+          <h3 class="disp disp--3">Ryegrass Pavilion</h3>
+          <p class="lab">01 — Bristol Botanic Garden, Bristol · 2023 · 340 m²</p>
+          <p class="work__body">A propagation hall and reading room for a botanic garden that had run out of room for its own overflow. The bays are spaced to the vigour of ryegrass rather than to a standard module, which means the building is slightly wrong from the first drawing and stays slightly wrong — usefully so.</p>
+          <p class="cap">The grass is allowed to run to seed through the reading room in July. Visitors complain, then do not.</p>
+          <div class="swatches" role="group" aria-label="Materials for Ryegrass Pavilion"></div>
+          <p class="work__mat"><b>Specified</b> <span class="work__matv"></span></p>
+        </div>
+        <figure class="work__fig">
+          <svg class="render" viewBox="0 0 520 340" role="img" aria-labelledby="r-a">
+            <title id="r-a">South elevation of Ryegrass Pavilion: a long glazed wall under a shallow roof, with a courtyard tree in front.</title>
+            <rect class="r-sky" x="0" y="0" width="520" height="250"/>
+            <path class="r-far" d="M0 214h520v126H0z"/>
+            <path class="r-wall" d="M56 128h408v92H56z"/>
+            <path class="r-roof" d="M40 128 84 106h392l-12 22z"/>
+            <g class="r-glass">
+              <rect x="72" y="140" width="376" height="64"/>
+              <path d="M72 172h376M164 140v64M256 140v64M348 140v64M438 140v64"/>
+            </g>
+            <path class="r-floor" d="M40 220h440v20H40z"/>
+            <g class="r-plant">
+              <path class="r-stem" d="M150 220V128M150 168c-22-4-32-20-34-38M150 180c22-2 34-16 38-34"/>
+              <circle class="r-canopy" cx="132" cy="86" r="46"/>
+              <circle class="r-canopy r-canopy--2" cx="182" cy="104" r="28"/>
+              <path class="r-twig" d="M392 220v-52M392 190c-16-2-24-12-26-26M392 198c14-2 22-12 24-24"/>
+              <circle class="r-canopy r-canopy--3" cx="384" cy="152" r="30"/>
+            </g>
+            <g class="r-fig"><path d="M300 240v-14M300 226l-4 8M300 226l4 8"/></g>
+            <path class="r-grnd" d="M0 240h520"/>
+          </svg>
+          <figcaption class="lab">Fig. 1 — South elevation, 1:200</figcaption>
+        </figure>
+      </li>
+
+      <li class="work" id="w-b" data-material="glass">
+        <div class="work__txt">
+          <h3 class="disp disp--3">The Understory</h3>
+          <p class="lab">02 — Selkirk Forest, Scottish Borders · 2022 · 118 m²</p>
+          <p class="work__body">A reading room for twelve people, built inside a retained beech stand and built so that nothing had to be cut. Every structural decision was made by drawing the canopy in section and then drawing the room underneath it, which is a slower way to work and the only one that produced a building nobody wanted to demolish.</p>
+          <p class="cap">Twenty-two mature beeches. One reading room. The argument took two years and four hearings.</p>
+          <div class="swatches" role="group" aria-label="Materials for The Understory"></div>
+          <p class="work__mat"><b>Specified</b> <span class="work__matv"></span></p>
+        </div>
+        <figure class="work__fig">
+          <svg class="render" viewBox="0 0 520 340" role="img" aria-labelledby="r-b">
+            <title id="r-b">Section through The Understory: a low room on stone piers beneath a canopy of mature beeches.</title>
+            <rect class="r-sky" x="0" y="0" width="520" height="250"/>
+            <g class="r-plant">
+              <path class="r-stem" d="M74 262V96M74 150c-26-6-38-24-40-46M74 176c26-4 40-20 44-42M74 120c22-4 32-18 34-36"/>
+              <circle class="r-canopy" cx="48" cy="76" r="52"/>
+              <circle class="r-canopy r-canopy--2" cx="118" cy="98" r="34"/>
+              <path class="r-twig" d="M420 262V118M420 168c-24-4-34-20-36-38M420 190c24-2 36-16 38-34"/>
+              <circle class="r-canopy r-canopy--3" cx="404" cy="118" r="40"/>
+              <circle class="r-canopy r-canopy--4" cx="470" cy="146" r="26"/>
+            </g>
+            <path class="r-wall" d="M132 196h256v66H132z"/>
+            <path class="r-roof" d="M120 196 148 176h268l-28 20z"/>
+            <g class="r-glass">
+              <rect x="148" y="204" width="224" height="44"/>
+              <path d="M148 226h224M204 204v44M260 204v44M316 204v44"/>
+            </g>
+            <path class="r-floor" d="M132 262h256v18H132z"/>
+            <g class="r-fig"><path d="M300 282v-14M300 268l-4 8M300 268l4 8"/></g>
+            <path class="r-grnd" d="M0 280h520"/>
+          </svg>
+          <figcaption class="lab">Fig. 2 — Cross section, 1:100</figcaption>
+        </figure>
+      </li>
+
+      <li class="work" id="w-c" data-material="concrete">
+        <div class="work__txt">
+          <h3 class="disp disp--3">Seed Vault Annex</h3>
+          <p class="lab">03 — Uppsala, Sweden · 2024 · 1,940 m²</p>
+          <p class="work__body">A cold store and germination laboratory added to a 1970s seed vault, held at −18 °C for eleven months of the year. The hard problem was never the cold: it was that cold rooms are windowless and people still have to work in them, so the entire north flank is given over to a deep planted lightwell that borrows its daylight from the laboratory at the other end.</p>
+          <p class="cap">Moss on the north wall. Not decoration — a humidity buffer that keeps the lime from dusting.</p>
+          <div class="swatches" role="group" aria-label="Materials for Seed Vault Annex"></div>
+          <p class="work__mat"><b>Specified</b> <span class="work__matv"></span></p>
+        </div>
+        <figure class="work__fig">
+          <svg class="render" viewBox="0 0 520 340" role="img" aria-labelledby="r-c">
+            <title id="r-c">West elevation of the Seed Vault Annex: a heavy base building with a deep planted lightwell cut into its north flank.</title>
+            <rect class="r-sky" x="0" y="0" width="520" height="250"/>
+            <path class="r-far" d="M0 236h520v104H0z"/>
+            <path class="r-wall" d="M92 132h336v128H92z"/>
+            <path class="r-roof" d="M76 132 112 108h332l-16 24z"/>
+            <path class="r-void" d="M236 168h124v92H236z"/>
+            <g class="r-plant">
+              <path class="r-stem" d="M298 260V186M298 220c-20-4-28-16-30-30M298 230c18-2 26-12 28-26"/>
+              <circle class="r-canopy" cx="284" cy="176" r="32"/>
+              <path class="r-twig" d="M160 260v-58M160 226c-14-2-20-10-22-22"/>
+              <circle class="r-canopy r-canopy--3" cx="152" cy="200" r="24"/>
+              <circle class="r-canopy r-canopy--4" cx="350" cy="212" r="22"/>
+            </g>
+            <g class="r-glass">
+              <rect x="112" y="148" width="104" height="72"/>
+              <path d="M112 184h104M164 148v72"/>
+              <rect x="380" y="148" width="32" height="112"/>
+            </g>
+            <path class="r-floor" d="M76 260h368v20H76z"/>
+            <g class="r-fig"><path d="M180 280v-14M180 266l-4 8M180 266l4 8"/></g>
+            <path class="r-grnd" d="M0 280h520"/>
+          </svg>
+          <figcaption class="lab">Fig. 3 — West elevation, 1:300</figcaption>
+        </figure>
+      </li>
+
+    </ol>
+
+      <div class="block">
+        <p class="block__ref">Sheet A-201 · three current buildings · site plans and elevations</p>
+        <h2 class="disp disp--plate" id="projects-h">Three buildings, each one grown from what was already there</h2>
+      </div>
+    </div>
+    <p class="plate__spine" aria-hidden="true">Plate A-201 — current work</p>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       SEQUENCE. The timeline scrubs construction stages.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="plate plate--dark" id="sequence" aria-labelledby="seq-h">
+    <div class="plate__rail">
+      <p class="ref"><b>A-301</b><span>Construction sequence</span></p>
+      <p class="plate__note">Drag the marker. The assembly builds in the order it will actually be built, which is the only order worth designing for.</p>
+      <p class="plate__mark">Stages 1–7 · 1:100</p>
+    </div>
+    <div class="plate__field">
+      <div class="seq">
+      <figure class="seq__fig">
+        <svg class="tl" id="tl" viewBox="0 0 900 420" data-stage="1" role="img" aria-labelledby="tl-t">
+          <title id="tl-t">Construction sequence drawing, from setting out to completion.</title>
+          <g class="tl__ground">
+            <path class="tl-grnd" d="M0 300h900"/>
+            <text class="tl-txt" x="10" y="330">EXISTING GROUND ±0.000</text>
+          </g>
+
+          <g data-layer="1">
+            <path class="tl-dash" d="M120 300V156h560v144"/>
+            <path class="tl-thin" d="M120 176h560M120 260h560M240 156v144M400 156v144M560 156v144"/>
+            <g class="tl-pegs"><path d="M120 300v-14M680 300v-14M400 300v-14M240 156v-12M560 156v-12"/></g>
+          </g>
+
+          <g data-layer="2">
+            <path class="tl-fill" d="M150 300V262h500v38z"/>
+            <path class="tl-hatchline" d="M158 300v-30M178 300v-30M198 300v-30M218 300v-30M238 300v-30M258 300v-30M278 300v-30M298 300v-30M318 300v-30M338 300v-30M358 300v-30M378 300v-30M398 300v-30M418 300v-30M438 300v-30M458 300v-30M478 300v-30M498 300v-30M518 300v-30M538 300v-30M558 300v-30M578 300v-30M598 300v-30M618 300v-30M638 300v-30"/>
+            <path class="tl-thin" d="M120 262h560"/>
+          </g>
+
+          <g data-layer="3">
+            <path class="tl-thick" d="M150 262V176h12v86zM648 262V176h12v86zM300 262V196h12v66zM540 262V196h12v66z"/>
+            <path class="tl-thick" d="M150 170h510v12H150z"/>
+            <path class="tl-thin" d="M240 182v80M400 182v80M560 182v80"/>
+          </g>
+
+          <g data-layer="4">
+            <path class="tl-thick" d="M120 182V76h14v106zM666 182V76h14v106z"/>
+            <path class="tl-fillroof" d="M100 76 140 46h520l40 30z"/>
+            <g class="tl-glass"><path d="M140 76h520M140 128h520M240 76v52M340 76v52M440 76v52M540 76v52M640 76v52"/></g>
+          </g>
+
+          <g data-layer="5">
+            <g class="tl-serv">
+              <path d="M180 240h480M180 240v-18M400 240v-40M620 240v-18"/>
+              <path d="M400 200h180v40"/>
+              <circle cx="400" cy="200" r="5"/>
+              <path d="M152 214h56M620 150h46"/>
+            </g>
+            <text class="tl-txt" x="592" y="146">MVH</text>
+          </g>
+
+          <g data-layer="6">
+            <g class="tl-plant">
+              <path d="M300 262v-64M300 226c-16-4-24-14-26-26M300 234c16-2 24-12 26-24"/>
+              <circle cx="288" cy="192" r="26"/>
+              <path d="M540 262v-52M540 232c-14-4-20-12-22-24"/>
+              <circle cx="532" cy="202" r="20"/>
+            </g>
+          </g>
+
+          <g data-layer="7">
+            <path class="tl-thin" d="M196 262h44M496 262h40"/>
+            <g class="tl-fig"><path d="M420 300v-18M420 282l-5 10M420 282l5 10"/></g>
+            <path class="tl-thin" d="M92 214h-30v72M688 214h30v72"/>
+            <text class="tl-txt" x="10" y="404">Fig. 4 — Assembly, stages 1–7</text>
+          </g>
+        </svg>
+      </figure>
+
+      <div class="seq__ctl">
+        <label class="lab" for="scrub">Construction stage</label>
+        <input class="scrub" id="scrub" type="range" min="1" max="7" step="1" value="1" aria-describedby="stage-out">
+        <ol class="stages" id="stages"></ol>
+        <p class="seq__read" id="stage-out">
+          <b>Stage 1 of 7 — Site survey</b>
+          <span>Setting out, tree survey, soil and hydrology. Two weeks on site before anything is drawn.</span>
+        </p>
+      </div>
+    </div>
+
+      <div class="block">
+        <p class="block__ref">Sheet A-301 · setting out to completion · seven stages</p>
+        <h2 class="disp disp--plate" id="seq-h">Every building we draw, we also draw coming up out of the ground</h2>
+      </div>
+    </div>
+    <p class="plate__spine" aria-hidden="true">Plate A-301 — construction sequence</p>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       DAYLIGHT. Drag the beam; the shadow moves.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="plate" id="sun" aria-labelledby="sun-h">
+    <div class="plate__rail">
+      <p class="ref"><b>A-401</b><span>Daylight study</span></p>
+      <p class="plate__note">Take the handle across the sky. The beam is a real one — the aperture is 2.4 m and the sill 800 mm — so the floor is usable for roughly four hours a day in December. That number is the whole design.</p>
+      <p class="plate__mark">21 December · 52.4° N</p>
+    </div>
+    <div class="plate__field">
+      <div class="sun">
+      <svg class="sunfig" id="sunfig" viewBox="0 0 640 380" role="img" aria-labelledby="sun-t">
+        <title id="sun-t">Section through a reading room, with a draggable sunlight beam crossing the floor.</title>
+
+        <path class="su-sky" d="M0 0h640v300H0z"/>
+        <path class="su-dash" d="M556 0 96 300M512 0 68 300M600 0 128 300"/>
+
+        <!-- room -->
+        <path class="su-wall" d="M60 78h16v222H60z"/>
+        <path class="su-wall" d="M560 78h16v222h-16z"/>
+        <path class="su-slab" d="M40 300h560v14H40z"/>
+        <path class="su-floor" d="M76 300h484"/>
+        <path class="su-ceil" d="M76 78h484"/>
+        <g class="su-win"><rect x="76" y="120" width="14" height="110"/><path d="M76 175h14"/></g>
+        <path class="su-arch" d="M188 300V96h372v204"/>
+        <!-- bench -->
+        <path class="su-thin" d="M360 268h124v12H360zM372 280v20M472 280v20"/>
+
+        <!-- the beam -->
+        <polygon class="su-beam" id="beam" points="0,0"/>
+        <polygon class="su-pool" id="pool" points="0,0"/>
+        <path class="su-shadow" id="shadow" d="M0 0"/>
+
+        <!-- sun handle on an arc -->
+        <path class="su-arc" d="M14 118A96 96 0 0 1 14 74" id="arc"/>
+        <g class="su-handle" id="handle" tabindex="0" role="slider"
+           aria-label="Time of day" aria-valuemin="7" aria-valuemax="18" aria-valuenow="12" aria-valuetext="12:00, sun altitude 41 degrees">
+          <circle class="su-sun" cx="14" cy="96" r="17"/>
+          <path class="su-grip" d="M14 113v22"/>
+          <circle class="su-dot" cx="14" cy="96" r="3"/>
+        </g>
+      </svg>
+
+      <dl class="sunout">
+        <div><dt>Time</dt><dd id="so-time">12:00</dd></div>
+        <div><dt>Altitude</dt><dd id="so-alt">41°</dd></div>
+        <div><dt>Penumbra reached</dt><dd id="so-run">2.9 m</dd></div>
+        <div><dt>Notes</dt><dd id="so-note">Sun crosses the reading table.</dd></div>
+      </dl>
+    </div>
+
+      <div class="block">
+        <p class="block__ref">Sheet A-401 · aperture 2.4 m · sill 800 mm</p>
+        <h2 class="disp disp--plate" id="sun-h">We sell the hour, not the room</h2>
+      </div>
+    </div>
+    <p class="plate__spine" aria-hidden="true">Plate A-401 — daylight study</p>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       PRACTICE, and the notes from the studio wall, share one plate: two
+       registers set one above the other, the second toned like a panel
+       laid over the sheet.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="plate plate--sage" id="practice" aria-labelledby="pr-h">
+    <div class="plate__rail">
+      <p class="ref"><b>A-501</b><span>Practice &amp; notes</span></p>
+      <p class="plate__note">Nine of us, one drawing office above a joinery in Shropshire, and a lightbox that has been re-tubed twice. Everything on this plate was drawn before it was built, at least once, on paper.</p>
+      <p class="plate__mark">Studio record · Corvedale Mill</p>
+    </div>
+    <div class="plate__field">
+
+      <div class="register">
+        <p class="register__mark">Register 1 — How the work is done</p>
+        <div class="cols">
+          <div>
+            <h3 class="disp disp--4">We draw in section first</h3>
+            <p class="work__body">A plan tells you where furniture goes. A section tells you whether anyone will still want to be in the room in February. Every project here starts as a hand-drawn section at 1:100, on paper, before anyone opens a computer.</p>
+          </div>
+          <div>
+            <h3 class="disp disp--4">Plants are structure, not softscape</h3>
+            <p class="work__body">We model a canopy before we model a roof. Where a mature tree must be retained, the building is drawn around its root plate and its drip line, and the foundations are designed to bridge rather than trench. This is slower. It is also the only reason these buildings still stand.</p>
+          </div>
+          <div>
+            <h3 class="disp disp--4">Five materials, and a limit</h3>
+            <p class="work__body">Stone, timber, glass, moss and concrete. Not a limitation — a discipline. A room built from five materials can be repaired by five people with a van, and it will look better in eighty years than it does now.</p>
+          </div>
+        </div>
+        <dl class="facts">
+          <div><dt>Founded</dt><dd>2014</dd></div>
+          <div><dt>People</dt><dd>9</dd></div>
+          <div><dt>Live sites</dt><dd>6</dd></div>
+          <div><dt>Retained trees</dt><dd>61</dd></div>
+          <div><dt>Drawings by hand</dt><dd>100%</dd></div>
+        </dl>
+      </div>
+
+      <div class="register register--notes" id="notes">
+        <p class="register__mark">Register 2 — Notes from the studio wall</p>
+        <ul class="notes-list">
+          <li>
+            <h3 class="disp disp--4">On moss, and when not to use it</h3>
+            <p class="lab">Note 14 · March</p>
+            <p class="work__body">We get asked for moss walls about once a year, and we say no most of the time. Moss is a humidity buffer, a carbon store and an excellent thing to look at in a shaded, damp room. It is not a finish. Specify it on the north flank of a cold store and nowhere else.</p>
+          </li>
+          <li>
+            <h3 class="disp disp--4">Planting is a structure</h3>
+            <p class="lab">Note 13 · January</p>
+            <p class="work__body">A beech is not furniture. It is a column with a schedule of maintenance, a root plate with a radius, and a fifty-year opinion about your roof. Draw it at 1:100 with the same care you give a steel section.</p>
+          </li>
+          <li>
+            <h3 class="disp disp--4">Why we still draw sections by hand</h3>
+            <p class="lab">Note 12 · November</p>
+            <p class="work__body">Because a hand does not let you check and un-check without noticing. Nine of us, one drawing office above a joinery in Shropshire, and a lightbox that has been re-tubed twice.</p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="block">
+        <p class="block__ref">Sheet A-501 · registers 1 and 2 · studio record</p>
+        <h2 class="disp disp--plate" id="pr-h">A studio of nine, a sawmill we do not own, and a rule about drawings</h2>
+      </div>
+    </div>
+    <p class="plate__spine" aria-hidden="true">Plate A-501 — practice &amp; studio notes</p>
+  </section>
+
+  <!-- ────────────────────────────────────────────────────────────────────
+       ENQUIRIES. The last plate, and the only one filled solid.
+  ──────────────────────────────────────────────────────────────────── -->
+  <section class="plate plate--forest" id="enquiries" aria-labelledby="enq-h">
+    <div class="plate__rail">
+      <p class="ref"><b>A-601</b><span>Enquiries</span></p>
+      <p class="plate__note">We take on six projects a year and turn down rather more than we accept. Early conversations are free and usually involve standing in a field.</p>
+      <p class="plate__mark">Six commissions · 2026</p>
+    </div>
+    <div class="plate__field">
+      <div class="enq">
+        <p class="enq__mail"><a href="mailto:studio@mossandform.example">studio@mossandform.example</a></p>
+        <address class="enq__addr">
+          Unit 4, The Old Joinery<br>
+          Corvedale Mill, Shropshire<br>
+          SY8 4AA
+        </address>
+        <p class="enq__reg">Moss &amp; Form Ltd · RIBA Chartered Practice · Registered in England 09044127</p>
+      </div>
+
+      <div class="block">
+        <p class="block__ref">Sheet A-601 · bring a site · we will walk it</p>
+        <h2 class="disp disp--plate disp--lite" id="enq-h">Bring us a site with something growing on it</h2>
+      </div>
+    </div>
+    <p class="plate__spine" aria-hidden="true">Plate A-601 — enquiries</p>
+  </section>
+
+</main>
+
+<!-- ────────────────────────────────────────────────────────────────────
+     THE MATERIAL DRAWER. Opens out of the left edge. Stone, timber, glass,
+     moss, concrete — dressing whichever project is currently on screen.
+  ──────────────────────────────────────────────────────────────────── -->
+<div class="drawer" id="drawer">
+  <button class="drawer__tab" id="drawer-tab" type="button" aria-expanded="false" aria-controls="drawer-body">
+    <span class="drawer__tabmark" aria-hidden="true"></span>
+    <span class="drawer__tabtxt">Material<br>drawer</span>
+  </button>
+  <div class="drawer__body" id="drawer-body" hidden>
+    <p class="drawer__for">Dressing <b id="drawer-target">Ryegrass Pavilion</b></p>
+    <ul class="drawer__list" id="drawer-list"></ul>
+    <p class="drawer__note">Samples are 100 × 100 mm. We keep a box of them in the office and we will post one anywhere in the country.</p>
+  </div>
+</div>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>

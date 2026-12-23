@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AERIE RADIO · independent internet radio</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%237C5CFF'/%3E%3C/svg%3E" />
+
+<meta name="description" content="Aerie Radio — a fictional independent internet radio station broadcasting ambient, electronic, jazz and experimental music, twenty-four hours a day from one rented room.">
+<meta name="theme-color" content="#20203A">
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,100..900,0..100,0..1;1,9..144,100..900,0..100,0..1&family=Space+Grotesk:wght@300..700&display=swap">
+</head>
+<body>
+
+<a class="skip" href="#live">Skip to the broadcast</a>
+
+<div class="boot" id="boot" aria-hidden="true">
+  <span class="boot__sweep"></span>
+  <span class="boot__word">AERIE</span>
+</div>
+
+<header class="ruler" id="ruler">
+  <div class="ruler__in">
+    <a class="ruler__mark" href="#live">
+      <span class="ruler__name">Aerie Radio</span>
+      <span class="ruler__sub">independent internet radio · since 2019</span>
+    </a>
+    <nav class="ruler__nav" aria-label="Sections">
+      <a href="#live"><i aria-hidden="true"></i>Live</a>
+      <a href="#tracklist"><i aria-hidden="true"></i>Tracklist</a>
+      <a href="#records"><i aria-hidden="true"></i>Records</a>
+      <a href="#seek"><i aria-hidden="true"></i>Signal seek</a>
+      <a href="#crew"><i aria-hidden="true"></i>Residents</a>
+    </nav>
+    <p class="ruler__live"><span class="ruler__pip" aria-hidden="true"></span>on air</p>
+  </div>
+</header>
+
+<main>
+
+  <section class="sky" id="live">
+    <svg class="sky__haze" viewBox="0 0 1440 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+      <defs>
+        <!-- Filter budget is deliberately small. Five separate filtered layers
+             over this hero measured 13fps under software rasterisation, and the
+             cost was cumulative rather than attributable to any single filter:
+             removing any one of them recovered about 2fps, removing all of
+             them recovered 27. What survives is the work that actually changes
+             the picture — displaced cloud silhouettes, displaced aurora and
+             displaced ridge lines. The bloom ellipses are plain radial
+             gradients that already fade to nothing; blurring them bought
+             softness they did not need for three large filter passes. -->
+        <filter id="aerie-organic-soft" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.006 0.02" numOctaves="2" seed="29" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="42" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="4"/>
+        </filter>
+        <filter id="aerie-cloud" x="-25%" y="-25%" width="150%" height="150%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.004 0.011" numOctaves="2" seed="7" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="120" xChannelSelector="R" yChannelSelector="G"/>
+          <feGaussianBlur stdDeviation="10"/>
+        </filter>
+        <filter id="aerie-ridge-warp" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
+          <feTurbulence type="fractalNoise" baseFrequency="0.011 0.026" numOctaves="2" seed="53" result="noise"/>
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="26" xChannelSelector="R" yChannelSelector="G"/>
+        </filter>
+
+        <radialGradient id="aerie-glow">
+          <stop offset="0" stop-color="var(--glow)" stop-opacity=".92"/>
+          <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="aerie-warm">
+          <stop offset="0" stop-color="#F4A58B" stop-opacity=".75"/>
+          <stop offset="1" stop-color="#F4A58B" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="aerie-pale">
+          <stop offset="0" stop-color="#F8D98B" stop-opacity=".55"/>
+          <stop offset="1" stop-color="#F8D98B" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="aerie-cloud-fill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="var(--glow)" stop-opacity=".5"/>
+          <stop offset=".55" stop-color="var(--glow)" stop-opacity=".2"/>
+          <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="aerie-cloud-warm" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#F4A58B" stop-opacity=".42"/>
+          <stop offset="1" stop-color="#F4A58B" stop-opacity="0"/>
+        </linearGradient>
+        <linearGradient id="aerie-aurora" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="var(--glow)" stop-opacity="0"/>
+          <stop offset=".38" stop-color="#B7A6F2" stop-opacity=".34"/>
+          <stop offset=".7" stop-color="#F8D98B" stop-opacity=".2"/>
+          <stop offset="1" stop-color="var(--glow)" stop-opacity="0"/>
+        </linearGradient>
+        <!-- The hero painting is bounded to the viewBox in USER space.
+             CSS overflow clipping on the <svg> and on the section did not
+             contain the displaced filters' ink, and Chrome counted that
+             overhang as document scrollWidth (405-407 at 390, drifting as the
+             clouds animated). A user-space clipPath bounds the rendered
+             result itself and pins overflowX at 0. -->
+        <clipPath id="aerie-frame">
+          <rect x="0" y="0" width="1440" height="760"/>
+        </clipPath>
+      </defs>
+
+      <g clip-path="url(#aerie-frame)">
+
+      <!-- The bloom ellipses are unfiltered: they are radial gradients that
+           fade to zero alpha, so a blur pass bought nothing visible and cost
+           three of the most expensive filter regions on the page. -->
+      <g class="sky__blooms">
+        <ellipse class="sky__bloom" cx="1120" cy="140" rx="470" ry="210" fill="url(#aerie-glow)"/>
+        <ellipse class="sky__bloom sky__bloom--warm" cx="300" cy="560" rx="520" ry="220" fill="url(#aerie-warm)"/>
+        <ellipse class="sky__bloom sky__bloom--pale" cx="820" cy="330" rx="640" ry="180" fill="url(#aerie-pale)"/>
+      </g>
+
+      <g class="sky__stars" id="stars"></g>
+
+      <!-- MOTION IS SEPARATED FROM FILTERING THROUGHOUT THIS BLOCK.
+           Every drifting element is an UNFILTERED outer <g>; the expensive
+           turbulence/displacement/blur sits on a static inner <g>. When the
+           filter sat on the animated element, Chrome re-rasterised the whole
+           filtered buffer every frame — measured 7fps on this hero. With the
+           split, the filter result is rasterised once and only re-composited.
+           Filters on animated elements were costing roughly 28fps here. -->
+
+      <!-- Aurora: two slow vertical curtains, the only thing in the sky that
+           moves without the camera moving. -->
+      <g class="sky__aurora">
+        <g filter="url(#aerie-organic-soft)">
+          <g class="sky__aurora-veil sky__aurora-veil--a">
+            <path d="M300,470 C392,300 470,268 556,300 C642,332 690,270 742,196 C700,300 700,392 690,486 Z"
+                  fill="url(#aerie-aurora)"/>
+          </g>
+          <g class="sky__aurora-veil sky__aurora-veil--b">
+            <path d="M760,300 C842,214 918,246 986,214 C1054,182 1122,232 1178,286 C1110,254 1032,268 962,286 C892,304 828,342 760,300 Z"
+                  fill="url(#aerie-aurora)"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- Cloud banks. Displaced silhouettes drifting at different speeds;
+           they are what makes the sky feel like weather instead of gradient. -->
+      <g class="sky__clouds">
+        <g class="sky__cloud sky__cloud--a">
+          <g filter="url(#aerie-cloud)">
+            <path d="M60,318 C214,262 322,340 470,318 C590,300 664,246 806,272 C880,286 946,258 1054,282 C1120,296 1160,268 1252,282 L1252,214 C1140,190 1046,226 936,206 C812,184 726,228 596,212 C458,196 356,246 214,232 C140,224 90,238 34,230 Z"
+                  fill="url(#aerie-cloud-fill)"/>
+          </g>
+        </g>
+        <g class="sky__cloud sky__cloud--b">
+          <g filter="url(#aerie-cloud)">
+            <path d="M-90,470 C60,420 190,486 340,466 C462,450 540,404 668,428 C744,442 812,414 900,438 L900,368 C800,344 716,382 622,364 C502,342 424,384 300,368 C186,354 74,398 -84,384 Z"
+                  fill="url(#aerie-cloud-warm)"/>
+          </g>
+        </g>
+        <g class="sky__cloud sky__cloud--c">
+          <g filter="url(#aerie-cloud)">
+            <path d="M640,540 C790,498 900,556 1042,536 C1158,520 1244,478 1382,502 L1500,478 L1500,414 C1380,396 1288,442 1160,436 C1030,430 926,466 790,452 C716,444 668,470 616,480 Z"
+                  fill="url(#aerie-cloud-fill)" opacity=".7"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- The mast this whole station is broadcast from. A guyed lattice
+           tower, drawn as three tapering legs with cross-bracing rather than
+           a silhouette blob, and seated on the near ridge so it reads as
+           standing on the ground rather than floating in the haze. The beacon
+           is the one fast light in the composition. -->
+      <g class="sky__mast" aria-hidden="true">
+        <g filter="url(#aerie-ridge-warp)">
+          <path class="sky__mast-leg"
+                d="M1214,600 L1232,404 L1236,404 L1224,600 Z
+                   M1230,600 L1240,404 L1244,404 L1242,600 Z
+                   M1246,600 L1248,404 L1252,404 L1260,600 Z"/>
+          <path class="sky__mast-brace"
+                d="M1224,600 L1240,404 L1242,600 L1248,404 L1260,600
+                   M1229,516 L1245,516 M1231,464 L1243,464
+                   M1233,428 L1241,428"/>
+          <path class="sky__mast-guy"
+                d="M1214,600 L1156,632 M1260,600 L1318,630
+                   M1238,404 L1394,614 M1238,404 L1082,614
+                   M1238,404 L1240,560"/>
+          <path class="sky__mast-yagi" d="M1238,404 L1238,352 M1228,360 L1248,360 M1231,372 L1245,372 M1234,384 L1242,384"/>
+        </g>
+        <circle class="sky__mast-halo" cx="1238" cy="348" r="26"/>
+        <circle class="sky__mast-halo sky__mast-halo--b" cx="1238" cy="348" r="26"/>
+        <circle class="sky__mast-beacon" cx="1238" cy="348" r="4.5"/>
+      </g>
+
+      <g filter="url(#aerie-ridge-warp)">
+        <path class="sky__ridge sky__ridge--far" d="M0,596 C150,548 236,606 372,566 C520,522 596,584 726,556 C860,528 964,590 1090,566 C1226,540 1330,584 1440,556 L1440,760 L0,760 Z"/>
+        <path class="sky__ridge sky__ridge--near" d="M0,662 C120,634 214,682 330,650 C452,616 528,674 660,646 C780,620 872,678 1010,652 C1150,626 1290,672 1440,640 L1440,760 L0,760 Z"/>
+      </g>
+      </g>
+    </svg>
+
+    <div class="sky__in">
+      <div class="sky__copy">
+        <p class="eyebrow">
+          <span class="eyebrow__pip" aria-hidden="true"></span>
+          on air now · <span class="mono" id="heroFreq">88.1</span> MHz
+        </p>
+
+        <p class="onair">
+          <span class="onair__dot" aria-hidden="true"></span>
+          <span class="onair__label">on air</span>
+          <span class="onair__clock mono" id="heroClock">04:00:00</span>
+          <span class="onair__sep" aria-hidden="true"></span>
+          <span class="onair__len mono" id="heroElapsed">00:00</span>
+          <span class="onair__label">elapsed</span>
+        </p>
+        </p>
+
+        <h1 class="callsign" id="callsign">Aerie Glass</h1>
+
+        <p class="genre" id="genre">glass harmonica &amp; ice electronics</p>
+
+        <p class="blurb" id="blurb">
+          Four hours of bowed glass and modular hum, recorded mostly between four and six in the morning.
+          Nothing here repeats until tomorrow, and tomorrow it will be a different programme entirely.
+        </p>
+
+        <p class="credit">
+          <span class="credit__row"><span class="credit__key">host</span> <span id="heroHost">Ines Valtari</span></span>
+          <span class="credit__row"><span class="credit__key">hours</span> <span class="mono" id="heroHours">04:00 → 08:00</span></span>
+          <span class="credit__row"><span class="credit__key">from</span> <span id="heroPlace">a kitchen above a locksmith</span></span>
+        </p>
+
+        <div class="eq" id="eq" aria-hidden="true"></div>
+
+        <div class="sky__act">
+          <button class="pin" id="pin" type="button" aria-pressed="false">
+            <span class="pin__dot" aria-hidden="true"></span>
+            <span class="pin__text">Follow this station</span>
+          </button>
+          <p class="sky__hint">Drag the dial, or use the arrow keys.</p>
+        </div>
+      </div>
+
+      <div class="sky__dial">
+        <div class="dial" id="dial" role="slider" tabindex="0"
+             aria-label="Tune dial — rotate to change station"
+             aria-valuemin="0" aria-valuemax="700" aria-valuenow="0"
+             aria-valuetext="Aerie Glass, 88.1 megahertz">
+          <svg class="dial__face" viewBox="0 0 320 320" aria-hidden="true" focusable="false">
+            <circle class="dial__ring" cx="160" cy="160" r="152"/>
+            <circle class="dial__ring dial__ring--inner" cx="160" cy="160" r="108"/>
+            <g class="dial__ticks" id="ticks"></g>
+          </svg>
+
+          <!-- Two VU meters under the dial glass. The needles are the one part
+               of this page that behaves like the thing it depicts: they swing
+               with the programme, they overshoot and settle, and the peak
+               marker holds and then decays. See vuNeedle() in world.js. -->
+          <svg class="vu" viewBox="0 0 132 46" aria-hidden="true" focusable="false">
+            <defs>
+              <linearGradient id="vu-face" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="var(--pale)" stop-opacity=".17"/>
+                <stop offset="1" stop-color="var(--pale)" stop-opacity=".04"/>
+              </linearGradient>
+            </defs>
+            <g class="vu__meter">
+              <path class="vu__arc" d="M14,40 A52,52 0 0,1 118,40"/>
+              <path class="vu__arc vu__arc--red" d="M96.6,26.6 A52,52 0 0,1 118,40"/>
+              <g class="vu__ticks" id="vuTicksA"></g>
+              <line class="vu__needle" data-vu="a" x1="66" y1="40" x2="66" y2="6"/>
+              <circle class="vu__hub" cx="66" cy="40" r="3.2"/>
+              <line class="vu__peak" data-peak="a" x1="66" y1="40" x2="66" y2="8"/>
+            </g>
+            <g class="vu__meter vu__meter--b">
+              <path class="vu__arc" d="M14,40 A52,52 0 0,1 118,40"/>
+              <path class="vu__arc vu__arc--red" d="M96.6,26.6 A52,52 0 0,1 118,40"/>
+              <g class="vu__ticks" id="vuTicksB"></g>
+              <line class="vu__needle" data-vu="b" x1="66" y1="40" x2="66" y2="6"/>
+              <circle class="vu__hub" cx="66" cy="40" r="3.2"/>
+              <line class="vu__peak" data-peak="b" x1="66" y1="40" x2="66" y2="8"/>
+            </g>
+          </svg>
+          <div class="dial__rotor" id="rotor" aria-hidden="true">
+            <span class="dial__needle"></span>
+          </div>
+          <p class="dial__hub">
+            <span class="dial__freq mono" id="dialFreq">88.1</span>
+            <span class="dial__unit">MHz</span>
+          </p>
+        </div>
+
+        <ul class="legend" id="legend" aria-label="Stations"></ul>
+
+        <p class="signal">
+          <span class="signal__label">signal</span>
+          <span class="signal__bars" id="signalBars" aria-hidden="true">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+          </span>
+          <span class="signal__state mono" id="signalState">strong</span>
+        </p>
+      </div>
+    </div>
+
+    <div class="wave wave--sky" data-wave="0" aria-hidden="true">
+      <svg viewBox="0 0 1440 64" preserveAspectRatio="none" focusable="false"><path class="wave__line" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+    </div>
+  </section>
+
+  <section class="board" id="tracklist">
+    <div class="board__in">
+      <div class="board__head">
+        <p class="kicker">tracklist</p>
+        <h2 class="board__hour" id="boardHour">04:00 — 08:00</h2>
+        <p class="board__note" id="boardNote">written by hand, still being argued about</p>
+      </div>
+      <ol class="tl" id="tl"></ol>
+      <p class="tl__foot">
+        <span class="mono">Aerie Radio is a fiction.</span>
+        <span>The records, the studios and the four people are invented; the habit of listening at 4am is not.</span>
+      </p>
+    </div>
+  </section>
+
+  <section class="recs" id="records">
+    <div class="recs__in">
+      <div class="recs__head">
+        <p class="kicker">records in rotation</p>
+        <h2>Eight sleeves, all of them round</h2>
+        <p class="lede">
+          What is in the crate this week. The cards sit at different depths, the way things do
+          when you have carried them a long way from a shop that no longer exists.
+        </p>
+      </div>
+      <ul class="recs__list">
+        <li class="rec" style="--depth:.14; --h1:196; --h2:250;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Glasshouse Arc</p>
+          <p class="rec__artist">Ines Valtari Trio</p>
+          <p class="rec__meta mono">Ferric Tapes · 1974</p>
+        </li>
+        <li class="rec" style="--depth:.36; --h1:172; --h2:206;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Low Tide Transmissions</p>
+          <p class="rec__artist">Harbour Signal</p>
+          <p class="rec__meta mono">Meridian Drift · 1981</p>
+        </li>
+        <li class="rec" style="--depth:.58; --h1:22; --h2:44;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Warm Interior</p>
+          <p class="rec__artist">Marta Vesely</p>
+          <p class="rec__meta mono">Peach Hour · 1969</p>
+        </li>
+        <li class="rec" style="--depth:.80; --h1:272; --h2:300;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Owl Language</p>
+          <p class="rec__artist">Nightjar Collective</p>
+          <p class="rec__meta mono">Field &amp; Fog · 1993</p>
+        </li>
+        <li class="rec" style="--depth:1; --h1:208; --h2:186;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Modular Rain</p>
+          <p class="rec__artist">Static / 9</p>
+          <p class="rec__meta mono">Cold Frame · 2018</p>
+        </li>
+        <li class="rec" style="--depth:.42; --h1:38; --h2:16;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Cassette Sunday</p>
+          <p class="rec__artist">Delphine Arraiz</p>
+          <p class="rec__meta mono">Half Track · 1977</p>
+        </li>
+        <li class="rec" style="--depth:.68; --h1:246; --h2:196;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Periwinkle Sleep</p>
+          <p class="rec__artist">Eriko Lund</p>
+          <p class="rec__meta mono">Blue Hour Tapes · 1985</p>
+        </li>
+        <li class="rec" style="--depth:.24; --h1:334; --h2:300;">
+          <span class="rec__disc" aria-hidden="true"><span class="rec__grooves"></span><span class="rec__label"><i></i></span></span>
+          <p class="rec__title">Mezzanine Tapes</p>
+          <p class="rec__artist">Hal Brenner</p>
+          <p class="rec__meta mono">Long Playing · 1966</p>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="wave wave--mid" data-wave="1" aria-hidden="true">
+    <svg viewBox="0 0 1440 64" preserveAspectRatio="none" focusable="false"><path class="wave__line" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round"/></svg>
+  </div>
+
+  <section class="seek" id="seek">
+    <div class="seek__in">
+      <div class="seek__head">
+        <p class="kicker">signal seek</p>
+        <h2>Scrub the band</h2>
+        <p class="lede">
+          Aerie transmits eight stations down a single cable, from a periwinkle cold to an amber warm.
+          Run your pointer along the strip and the receiver hunts between them.
+        </p>
+      </div>
+
+      <div class="band" id="band">
+        <span class="band__noise" aria-hidden="true"></span>
+        <ul class="band__track" id="bandTrack" role="group" aria-label="Stations — click to tune, or drag to scrub"></ul>
+        <span class="band__cursor" id="bandCursor" aria-hidden="true"></span>
+      </div>
+
+      <p class="readout">
+        <span class="readout__cs" id="readCs">Aerie Glass</span>
+        <span class="readout__freq mono" id="readFreq">88.1</span>
+        <span class="readout__sep" aria-hidden="true"></span>
+        <span class="readout__desc" id="readDesc">glass harmonica &amp; ice electronics</span>
+      </p>
+
+      <p class="seek__note mono">no adverts · no autoplay · the archive is 41 terabytes of other people's childhoods</p>
+    </div>
+  </section>
+
+  <section class="crew" id="crew">
+    <div class="crew__in">
+      <div class="crew__head">
+        <p class="kicker">residents</p>
+        <h2>Four people, one cable, one very old socket</h2>
+      </div>
+      <ol class="crew__list">
+        <li>
+          <span class="crew__n mono">01</span>
+          <span class="crew__name">Ilse Vantorre</span>
+          <span class="crew__show mono">The Long Wave · 02:00</span>
+          <span class="crew__note">plays records found in stairwells, refuses to say where they came from</span>
+        </li>
+        <li>
+          <span class="crew__n mono">02</span>
+          <span class="crew__name">Tobias Renn</span>
+          <span class="crew__show mono">Modular Rain · 21:00</span>
+          <span class="crew__note">builds the whole night out of one broken delay pedal and a kettle</span>
+        </li>
+        <li>
+          <span class="crew__n mono">03</span>
+          <span class="crew__name">Priya Sandhu</span>
+          <span class="crew__show mono">Mezzanine · 23:30</span>
+          <span class="crew__note">left-field pop with the commentary left in on purpose</span>
+        </li>
+        <li>
+          <span class="crew__n mono">04</span>
+          <span class="crew__name">Aurelio Mbeki</span>
+          <span class="crew__show mono">The Long Wave · 05:00</span>
+          <span class="crew__note">signs off every broadcast by reading the weather off the roof</span>
+        </li>
+        <li>
+          <span class="crew__n mono">05</span>
+          <span class="crew__name">Halla Brekke</span>
+          <span class="crew__show mono">Guests · Fridays</span>
+          <span class="crew__note">brings a turntable, a bowl of plums, and nothing else</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+</main>
+
+<footer class="tail">
+  <div class="tail__in">
+    <p class="tail__word">Aerie<span>Radio</span></p>
+    <div class="tail__cols">
+      <div>
+        <h3>Transmissions</h3>
+        <p>Continuous, 24 hours, from a rented room above a locksmith. <span class="mono">88.1</span> to <span class="mono">104.2</span>.</p>
+      </div>
+      <div>
+        <h3>Host with us</h3>
+        <p>Send one hour of music and a paragraph explaining why. No CV, no genre bracket.</p>
+      </div>
+      <div>
+        <h3>Fictional</h3>
+        <p>Aerie Radio is invented for a design portfolio. No listener exists, and the <span class="mono">F8D98B</span> is not a real number.</p>
+      </div>
+    </div>
+    <p class="tail__live">
+      <span class="tail__pip" aria-hidden="true"></span>
+      you are listening to <span id="footCs">Aerie Glass</span> at <span class="mono" id="footFreq">88.1</span>
+    </p>
+  </div>
+</footer>
+
+<!-- Film grain over the whole page. One fixed overlay at 28% in overlay blend
+     is the single biggest difference between "CSS gradient" and "printed".
+     It is scoped to the document, not to one section, so the hero, the
+     tracklist and the records all sit on the same surface. -->
+<div class="grain" aria-hidden="true">
+  <svg class="grain__svg" focusable="false">
+    <filter id="aerie-grain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="4" stitchTiles="stitch" seed="3"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <filter id="aerie-fibre">
+      <feTurbulence type="fractalNoise" baseFrequency="0.012 0.9" numOctaves="3" stitchTiles="stitch" seed="17"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect class="grain__speckle" width="100%" height="100%" filter="url(#aerie-grain)"/>
+    <rect class="grain__fibre" width="100%" height="100%" filter="url(#aerie-fibre)"/>
+  </svg>
+</div>
+
+<script type="module" src="world.js"></script>
+</body>
+</html>
