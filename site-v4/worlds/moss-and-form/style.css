@@ -729,7 +729,7 @@ body {
 }
 .work:nth-child(even) .work__fig { order: -1; }
 .work__txt > .lab { color: var(--clay); margin: 0 0 1.3em; }
-.work__txt h3 { margin-bottom: .35em; }
+.work__txt h2 { margin-bottom: .35em; }
 .work__txt .cap { margin-top: 1.1em; }
 .work__mat {
   margin: 0; font-size: 10.5px; font-weight: 600; letter-spacing: .18em;
