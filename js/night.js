@@ -1,20 +1,21 @@
 // The local train between the projects.
+import { clock, play } from './clock.js'
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const get = (id) => document.querySelector(id)
 const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647
 
 function pen(canvas, px) {
   const g = canvas.getContext('2d')
-  const fit = () => { canvas.width = Math.ceil(canvas.clientWidth / px); canvas.height = Math.ceil(canvas.clientHeight / px) }
+  const fit = () => { const w = Math.ceil(canvas.clientWidth / px), h = Math.ceil(canvas.clientHeight / px); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h } else g.clearRect(0, 0, w, h) }
   fit()
   return { g, fit, r: (x, y, w, h, c) => { g.fillStyle = c; g.fillRect(x | 0, y | 0, w, h) } }
 }
 
 function whileSeen(canvas, draw, ms) {
-  let t = 0, id = 0, seen = false
-  const run = () => { clearInterval(id); if (seen && !still.matches) id = setInterval(() => draw(++t), ms) }
+  let t = 0, seen = false
+  const job = clock((gone) => draw(t += gone / ms)), run = () => play(job, seen && !still.matches)
   draw(0)
-  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }).observe(canvas)
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; run() }, { rootMargin: '-1px' }).observe(canvas)
   still.addEventListener('change', run)
   addEventListener('resize', () => draw(t))
 }

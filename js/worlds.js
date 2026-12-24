@@ -2,6 +2,8 @@
 // own colour (see css), so whatever moves goes underneath the words.
 import { luffy, ship, fist, meat, barrel, bubble } from './luffy.js'
 import { hollow, fire, ninenine, shout } from './fans.js'
+import { found, note } from './secrets.js'
+import { clock, play } from './clock.js'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647
@@ -15,7 +17,7 @@ function disc(r, x, y, n, c) {
 /* ── janem: a koi pond ── */
 const KOI = [['#f4f0e6', '#ff6a3d'], ['#ffb347', '#ffdf9e'], ['#f4f0e6', '#e23d2e'], ['#ff8a4c', '#f4f0e6'], ['#e9e4d8', '#33302e'], ['#ffc53a', '#ff8a4c']]
 function pond(s) {
-  const { r, W, H, t } = s
+  const { r, W, H, t, dt } = s
   if (!s.fish) {
     const q = seeded(12), n = Math.max(4, Math.min(10, W * H / 11000 | 0))
     s.fish = Array.from({ length: n }, (_, i) => {
@@ -30,23 +32,27 @@ function pond(s) {
     const y0 = (k + .5) * H / 16
     for (let x = 0; x < W; x += 3) if (Math.sin(x * .05 + k * 2.1) > -.2) r(x, y0 + Math.sin(x * .06 + k * 1.7 + t * .025) * 6 + Math.sin(x * .021 - k) * 7, 3, 1, '#143532')
   }
-  if (t % 34 === 0) s.rings.push({ x: Math.random() * W, y: Math.random() * H, n: 0 })
-  s.rings = s.rings.filter((o) => (o.n += .5) < 16)
+  if (s.every(34)) s.rings.push({ x: Math.random() * W, y: Math.random() * H, n: 0 })
+  s.rings = s.rings.filter((o) => (o.n += .5 * dt) < 16)
   for (const o of s.rings) for (let a = 0; a < TAU; a += .16) r(o.x + Math.cos(a) * o.n, o.y + Math.sin(a) * o.n * .7, 1, 1, '#2f6a60')
   for (const f of s.fish) {
-    if (t) {
-      if (Math.random() < .03) f.turn = (Math.random() - .5) * .07
-      f.a += f.turn + Math.sin(t * .22) * .03; f.x += Math.cos(f.a) * f.v; f.y += Math.sin(f.a) * f.v * .8
+    if (dt) {
+      if (Math.random() < .03 * dt) f.turn = (Math.random() - .5) * .07
+      f.a += (f.turn + Math.sin(t * .22) * .03) * dt; f.x += Math.cos(f.a) * f.v * dt; f.y += Math.sin(f.a) * f.v * .8 * dt
       let best = null; for (const o of s.food ?? []) { const d = Math.hypot(o.x - f.x, o.y - f.y); if (d < 80 && (!best || d < best.d)) best = { o, d } }
-      if (best) { let d = Math.atan2(best.o.y - f.y, best.o.x - f.x) - f.a; d = Math.atan2(Math.sin(d), Math.cos(d)); f.a += Math.max(-.22, Math.min(.22, d)); f.x += Math.cos(f.a) * .5; f.y += Math.sin(f.a) * .5; if (best.d < 4) s.food.splice(s.food.indexOf(best.o), 1) }
-      else if (f.low) { const want = f.y < H - 74 ? 1 : f.y > H - 10 ? -1 : 0; if (want) f.a += want * (Math.cos(f.a) > 0 ? .07 : -.07) }
+      if (best) { let d = Math.atan2(best.o.y - f.y, best.o.x - f.x) - f.a; d = Math.atan2(Math.sin(d), Math.cos(d)); f.a += Math.max(-.22 * dt, Math.min(.22 * dt, d)); f.x += Math.cos(f.a) * .5 * dt; f.y += Math.sin(f.a) * .5 * dt; if (best.d < 4) s.food.splice(s.food.indexOf(best.o), 1) }
+      else if (f.low) { const want = f.y < H - 74 ? 1 : f.y > H - 10 ? -1 : 0; if (want) f.a += want * (Math.cos(f.a) > 0 ? .07 : -.07) * dt }
       const m = 26; let jump = false
       if (f.x < -m) { f.x = W + m; jump = true } if (f.x > W + m) { f.x = -m; jump = true }
       if (f.y < -m) { f.y = H + m; jump = true } if (f.y > H + m) { f.y = -m; jump = true }
       if (jump) f.trail = f.trail.map((_, k) => [f.x - Math.cos(f.a) * k * f.v, f.y - Math.sin(f.a) * k * f.v])
-      f.trail.unshift([f.x, f.y]); f.trail.pop()
+      f.age = (f.age ?? 0) + dt; if (f.age >= 1) { f.age -= 1; f.trail.unshift([f.x, f.y]); f.trail.pop() }
     }
-    const gap = 2.1 * f.size / f.v, at = (i) => f.trail[Math.min(59, i * gap | 0)]
+    const gap = 2.1 * f.size / f.v, at = (i) => { // where it was a moment ago, in between the remembered spots
+      const q = i * gap, age = f.age ?? 0, k = q - age
+      const [a, b, u] = k < 0 ? [[f.x, f.y], f.trail[0], q / age] : [f.trail[Math.min(59, k | 0)], f.trail[Math.min(59, (k | 0) + 1)], k % 1]
+      return [a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u]
+    }
     const shape = [1.6, 2.6, 3.3, 3.6, 3.5, 3.1, 2.6, 2, 1.4, 1, .7]
     shape.forEach((n, i) => { const [x, y] = at(i); disc(r, x + 3, y + 4, n * f.size | 0, '#071816') })
     const [fx, fy] = at(3), wag = Math.sin(t * .5 + f.x) * 1.5
@@ -64,14 +70,38 @@ function pond(s) {
   }
 }
 
+// the old story: a koi that keeps going long enough becomes a dragon
+function dragon(s) {
+  if (s.rise === undefined) return
+  const { r, W, H, t } = s, go = (t - s.rise) * 2.6, long = 46, at = (d) => [d - 10, H - 46 + Math.sin(d * .055) * 17 + Math.sin(d * .021) * 6]
+  if (go > W + long * 3 + 30) { s.rise = undefined; return }
+  for (let i = long; i >= 0; i--) { const [x, y] = at(go - i * 3); disc(r, x + 3, y + 5, i < 4 ? 5 : Math.max(1, 6 - i * .12) | 0, '#071816') }
+  for (let i = long; i >= 0; i--) {
+    const [x, y] = at(go - i * 3), n = Math.max(1, 6 - i * .12) | 0
+    if (i % 3 === 0 && i > 2) { r(x - 1, y - n - 3, 2, 4, '#e23d2e'); r(x - 2, y - n - 4, 2, 2, '#ff8a4c') }
+    if (i === 10 || i === 28) for (const q of [-3, 3]) { r(x + q, y + n, 2, 5, '#d98a1f'); r(x + q - 1, y + n + 5, 4, 1, '#fff6d8') }
+    disc(r, x, y, n, i % 2 ? '#ffc53a' : '#f5a623'); r(x - 1, y + n - 2, 3, 2, '#fff0b8')
+  }
+  const [x, y] = at(go)
+  disc(r, x + 2, y, 7, '#ffc53a'); r(x + 6, y - 2, 9, 6, '#ffc53a'); r(x + 6, y + 2, 9, 1, '#a35a20'); r(x + 13, y - 3, 2, 2, '#f5a623')
+  r(x + 4, y - 4, 4, 3, '#ffffff'); r(x + 6, y - 4, 2, 3, '#17131c')
+  for (let k = 0; k < 8; k++) { r(x - 1 - k, y - 7 - k * .8, 2, 2, '#fff6d8'); r(x + 14 - k * 1.6, y + 4 + Math.sin(k * .8 + t * .4) * 2 + k * .5, 2, 1, '#e23d2e') }
+  for (let k = 0; k < 5; k++) r(x - 6 - k * 2, y - 2 + k + Math.sin(t * .5 + k) * 1.5, 4, 2, '#e23d2e')
+}
+
 /* ── orry: underground ── */
 const MOLE = ['....YYYYY.....', '...YYYWYYY....', '..YYYYYYYYY...', '..GGGGGGGGG...', '.GGGKGGGGGGPP.', 'GGGGGGGGGGGPP.', 'GGGGGGGGGGG...', '.PP.GGG.PP....']
 const MC = { Y: '#ffd23f', W: '#fffbe0', G: '#6e6f7c', K: '#0c0b18', P: '#ff9f93' }
 const GEM = ['#59e0c8', '#ff6f91', '#ffd23f', '#9d8cff']
 function mine(s) {
   const { r, W, H, t } = s, q = seeded(31), row = H - 22
-  for (let k = 0; k < 6; k++) { const y = H - 62 + k * 12; for (let x = 0; x < W; x += 4) r(x, y + Math.sin(x * .04 + k * 2) * 3, 4, 13, k % 2 ? '#4a2c1c' : '#54331f') }
-  for (let k = 0; k < W * H / 190; k++) r(q() * W, q() * H, 1 + q() * 3, 1 + q() * 2, q() < .5 ? '#2e1a11' : '#5f3b25')
+  const specks = Math.ceil(W * H / 190)
+  s.g.drawImage(once(s, (r) => {
+    const q = seeded(31)
+    for (let k = 0; k < 6; k++) { const y = H - 62 + k * 12; for (let x = 0; x < W; x += 4) r(x, y + Math.sin(x * .04 + k * 2) * 3, 4, 13, k % 2 ? '#4a2c1c' : '#54331f') }
+    for (let k = 0; k < specks; k++) r(q() * W, q() * H, 1 + q() * 3, 1 + q() * 2, q() < .5 ? '#2e1a11' : '#5f3b25')
+  }), 0, 0)
+  for (let k = 0; k < specks * 5; k++) q()
   const mx = still.matches ? W * .6 : (t * .5 + W * .3) % (W + 90) - 30
   for (let x = 0; x < mx; x += 3) { const w = Math.sin(x * .3) * 1.5 + Math.sin(x * .11) * 1.5; r(x, row - 6 + w, 3, 15 - w, '#1a0e09') }
   for (let x = 6; x < W; x += 17 + q() * 22) {
@@ -83,6 +113,8 @@ function mine(s) {
   for (let k = 0; k < 26; k++) { s.g.globalAlpha = .3 * (1 - k / 26); r(mx + 13 + k, row - 4 - k * .28, 1, 8 + k * .56, '#ffe9a0') } s.g.globalAlpha = 1
   const hop = t >> 2 & 1
   MOLE.forEach((line, y) => [...line].forEach((c, x) => c !== '.' && r(mx + x, row - 3 + y - hop, 1, 1, MC[c])))
+  s.mole = { x: mx + 7, y: row }
+  if (s.cross > t) bubble(s.g, r, W, 'hey! my stash!', mx - 6, row - 26)
   for (let k = 0; k < 4; k++) r(mx + 13 + (t * 3 + k * 7) % 9, row + 3 - (t * 2 + k * 5) % 8, 1, 1, '#a8744d')
 }
 
@@ -91,7 +123,7 @@ const CAR = ['.....WWWWWWWW.....', '....WggWgggWWW....', '...WgggWggggWWWW..', '
 const PAINT = { W: '#fffaf0', g: '#3b6b8a', k: '#1c1209', r: '#d8301f', L: '#fff7a8', o: '#8f8f8f' }
 function road(s) {
   const { r, W, H } = s
-  s.gust = Math.max(0, (s.gust ?? 0) - 1); const t = s.spin = (s.spin ?? 0) + 1 + s.gust / 9
+  s.gust = Math.max(0, (s.gust ?? 0) - s.dt); const t = s.spin = (s.spin ?? 0) + (1 + s.gust / 9) * s.dt
   for (const [c, a, f, y] of [['#e2892f', 15, .017, 58], ['#c46a2b', 12, .031, 42], ['#8a4326', 8, .05, 29]])
     for (let x = 0; x < W; x += 2) { const h = y + Math.sin(x * f + y) * a * .6 + Math.sin(x * f * 2.3) * a * .3; r(x, H - h, 2, h, c) }
   for (let k = 0; k < Math.max(3, W / 60); k++) { // wind, seeing as it's electric
@@ -104,21 +136,25 @@ function road(s) {
   r(c, H - 40, 10, 18, '#fff3da'); r(c + 1, H - 39, 8, 11, '#1f8a5b')
   for (const [a, b, w] of [[5, 38, 1], [4, 37, 1], [3, 36, 1], [3, 35, 4], [5, 34, 1], [4, 33, 1], [3, 32, 1]]) r(c + a, H - b, w + 1, 1, '#ffe24a')
   const x = s.p * (W - 22) + 2, bump = t >> 1 & 1 && s.moving
-  CAR.forEach((line, y) => [...line].forEach((k, i) => k !== '.' && r(x + i, H - 19 + y - (bump && y < 6 ? 1 : 0), 1, 1, PAINT[k])))
+  s.car = x + 9
+  const u = s.hop > s.t ? 1 - (s.hop - s.t) / 24 : 0, high = Math.sin(u * Math.PI) * 27
+  if (u) { for (let k = 0; k < 9; k++) r(x - 3 - k * 2, H - 15 - high + Math.sin(k * 2 + t) * 2, 3, 2, ['#ffffff', '#ffe24a', '#ff7a2f'][k / 3 | 0]); bubble(s.g, r, W, 'beep beep!', x - 12, H - 37 - high) }
+  CAR.forEach((line, y) => [...line].forEach((k, i) => k !== '.' && r(x + i, H - 19 - high + y - (bump && y < 6 ? 1 : 0), 1, 1, PAINT[k])))
 }
 
 /* ── ting: rings and levels ── */
 function sound(s) {
-  const { r, W, H, t } = s
-  s.rings ??= []
-  if (t % 26 === 0) s.rings.push({ n: 0, c: '#4c3da8' })
-  s.rings = s.rings.filter((o) => (o.n += o.loud ? 3.4 : 1.3) < Math.max(W, H))
+  const { r, W, H, t, dt } = s
+  s.rings ??= [{ n: 0, c: '#4c3da8' }]
+  if (s.every(26)) s.rings.push({ n: 0, c: '#4c3da8' })
+  s.rings = s.rings.filter((o) => (o.n += (o.loud ? 3.4 : 1.3) * dt) < Math.max(W, H))
   const cx = s.ox ?? W * .8, cy = s.oy ?? H * .4
   for (const o of s.rings) { const d = Math.max(.012, 1.6 / (o.n + 1)); for (let a = 0; a < TAU; a += d) { const x = cx + Math.cos(a) * o.n, y = cy + Math.sin(a) * o.n; if (x > 0 && y > 0 && x < W && y < H) r(x, y, o.loud ? 2 : 1, o.loud ? 2 : 1, o.c) } }
-  s.kick = (s.kick ?? 0) * .9
+  s.kick = (s.kick ?? 0) * .9 ** dt
   for (let x = 1, k = 0; x < W; x += 6, k++) {
     const n = (Math.sin(k * .55 + t * .13) + Math.sin(k * .23 - t * .09) + 2) / 4 * (7 + s.kick) + 1
-    for (let j = 0; j < n; j++) r(x, H - 4 - j * 4, 4, 2, x / W < .35 ? '#8fe0ff' : x / W < .7 ? '#8fb0ff' : '#c49bff')
+    const hit = s.keys?.find((o) => Math.abs(o.x - x - 2) < 12), up = hit ? Math.max(0, 10 - (t - hit.t)) * (1 - Math.abs(hit.x - x - 2) / 14) : 0
+    for (let j = 0; j < n + up; j++) r(x, H - 4 - j * 4, 4, 2, up > 1 ? '#ffffff' : x / W < .35 ? '#8fe0ff' : x / W < .7 ? '#8fb0ff' : '#c49bff')
   }
 }
 
@@ -141,6 +177,11 @@ function garden(s) {
       disc(r, hx, y, z / 2 | 0, b[1])
     } else if (grown > .1) r(hx, H - 2 - top, 2, 2, b[0])
   }
+  for (const f of s.mine ?? []) { // the ones you planted
+    const top = f.h * (still.matches ? 1 : Math.min(1, (t - f.t) / 14)), sway = Math.sin(t * .05 + f.x) * 1.6
+    for (let y = 0; y < top; y++) { r(f.x + sway * y / f.h, H - 1 - y, 2, 1, '#2f8f5b'); if (y % 10 === 6) r(f.x + (y % 20 === 6 ? 2 : -4), H - 2 - y, 4, 2, '#4fb36f') }
+    if (top > f.h * .8) { const x = f.x + sway, y = H - 1 - top; for (let k = 0; k < 6; k++) disc(r, x + Math.cos(k / 6 * TAU) * 4, y + Math.sin(k / 6 * TAU) * 4, 2, f.c[0]); disc(r, x, y, 2, f.c[1]) }
+  }
   for (let k = 0; k < 4; k++) {
     const x = W * (k + .5) / 4 + Math.sin(t * .021 + k * 2) * W * .11, y = H - 52 + Math.sin(t * .05 + k) * 9, w = t >> 1 & 1 ? 4 : 2, c = BLOOM[k][0]
     r(x - w, y - 2, w, 3, c); r(x + 1, y - 2, w, 3, c); r(x - w, y + 1, Math.max(1, w - 1), 2, c); r(x + 1, y + 1, Math.max(1, w - 1), 2, c); r(x, y - 2, 1, 5, '#1f2a52')
@@ -155,6 +196,15 @@ function clouds(s) {
     for (const [dx, dy, m] of [[0, 0, n], [n, 2, n * .8], [-n, 2, n * .7], [n * 1.9, 4, n * .5], [-n * 1.7, 4, n * .45]]) disc(r, x + dx, y + dy + 2, m | 0, '#f59db4')
     for (const [dx, dy, m] of [[0, 0, n], [n, 2, n * .8], [-n, 2, n * .7], [n * 1.9, 4, n * .5], [-n * 1.7, 4, n * .45]]) disc(r, x + dx, y + dy, m | 0, '#fff4f2')
   }
+}
+
+function burstShip(s) { // coup de burst
+  if (s.launch === undefined) return
+  const { r, W, H, t } = s, n = t - s.launch, x = n * 3.4 - 130, y = H - 4 - Math.sin(Math.min(1, Math.max(0, (x + 130) / (W + 130))) * Math.PI) * 14
+  if (x > W + 60) { s.launch = undefined; return }
+  for (let k = 0; k < 12; k++) disc(r, x - 4 - k * 7, y - 8 + Math.sin(k * 1.7 + t * .6) * 5, 8 - k * .5 | 0, k % 3 ? '#ffffff' : '#fff4f2')
+  const p = ship(r, x, y, t); luffy(r, p.x, p.y, null, [p.x + 20, p.y + 5])
+  if (n > 14) bubble(s.g, r, W, 'coup de burst!', p.x - 40, p.y - 17)
 }
 
 /* ── me: the grand line. he punches wherever you click ── */
@@ -198,15 +248,24 @@ function grandline(s) {
   const p = s.punch
   let hand = null
   if (p) {
-    const n = p.n++, reach = n < 4 ? n / 4 : n < 6 ? 1 : Math.max(0, 1 - (n - 6) / 5)
+    const n = p.n, reach = n < 4 ? n / 4 : n < 6 ? 1 : Math.max(0, 1 - (n - 6) / 5)
     hand = [s.luffy.x + (p.x - s.luffy.x) * reach, s.luffy.y + (p.y - s.luffy.y) * reach]
-    if (n === 4) {
+    p.n += s.dt
+    if (n >= 4 && !p.landed) {
+      p.landed = true
       for (const o of s.loot) if (Math.hypot(o.sx - p.x, o.sy - p.y) < 13) { o.gone = t + 50; p.got = o.k }
       if (wide && rise > 12 && Math.hypot(kx - p.x, sea + 8 - rise - p.y) < 22) { s.dive = t + 110; p.got = 'king' }
-      if (p.got) { s.hits = (s.hits ?? 0) + 1; s.say = { t: p.got === 'meat' ? 'MEAT!!' : p.got === 'king' ? 'dinner!' : 'shishishi', until: t + 26 } }
+      if (p.got) { s.hits = (s.hits ?? 0) + 1; if (s.hits % 3 === 0) { found('grandline'); s.chest = t } s.say = s.hits % 3 === 0 ? { t: 'the one piece is real!', until: t + 50 } : { t: p.got === 'meat' ? 'MEAT!!' : p.got === 'king' ? 'dinner!' : 'shishishi', until: t + 26 } }
     }
     if (n >= 4 && n < 8) for (let k = 0; k < 10; k++) { const a = k / 10 * TAU, d = 5 + (n - 4) * 3; r(p.x + Math.cos(a) * d, p.y + Math.sin(a) * d, 3, 2, k % 2 ? '#ffffff' : '#f7d352') }
     if (n > 11) s.punch = null
+  }
+  if (s.chest !== undefined && t - s.chest < 62) { // up it comes
+    const n = t - s.chest, cx = sx + 58, cy = H - 34 - Math.min(1, n / 14) * 26
+    for (let k = 0; k < 12; k++) { const a = k / 12 * TAU + t * .05; for (let d = 16; d < 30; d += 3) r(cx + Math.cos(a) * d, cy + Math.sin(a) * d, 2, 2, k % 2 ? '#fff6c2' : '#ffd23f') }
+    r(cx - 13, cy - 2, 26, 13, '#7a4320'); r(cx - 13, cy - 13, 26, 7, '#96572b'); r(cx - 11, cy - 6, 22, 5, '#ffd23f')
+    for (let k = 0; k < 7; k++) r(cx - 9 + k * 3, cy - 8 + (k * 5 + (t >> 1)) % 3, 2, 2, k % 2 ? '#fff6c2' : '#ffb52e')
+    for (const q of [-13, 10]) { r(cx + q, cy - 13, 3, 7, '#f4c550'); r(cx + q, cy - 2, 3, 13, '#f4c550') } r(cx - 2, cy - 1, 5, 5, '#f4c550'); r(cx, cy + 1, 1, 2, '#17131c')
   }
   const wave = !hand && t % 90 < 24 ? [spot.x + 20 + (t >> 1 & 1) * 2, spot.y + 5] : null
   luffy(r, spot.x, spot.y, null, hand ?? wave)
@@ -218,17 +277,39 @@ function grandline(s) {
 const TAP = {
   hollow: fire,
   ninenine: shout,
-  pond: (s, x, y) => { for (let k = 0; k < 5; k++) (s.food ??= []).push({ x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 10 }); s.rings?.push({ x, y, n: 0 }) },
-  mine: (s, x, y) => burst(s, x, y, GEM),
-  road: (s) => { s.gust = 60 },
-  sound: (s, x, y) => { s.ox = x; s.oy = y; s.rings.push({ n: 0, c: '#ffffff', loud: true }); s.kick = 12 },
-  garden: (s, x, y) => burst(s, x, y, BLOOM.map((b) => b[0])),
-  clouds: (s, x, y) => burst(s, x, y, ['#ffffff', '#fff4f2', '#f59db4']),
-  grandline: (s, x, y) => { if (s.punch) return; s.punch = { x, y, n: 0 }; s.say = { t: SHOUTS[(s.shout = (s.shout ?? -1) + 1) % SHOUTS.length], until: s.t + 14 } },
+  pond: (s, x, y) => { s.fed = (s.fed ?? 0) + 1; if (s.fed % 8 === 0) { found('pond'); if (!still.matches) s.rise ??= s.t } for (let k = 0; k < 5; k++) (s.food ??= []).push({ x: x + (Math.random() - .5) * 14, y: y + (Math.random() - .5) * 10 }); s.rings?.push({ x, y, n: 0 }) },
+  mine: (s, x, y) => { if (s.mole && Math.abs(x - s.mole.x) < 15 && Math.abs(y - s.mole.y) < 15) { found('mine'); s.cross = s.t + 30; for (let k = 0; k < 4; k++) burst(s, s.mole.x, s.mole.y - 4, GEM) } else burst(s, x, y, GEM) },
+  road: (s, x, y) => { if (Math.abs(x - s.car) < 17 && y > s.H - 36) { found('road'); if (!still.matches && !(s.hop > s.t)) s.hop = s.t + 24 } else s.gust = 60 },
+  sound: (s, x, y) => {
+    if (y > s.H - 60) { // low on the left, high on the right, and no wrong notes
+      const n = Math.max(0, Math.min(14, x / s.W * 15 | 0)); note(261.63 * 2 ** ([0, 2, 4, 7, 9][n % 5] / 12 + (n / 5 | 0)), .14, 1.1)
+      s.keys = [{ x, t: s.t }, ...(s.keys ?? [])].slice(0, 6); if ((s.played = (s.played ?? 0) + 1) === 8) found('sound')
+      return
+    }
+    s.ox = x; s.oy = y; s.rings.push({ n: 0, c: '#ffffff', loud: true }); s.kick = 12 },
+  garden: (s, x, y) => { s.mine = [...(s.mine ?? []), { x, h: Math.max(14, Math.min(66, s.H - y)), t: s.t, c: BLOOM[(s.mine?.length ?? 0) % 5] }].slice(-40); s.sown = (s.sown ?? 0) + 1; if (s.sown === 5) found('garden') },
+  clouds: (s, x, y) => { s.popped = (s.popped ?? 0) + 1; if (s.popped % 3 === 0) { found('clouds'); if (!still.matches) s.launch ??= s.t } burst(s, x, y, ['#ffffff', '#fff4f2', '#f59db4']) },
+  grandline: (s, x, y) => {
+    if (still.matches) { // nothing moves, so the punch just lands
+      const o = s.loot.find((o) => !(o.gone > s.t) && Math.hypot(o.sx - x, o.sy - y) < 13)
+      if (o) { o.gone = s.t + 50; if ((s.hits = (s.hits ?? 0) + 1) === 3) found('grandline') }
+      return
+    }
+    if (s.punch) return; s.punch = { x, y, n: 0 }; s.say = { t: SHOUTS[(s.shout = (s.shout ?? -1) + 1) % SHOUTS.length], until: s.t + 14 }
+  },
 }
 function burst(s, x, y, colours) { for (let k = 0; k < 22; k++) { const a = Math.random() * TAU, v = .6 + Math.random() * 2.2; (s.bits ??= []).push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 1, n: 0, c: colours[k % colours.length] }) } }
 function extras(s) {
-  s.bits = s.bits?.filter((b) => { b.x += b.vx; b.y += b.vy; b.vy += .14; s.r(b.x, b.y, 2, 2, b.c); return ++b.n < 26 })
+  s.bits = s.bits?.filter((b) => { b.x += b.vx * s.dt; b.y += b.vy * s.dt; b.vy += .14 * s.dt; s.r(b.x, b.y, 2, 2, b.c); return (b.n += s.dt) < 26 })
+}
+
+// for the parts of a scene that never move: painted once, then stamped
+function once(s, paint) {
+  if (s.kept?.width !== s.W || s.kept.height !== s.H) {
+    const c = s.kept = document.createElement('canvas'); c.width = s.W; c.height = s.H
+    const g = c.getContext('2d'); paint((x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x | 0, y | 0, Math.ceil(w), Math.ceil(h)) })
+  }
+  return s.kept
 }
 
 const DRAW = { pond, mine, road, sound, garden, clouds, ninenine, hollow, grandline }
@@ -240,24 +321,30 @@ export function worlds() {
     const c = document.createElement('canvas'); c.className = 'world'; c.setAttribute('aria-hidden', 'true'); el.prepend(c)
     const g = c.getContext('2d'), name = el.dataset.world
     const before = el.previousElementSibling ?? document.querySelector('.top')
-    const s = { el, g, t: 0, p: 0, r: (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x | 0, y | 0, Math.ceil(w), Math.ceil(h)) } }
+    let ink = ''
+    const s = { el, g, t: 0, dt: 0, p: 0, once: (paint) => once(s, paint), every: (n) => Math.floor(s.t / n) !== Math.floor((s.t - s.dt) / n), r: (x, y, w, h, col) => { if (col !== ink) g.fillStyle = ink = col; g.fillRect(x | 0, y | 0, Math.ceil(w), Math.ceil(h)) } }
     const fit = () => {
       const px = innerWidth < 700 ? 3 : 4, W = Math.ceil(el.clientWidth / px), H = Math.ceil(el.clientHeight / px)
       if (W === s.W && H === s.H) return
       if (W !== s.W) { s.fish = null }
-      s.W = c.width = W; s.H = c.height = H; s.px = px
+      s.W = c.width = W; s.H = c.height = H; s.px = px; ink = ''
       const above = getComputedStyle(before); s.from = above.getPropertyValue('--edge').trim() || above.backgroundColor
-    }
-    s.draw = () => {
-      g.clearRect(0, 0, s.W, s.H); DRAW[name](s); extras(s)
       // melt the last colour into this one, in pixels
-      for (let y = 0; y < 10; y++) for (let x = 0; x < s.W; x++) if (BAYER[(y & 3) * 4 + (x & 3)] / 16 > y / 10) s.r(x, y, 1, 1, s.from)
+      const seam = s.seam = document.createElement('canvas'); seam.width = W; seam.height = 10
+      const m = seam.getContext('2d'); m.fillStyle = s.from
+      for (let y = 0; y < 10; y++) for (let x = 0; x < W; x++) if (BAYER[(y & 3) * 4 + (x & 3)] / 16 > y / 10) m.fillRect(x, y, 1, 1)
     }
-    let id = 0
-    const run = () => { clearInterval(id); if (s.seen && !still.matches) id = setInterval(() => { s.t++; s.draw() }, 80) }
+    s.draw = (dt = 0) => {
+      s.dt = dt; s.t += dt
+      g.clearRect(0, 0, s.W, s.H); DRAW[name](s); if (name === 'clouds') c.style.cssText = s.launch === undefined ? '' : 'z-index: 2; pointer-events: none' // the ship goes over the top
+      if (name === 'pond') dragon(s); if (name === 'clouds') burstShip(s); extras(s)
+      g.drawImage(s.seam, 0, 0)
+    }
+    const job = clock((ms) => s.draw(ms / 80), innerWidth < 700 ? 33 : 0)
+    const run = () => { s.live = s.seen && !still.matches; play(job, s.live) }
     fit(); s.draw()
     new ResizeObserver(() => { fit(); s.draw() }).observe(el)
-    new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; run() }).observe(el)
+    new IntersectionObserver(([e]) => { s.seen = e.isIntersecting; run() }, { rootMargin: '-1px' }).observe(el)
     still.addEventListener('change', run)
     s.name = name; all.push(s)
     el.addEventListener('pointerdown', (e) => {
@@ -274,7 +361,7 @@ export function progress() {
   for (const s of all) if (s.name === 'road' || s.name === 'garden') {
     const b = s.el.getBoundingClientRect().bottom / innerHeight, p = Math.max(0, Math.min(1, (1.45 - b) / .85))
     s.moving = p !== s.p; if (p === s.p) continue
-    s.p = p; s.draw()
+    s.p = p; if (!s.live) s.draw()
     if (s.name === 'road') document.querySelector('#km').textContent = `${Math.round(p * 561)} km`
   }
 }

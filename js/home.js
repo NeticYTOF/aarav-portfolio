@@ -2,6 +2,7 @@ import { city } from './city.js'
 import { train } from './night.js'
 import { dangle } from './luffy.js'
 import { worlds, progress, ring } from './worlds.js'
+import { secrets, note } from './secrets.js'
 
 const screen = document.querySelector('#screen')
 const pause = document.querySelector('#pause')
@@ -44,6 +45,7 @@ city(document.querySelector('#dawn'), 'dawn')
 train()
 worlds()
 dangle(document.querySelector('#dangle'))
+secrets()
 
 /* ── the clock ── */
 const clock = document.querySelector('#clock')
@@ -62,17 +64,4 @@ addEventListener('resize', ask)
 scrolled()
 
 /* ── ting ── */
-let audio
-document.querySelector('#ting').addEventListener('click', (e) => {
-  ring(e.currentTarget)
-  audio ??= new AudioContext()
-  const now = audio.currentTime
-  for (const [f, v, d] of [[2093, .16, 1.6], [4190, .07, .9], [6310, .03, .5]]) {
-    const o = audio.createOscillator(), a = audio.createGain()
-    o.frequency.value = f
-    a.gain.setValueAtTime(v, now)
-    a.gain.exponentialRampToValueAtTime(.0001, now + d)
-    o.connect(a).connect(audio.destination)
-    o.start(now); o.stop(now + d)
-  }
-})
+document.querySelector('#ting').addEventListener('click', (e) => { ring(e.currentTarget); note(2093) })

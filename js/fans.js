@@ -1,5 +1,6 @@
 // Two more things he loves: gojo, and the nine-nine. Same rules as the rest, r(x, y, w, h, colour).
 import { bubble, write, wide } from './luffy.js'
+import { found } from './secrets.js'
 
 const TAU = Math.PI * 2
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5]
@@ -63,9 +64,10 @@ function orb(r, x, y, n, c, t) {
   for (let k = 0; k < 9; k++) { const a = k * TAU / 9 + t * .35, d = n * (1.25 + .25 * Math.sin(t * .8 + k * 2)); r(x + Math.cos(a) * d, y + Math.sin(a) * d, 2, 2, c[1]) }
   disc(r, x, y, n * (1 + Math.sin(t) * .05), c[0]); disc(r, x, y, n * .78, c[1]); disc(r, x, y, n * .52, c[2]); disc(r, x, y, n * .3, c[3])
 }
-function bolt(r, x, y, a, n, c) { for (let k = 0; k < n; k++) { x += Math.cos(a) * 2; y += Math.sin(a) * 2; if (k % 3 === 0) a += (Math.random() - .5) * 1.8; r(x, y, 2, 1, c) } }
+const seeded = (s) => () => (s = (s * 16807) % 2147483647) / 2147483647
+function bolt(r, x, y, a, n, c, dice) { for (let k = 0; k < n; k++) { x += Math.cos(a) * 2; y += Math.sin(a) * 2; if (k % 3 === 0) a += (dice() - .5) * 1.8; r(x, y, 2, 1, c) } }
 
-const LOOP = 190
+const LOOP = 190, VOID = 84
 function place(W, H) {
   const big = W > 220, k = !big ? .88 : W < 330 ? 1 : Math.min(1.45, H / 150)
   const gx = (big ? Math.min(W * .58, W - 106 * k) : W - 99 * k) | 0, gy = Math.ceil(H - 126 * k) + 1
@@ -73,7 +75,10 @@ function place(W, H) {
 }
 export function hollow(s) {
   const { r, g, W, H, t } = s, { big, k, gx, gy, hx, hy } = place(W, H), R = big ? 17 : 11
+  const dice = seeded((t | 0) * 7919 + 13) // lightning changes shape a dozen times a second, however fast this draws
   s.start ??= t
+  const inside = s.domain > t // infinite void
+  if (inside) s.start = t
   const n = still.matches ? 112 : (t - s.start) % LOOP
   if (s.k !== k) { s.k = k; s.art = [['#1e6bff', '#ff2f6d'], ['#f3dcff', '#f3dcff']].map((rim) => [0, 1, 2, 3, 4, 5].map((w) => portrait(k, w / 6 * TAU, ...rim))) }
   // lavender melting into magenta, drawn once
@@ -83,7 +88,15 @@ export function hollow(s) {
     for (let y = Math.max(0, H - tall); y < H; y++) for (let x = 0; x < W; x++) { const v = (y - H + tall) / (tall - 12) * 4, i = Math.min(4, (v | 0) + (v % 1 > (BAYER[(y & 3) * 4 + (x & 3)] + .5) / 16 ? 1 : 0)); p.fillStyle = mix[i]; p.fillRect(x, y, 1, 1) }
   }
   g.drawImage(s.sky, 0, 0)
-  for (let i = 0; i < W * H / 260; i++) {
+  const X = gx + 50 * k, Y = gy + 46 * k, open = inside ? Math.min((t - s.domain + VOID) * W / 9, (s.domain - t) * W / 9) : 0
+  if (inside) {
+    if (open > W * 1.4) r(0, 0, W, H, '#05030f'); else disc(r, X, Y, open, '#05030f')
+    for (let i = 0; i < W * H / 130; i++) { // everything, all at once
+      const a = i * 2.399, m = (i * 53.3 + t * (1.5 + i % 4)) % (W * 1.1); if (m > open || m < 60 * k) continue
+      for (let q = 0; q < 1 + m / 40; q++) r(X + Math.cos(a) * (m + q * 2), Y + Math.sin(a) * (m + q * 2), 1, 1, ['#ffffff', '#5fd4ff', '#c79bff', '#ff8fd8'][i % 4])
+    }
+  }
+  for (let i = 0; i < W * H / 260 && !inside; i++) {
     const a = i * 2.399, far = Math.max(W, H) * 1.1, d = ((i * 37.7 % far) - t * (.5 + i % 5 * .2) * (n > 80 && n < 122 ? 3 : 1)) % far, m = d < 0 ? d + far : d
     const len = 1 + m / 60 | 0
     if (i % 4 === 0) { // bits of files, getting pulled in
@@ -95,8 +108,10 @@ export function hollow(s) {
   }
   const lit = n > 84 && n < 160
   const mx = gx + 50 * k, my = gy + 46 * k, z = 58 * k // the moon, right behind his head
+  if (inside) { disc(r, mx, my, z + 4, '#5fd4ff'); disc(r, mx, my, z + 2, '#ffffff'); disc(r, mx, my, z - 2, '#000000') } else {
   disc(r, mx, my, z + 3, lit ? '#f7b8ff' : '#e9a2ee'); disc(r, mx, my, z, '#b3128a'); disc(r, mx - z * .06, my - z * .05, z * .9, '#cb1f9b')
   for (const [cx, cy, n] of [[-.72, -.3, .11], [.72, .1, .12], [-.45, -.7, .08], [.52, -.62, .13], [-.7, .32, .08]]) disc(r, mx + cx * z, my + cy * z, n * z, '#a50d7e')
+  }
   const shake = !still.matches && n > 112 && n < 134 ? (t & 1 ? 1 : -1) : 0
   g.drawImage(s.art[lit ? 1 : 0][(t >> 1) % 6], gx - 16 * k + shake | 0, gy - 6 * k | 0)
   // eyes that light up the dark
@@ -115,18 +130,21 @@ export function hollow(s) {
   } else if (n < 122) {
     const up = Math.min(1, (n - 96) / 14)
     orb(r, hx, hy, R * (.6 + up * .75), PURPLE, t)
-    for (let q = 0; q < 4; q++) bolt(r, hx, hy, Math.random() * TAU, 8 + up * 12, q & 1 ? '#f3c4ff' : '#a63dff')
+    for (let q = 0; q < 4; q++) bolt(r, hx, hy, dice() * TAU, 8 + up * 12, q & 1 ? '#f3c4ff' : '#a63dff', dice)
   } else if (n < 164) {
     const f = n - 122, fade = Math.max(0, 1 - Math.max(0, f - 22) / 18), far = Math.min(W * 1.3, f * 24)
     for (const [w, c] of [[1.35, PURPLE[0]], [1.05, PURPLE[1]], [.66, PURPLE[2]], [.32, PURPLE[3]]])
       for (let d = 0; d < far; d += 4) disc(r, hx + dx * d, hy + dy * d, R * w * fade * (.7 + d / W * .9) + Math.sin(d * .2 - t * 1.4) * 1.5 * fade, c)
-    if (f < 20) for (let q = 0; q < 7; q++) { const d = Math.random() * far; bolt(r, hx + dx * d, hy + dy * d, Math.random() * TAU, 14, q & 1 ? '#f3c4ff' : '#a63dff') }
+    if (f < 20) for (let q = 0; q < 7; q++) { const d = dice() * far; bolt(r, hx + dx * d, hy + dy * d, dice() * TAU, 14, q & 1 ? '#f3c4ff' : '#a63dff', dice) }
   }
   for (let q = 0; q < 16 && n > 128 && n < 186; q++) { const d = q / 16 * W, f = n - 128; r(hx + dx * d + Math.sin(q * 5) * 5, hy + dy * d - f * (.3 + q % 4 * .18), 2, 2, PURPLE[q % 2]) }
-  const say = n > 14 && n < 34 ? 'blue.' : n > 40 && n < 62 ? 'red.' : n > 98 && n < 136 ? 'hollow purple.' : null
+  const say = inside ? (s.domain - t > VOID / 2 ? 'domain expansion.' : 'infinite void.') : n > 14 && n < 34 ? 'blue.' : n > 40 && n < 62 ? 'red.' : n > 98 && n < 136 ? 'hollow purple.' : null
   if (say) bubble(g, r, W, say, big ? gx - 22 * k - wide(say) : 4, big ? hy + 30 : H - 24)
 }
 export function fire(s, x, y) {
+  if (s.domain > s.t) return
+  const p = place(s.W, s.H)
+  if (Math.hypot(x - p.gx - 50 * p.k, y - p.gy - 48 * p.k) < 34 * p.k) { found('hollow'); if (!still.matches) s.domain = s.t + VOID; return }
   const n = (s.t - s.start) % LOOP
   if (n > 72 && n < 164) return // he's busy
   const { hx, hy } = place(s.W, s.H), d = Math.hypot(x - hx, y - hy) || 1
@@ -160,6 +178,9 @@ function cop(r, x, y, o, hop, blink) {
 }
 export function ninenine(s) {
   const { r, g, W, H, t } = s, big = W > 335, ground = H - 20
+  const bw = big ? 158 : Math.min(170, W - 14), bh = big ? Math.min(112, H - 52) : s.px > 3 ? 56 : 72, bx = big ? W * .52 | 0 : (W - bw) / 2 | 0, by = ground - bh
+  const mid = bx + bw / 2 | 0, name = '99th precinct', sy = ground - 50
+  g.drawImage(s.once((r) => { // brooklyn stays put
   for (let k = 0, x = 0; x < W; k++) { const w = 13 + k * 7 % 12, h = 26 + k * 37 % 31; r(x, ground - h, w - 1, h, '#f0b72a'); if (k % 3 === 0) r(x + w / 2, ground - h - 6, 1, 6, '#f0b72a'); for (let j = 5; j < h - 3; j += 6) for (let i = 3; i < w - 3; i += 4) r(x + i, ground - h + j, 1, 2, '#ffde73'); x += w }
   if (big) { // the bridge
     const a = W * .1 | 0, b = W * .38 | 0, d = ground - 21, c = '#b5742a'
@@ -168,15 +189,14 @@ export function ninenine(s) {
     for (const x of [a, b]) { r(x - 5, d - 36, 11, 57, c); r(x - 3, d - 27, 3, 22, '#ffd23f'); r(x + 1, d - 27, 3, 22, '#ffd23f'); r(x - 6, d - 37, 13, 2, '#8f5520') }
   }
   // the precinct
-  const bw = big ? 158 : Math.min(170, W - 14), bh = big ? Math.min(112, H - 52) : s.px > 3 ? 56 : 72, bx = big ? W * .52 | 0 : (W - bw) / 2 | 0, by = ground - bh
   r(bx, by, bw, bh, '#a8452f'); for (let y = 3, k = 0; y < bh; y += 4, k++) for (let x = k % 2 * 5; x < bw - 5; x += 10) r(bx + x, by + y, 5, 1, '#963a27')
   r(bx - 3, by - 4, bw + 6, 5, '#f1e3c6'); r(bx - 3, by + 1, bw + 6, 1, '#bfa77f')
-  const mid = bx + bw / 2 | 0, name = '99th precinct', sy = ground - 50
   for (let y = by + 8; y < sy - 16; y += 21) for (let i = 0; i < Math.floor(bw / 26); i++) { const x = bx + 9 + i * 26; r(x - 1, y - 1, 14, 16, '#f1e3c6'); r(x, y, 12, 14, '#26375f'); if ((i * 7 + y) % 3) r(x, y, 12, 14, '#ffe28a'); r(x + 5, y, 1, 14, '#f1e3c6'); r(x, y + 6, 12, 1, '#f1e3c6') }
   r(mid - wide(name) / 2 - 6, sy - 5, wide(name) + 12, 13, '#17274f'); write(r, name, mid - wide(name) / 2, sy - 1, '#ffffff')
   r(mid - 16, sy + 12, 32, 38, '#f1e3c6'); r(mid - 13, sy + 15, 26, 35, '#17274f'); r(mid - 11, sy + 17, 10, 18, '#ffe28a'); r(mid + 1, sy + 17, 10, 18, '#ffe28a')
   for (const x of [mid - 25, mid + 24]) { r(x, sy + 22, 2, 28, '#17274f'); disc(r, x, sy + 19, 4, '#2fbf71'); disc(r, x, sy + 18, 2, '#b8ffd6') }
   r(0, ground - 1, W, 21, '#4b5268'); r(0, ground - 1, W, 5, '#d9cdb4'); r(0, ground + 4, W, 1, '#8e8570'); for (let x = 3; x < W; x += 15) r(x, H - 6, 8, 1, '#ffd23f')
+  }), 0, 0)
   // the squad
   const gap = Math.min(21, (W - 12) / 7), first = mid - gap * 3.5
   s.squad = SQUAD.map((o, i) => {
@@ -189,10 +209,24 @@ export function ninenine(s) {
   r(cx + 9, y - 6, 22, 7, '#17274f'); r(cx + 11, y - 5, 8, 5, '#bfe9ff'); r(cx + 21, y - 5, 8, 5, '#bfe9ff'); r(cx, y, 44, 8, '#17274f'); r(cx + 10, y, 22, 8, '#ffffff'); r(cx, y + 6, 44, 2, '#0d1833')
   r(cx + 16, y - 8, 5, 2, t % 12 < 6 ? '#ff3148' : '#7a1c28'); r(cx + 21, y - 8, 5, 2, t % 12 < 6 ? '#1c3a8a' : '#3d8bff'); r(cx + 42, y + 1, 2, 3, '#fff3a8')
   for (const w of [8, 35]) { disc(r, cx + w, y + 8, 3, '#17131c'); disc(r, cx + w, y + 8, 1, '#b9bfcc') }
+  cheddar(s, ground)
   if (s.all > t) bubble(g, r, W, 'nine-nine!', mid - 20, ground - 75)
   else if (s.until > t) bubble(g, r, W, SQUAD[s.who].line, s.squad[s.who] - 10, ground - SQUAD[s.who].h - 20)
 }
+// captain holt's corgi
+const DOG = ['...........oo.o..', '..........oooooo.', 'w.........okooook', 'ww.ooooooooowwww.', '.wooooooooowwww..', '..oooooooowwww...', '..wwoooowwwww....', '..ww.ww..ww.ww...']
+const COAT_OF = { o: '#d9853b', w: '#fffaf0', k: '#17131c' }
+function cheddar(s, ground) {
+  if (s.dog === undefined) return
+  const x = (s.t - s.dog) * 3 - 20; if (x > s.W + 40) { s.dog = undefined; return }
+  const up = s.t & 1
+  DOG.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') s.r(x + i + (j === 7 ? (up ? 1 : -1) : 0), ground - 4 + j - up, 1, 1, COAT_OF[row[i]]) })
+  bubble(s.g, s.r, s.W, 'cheddar!!', x, ground - 26)
+}
 export function shout(s, x, y) {
   const who = s.squad.findIndex((q) => Math.abs(q - x) < 9)
-  if (who >= 0 && y > s.H - 55) { s.who = who; s.until = s.t + 24; s.all = 0 } else { s.all = s.t + 26; s.until = 0 }
+  if (who >= 0 && y > s.H - 55) {
+    s.who = who; s.until = s.t + 24; s.all = 0
+    if ((s.met ??= new Set()).add(who).size === 7) { s.met.clear(); found('ninenine'); if (!still.matches) { s.dog = s.t; s.all = s.t + 40 } }
+  } else { s.all = s.t + 26; s.until = 0 }
 }

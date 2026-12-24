@@ -60,8 +60,11 @@ canvas { image-rendering: pixelated; }
 .drive p { display: flex; justify-content: space-between; color: var(--soft); }
 #km { color: var(--taxi); font: 400 2rem/1 "Jersey 10", monospace; }
 .small-list { display: grid; gap: 1.1rem; }
-.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.strip { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .9rem .6rem; }
 .strip img { width: 100%; }
+.strip a { display: block; text-decoration: none; transition: translate .15s; }
+.strip a:hover { translate: 0 -5px; }
+.strip span { display: block; width: fit-content; padding: .15rem .3rem 0 0; font-size: .95rem; line-height: 1.25; background: var(--bg); }
 
 .tracks { background: #17153f; padding: 2.5rem 0; }
 #train { width: 100%; height: 176px; }
@@ -92,6 +95,22 @@ canvas { image-rendering: pixelated; }
 .poster strong { font-size: 5.4rem; margin-top: .4rem; }
 .poster em { font-size: 3rem; margin-top: .5rem; }
 .poster figcaption { margin-top: .8rem; text-wrap: balance; font: 400 .95rem/1.25 "Familjen Grotesk", sans-serif; }
+.poster .tally { display: flex; justify-content: center; gap: .9rem; margin-top: .6rem; font: 600 1rem/1.3 "Familjen Grotesk", sans-serif; }
+.tally button { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .2em; padding: .4rem; margin: -.4rem; }
+.tally button:hover { color: #a30f1b; }
+.poster.open { rotate: 0deg; }
+.poster.open > :is(img, i, strong, em, figcaption) { display: none; }
+#riddles { text-align: left; font: 400 1rem/1.3 "Familjen Grotesk", sans-serif; }
+#riddles[hidden] { display: none; }
+#riddles li { padding: .3rem 0 .3rem 1.5rem; position: relative; }
+#riddles li::before { content: ""; position: absolute; left: 0; top: .5rem; width: 12px; height: 12px; border: 3px solid #40230f; }
+#riddles .got::before { background: #d42a2a; }
+/* somebody found something */
+#news { position: fixed; z-index: 8; left: 50%; top: 1.2rem; width: max-content; max-width: min(26rem, calc(100vw - 2rem)); padding: .7rem 1.1rem .8rem; background: #ecd9ab; color: #40230f; box-shadow: 6px 6px 0 #0c0b18; line-height: 1.3; pointer-events: none; translate: -50% -160%; visibility: hidden; transition: translate .3s cubic-bezier(.2, .9, .3, 1), visibility 0s .3s; }
+#news.up { translate: -50% 0; visibility: visible; transition-delay: 0s; }
+#news b { display: block; font: 400 1.8rem/1 "Jersey 10", sans-serif; }
+#feast { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; z-index: 7; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { #news, .strip a, .poster { transition: none; } }
 .small-list + .hint { margin-top: 1.1rem; }
 .hint, .feed { color: var(--soft); }
 .feed { position: absolute; bottom: 1.6rem; left: 0; right: 0; width: fit-content; margin: 0 auto; background: var(--bg); padding: .1rem .6rem; }
@@ -122,3 +141,39 @@ footer { background: #12173a; padding-top: 4rem; }
 /* the clock only shows where there's a margin for it, so it never covers words */
 @media (max-width: 1399px) { .clock, #dangle { display: none; } }
 @media (max-width: 760px) { [data-world] { --floor: 230px; } [data-world="ninenine"] { --floor: 310px; } [data-world="hollow"] { --floor: 400px; } [data-world="grandline"] { --floor: 350px; } }
+
+/* phones: one idea at a time. fewer words, bigger pictures, room to breathe */
+@media (max-width: 760px) {
+  body { font-size: 1.0625rem; }
+  .tracks, .more { display: none; }
+  .proj .under { font-size: .95rem; }
+  .proj { padding-top: 5rem; gap: 1.8rem; }
+  .proj h2, .big .say h2 { font-size: 4.2rem; margin-bottom: 1rem; }
+  [data-short] { font-size: 0; }
+  [data-short]::after { content: attr(data-short); font-size: 1rem; }
+  /* the screenshots are far too wide to read this small, so show the part that matters */
+  #screen { aspect-ratio: 5 / 4; object-fit: cover; object-position: 42% 50%; }
+  [data-world="hollow"] .shot { display: block; overflow: hidden; aspect-ratio: 3.45; }
+  [data-world="hollow"] .shot img { width: 192%; max-width: none; margin-left: -4%; }
+  [data-world="road"] .shot { display: block; overflow: hidden; aspect-ratio: 5 / 4; }
+  [data-world="road"] .shot img { width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+  /* the themes are a row to swipe through */
+  #looks { display: flex; gap: .7rem; margin: .8rem calc(-1 * var(--pad)) 0; padding: 4px var(--pad) .4rem; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; }
+  #looks::-webkit-scrollbar { display: none; }
+  #looks li { flex: 0 0 9.5rem; scroll-snap-align: start; }
+  .orry { display: grid; gap: 1.2rem; }
+  .orry img { width: 6.5rem; }
+  .orry blockquote { font-size: 1.0625rem; }
+  .orry blockquote::before { left: 2.6rem; top: -12px; box-shadow: none; }
+  .strip { display: flex; gap: .7rem; margin: 0 calc(-1 * var(--pad)); padding: 0 var(--pad); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding: var(--pad); scrollbar-width: none; }
+  .strip::-webkit-scrollbar { display: none; }
+  .strip li { flex: 0 0 13.5rem; scroll-snap-align: start; }
+  .small-list { gap: 1.5rem; }
+  .poster { width: 15.5rem; padding: .8rem .9rem .9rem; }
+  .poster b { font-size: 4.4rem; } .poster strong { font-size: 3.9rem; } .poster em { font-size: 2.3rem; } .poster i { font-size: 1.6rem; }
+  .bye p { font-size: 1.125rem; }
+  [data-world="mine"], [data-world="road"], [data-world="sound"], [data-world="garden"], [data-world="clouds"] { --floor: 250px; }
+  [data-world="pond"] { --floor: 280px; }
+  [data-world="hollow"] { --floor: 430px; }
+  [data-world="grandline"] { --floor: 380px; }
+}

@@ -6,11 +6,26 @@
 <title>aarav singh</title>
 <meta name="description" content="aarav, 14, mumbai. i make software, mostly for the terminal: janem, orry, indev, ting, ratata and spectrum." />
 <meta name="theme-color" content="#17153f" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://netic.site/" />
+<meta property="og:title" content="i'm aarav" />
+<meta property="og:description" content="i make software, mostly for the terminal, mostly way too late at night." />
+<meta property="og:image" content="https://netic.site/img/card.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="./pfp.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;600&family=Jersey+10&display=swap" />
 <link rel="stylesheet" href="./css/home.css" />
+<link rel="modulepreload" href="./js/home.js" />
+<link rel="modulepreload" href="./js/city.js" />
+<link rel="modulepreload" href="./js/clock.js" />
+<link rel="modulepreload" href="./js/cars.js" />
+<link rel="modulepreload" href="./js/luffy.js" />
+<link rel="modulepreload" href="./js/worlds.js" />
+<link rel="modulepreload" href="./js/fans.js" />
+<link rel="modulepreload" href="./js/secrets.js" />
+<link rel="modulepreload" href="./js/night.js" />
 </head>
 <body>
 <a class="skip" href="#work">skip to the projects</a>
@@ -32,14 +47,14 @@
   <div class="say">
     <h2 id="janem-h">janem</h2>
     <p>discord in a terminal: servers, dms, threads, reactions, images, search. everything moving in there is drawn with text characters.</p>
-    <p>i started it on 20 december 2026 and it's about 50,000 lines of rust. it's early, and voice is still off by default.</p>
+    <p class="more">i started it on 20 december 2026 and it's about 50,000 lines of rust. it's early, and voice is still off by default.</p>
     <p>discord doesn't allow third party clients, so using it on your account is your own risk.</p>
     <p class="links"><a href="https://github.com/NeticYTOF/janem">janem on github</a></p>
   </div>
   <div class="media">
     <video id="screen" muted loop playsinline preload="none" poster="./img/janem/tour.webp" width="1500" height="800" aria-label="a recording of janem: changing channels, opening the command list, typing a message and changing theme"></video>
     <p class="under"><span id="caption">a quick look around, on made-up messages</span><button class="pause" type="button" id="pause">pause</button></p>
-    <p id="looks-h" class="under">it has twelve themes. click one to see it move.</p>
+    <p id="looks-h" class="under">it has twelve themes. pick one to see it move.</p>
     <ul id="looks" aria-labelledby="looks-h">
       <li><button type="button" data-look="koi" aria-pressed="false"><img src="./img/janem/koi-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>koi</span></button></li>
       <li><button type="button" data-look="creme" aria-pressed="false"><img src="./img/janem/creme-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>creme</span></button></li>
@@ -55,7 +70,7 @@
       <li><button type="button" data-look="marble" aria-pressed="false"><img src="./img/janem/marble-s.webp" alt="" width="750" height="400" loading="lazy" decoding="async" /><span>marble</span></button></li>
     </ul>
   </div>
-  <p class="feed">poke the water to feed them.</p>
+  <p class="feed" data-short="tap to feed them.">poke the water to feed them.</p>
 </section>
 
 <section class="proj flip" data-world="mine" aria-labelledby="orry-h">
@@ -77,11 +92,11 @@
   <div class="say">
     <h2 id="indev-h">indev</h2>
     <p>plans long drives in an electric car across india. it works out where to stop, how long to charge and what you'll have left when you get there, using live charger status.</p>
-    <p>if it can't find a route it trusts, it says so instead of guessing.</p>
+    <p class="more">if it can't find a route it trusts, it says so instead of guessing.</p>
     <p class="links"><a href="https://indeev.vercel.app">plan a trip</a><a href="https://github.com/NeticYTOF/IndEV">indev on github</a></p>
   </div>
   <div class="media">
-    <a class="shot" href="./img/work/indev.webp"><img src="./img/work/indev.webp" alt="indev showing bengaluru to hyderabad with one charging stop" width="1920" height="1200" loading="lazy" decoding="async" /></a>
+    <a class="shot" href="./img/work/indev.webp"><img src="./img/work/indev.webp" srcset="./img/work/indev-s.webp 1200w, ./img/work/indev.webp 1920w" sizes="(max-width: 760px) 120vw, 730px" alt="indev showing bengaluru to hyderabad with one charging stop" width="1920" height="1200" loading="lazy" decoding="async" /></a>
   </div>
   <div class="drive"><p><span>bengaluru</span><span id="km">0 km</span><span>hyderabad</span></p></div>
 </section>
@@ -91,6 +106,7 @@
     <h2 id="ting-h">ting</h2>
     <p>a music player for the terminal. it plays your own files and searches youtube music, shows lyrics, and takes its colours from the album cover.</p>
     <p class="links"><a href="https://github.com/NeticYTOF/ting">ting on github</a><button type="button" id="ting">hear a ting</button></p>
+    <p class="hint" data-short="tap the bars, they play.">the bars at the bottom are a keyboard. go on, play something.</p>
   </div>
   <div class="media">
     <a class="shot" href="./img/work/ting.webp"><img src="./img/work/ting.webp" alt="ting's home screen, its name drawn in large dots" width="1204" height="686" loading="lazy" decoding="async" /></a>
@@ -102,9 +118,10 @@
     <h2 id="spectrum-h">spectrum</h2>
     <p>draws whatever your computer is playing, in five modes. in the last one the lyrics grow into a garden, which is a port of ridit's ascii garden.</p>
     <p class="links"><a href="https://github.com/NeticYTOF/Spectrum">spectrum on github</a></p>
+    <p class="hint" data-short="tap the grass to plant something.">click the grass to plant something.</p>
   </div>
   <div class="media">
-    <a class="shot" href="./img/work/spectrum.webp"><img src="./img/work/spectrum.webp" alt="spectrum's garden mode, large lyrics with red and yellow flowers growing out of the letters" width="1791" height="759" loading="lazy" decoding="async" /></a>
+    <a class="shot" href="./img/work/spectrum.webp"><img src="./img/work/spectrum.webp" srcset="./img/work/spectrum-s.webp 900w, ./img/work/spectrum.webp 1791w" sizes="(max-width: 760px) 92vw, 730px" alt="spectrum's garden mode, large lyrics with red and yellow flowers growing out of the letters" width="1791" height="759" loading="lazy" decoding="async" /></a>
   </div>
 </section>
 
@@ -113,7 +130,7 @@
     <h2 id="ratata-h">ratata</h2>
     <p>paste a link, get the file. it knows 18 services, downloads in several pieces at once, and carries on if it gets cut off. ting uses it to fetch songs.</p>
     <p class="links"><a href="https://github.com/NeticYTOF/Ratata">ratata on github</a></p>
-    <p class="hint">gojo does the pulling. poke anywhere and he fires a hollow purple at it.</p>
+    <p class="hint" data-short="tap to fire a hollow purple.">gojo does the pulling. poke anywhere and he fires a hollow purple at it.</p>
   </div>
   <div class="media">
     <a class="shot" href="./img/work/ratata.webp"><img src="./img/work/ratata.webp" alt="ratata with a youtube link pasted in, ready to download" width="1177" height="330" loading="lazy" decoding="async" /></a>
@@ -126,7 +143,18 @@
     <p>i also made up ten businesses and gave each one a full website, trying to make no two look related.</p>
     <p class="links"><a href="/site-v4/">see all ten</a></p>
   </div>
-  <a class="media strip" href="/site-v4/" tabindex="-1" aria-hidden="true"><img src="./img/worlds/soluna-house.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/moss-and-form.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/neon-noodle-club.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/tide.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/paper-moon-press.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/vanta-cycleworks.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/pomelo-studios.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/orbital-common.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/miel-market.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><img src="./img/worlds/aerie-radio.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /></a>
+  <ul class="media strip">
+    <li><a href="/site-v4/worlds/soluna-house/"><img src="./img/worlds/soluna-house.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>soluna house</span></a></li>
+    <li><a href="/site-v4/worlds/moss-and-form/"><img src="./img/worlds/moss-and-form.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>moss and form</span></a></li>
+    <li><a href="/site-v4/worlds/neon-noodle-club/"><img src="./img/worlds/neon-noodle-club.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>neon noodle club</span></a></li>
+    <li><a href="/site-v4/worlds/tide/"><img src="./img/worlds/tide.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>tide</span></a></li>
+    <li><a href="/site-v4/worlds/paper-moon-press/"><img src="./img/worlds/paper-moon-press.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>paper moon press</span></a></li>
+    <li><a href="/site-v4/worlds/vanta-cycleworks/"><img src="./img/worlds/vanta-cycleworks.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>vanta cycleworks</span></a></li>
+    <li><a href="/site-v4/worlds/pomelo-studios/"><img src="./img/worlds/pomelo-studios.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>pomelo studios</span></a></li>
+    <li><a href="/site-v4/worlds/orbital-common/"><img src="./img/worlds/orbital-common.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>orbital common</span></a></li>
+    <li><a href="/site-v4/worlds/miel-market/"><img src="./img/worlds/miel-market.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>miel market</span></a></li>
+    <li><a href="/site-v4/worlds/aerie-radio/"><img src="./img/worlds/aerie-radio.webp" alt="" width="800" height="500" loading="lazy" decoding="async" /><span>aerie radio</span></a></li>
+  </ul>
 </section>
 
 <section class="proj" data-world="ninenine" aria-labelledby="also-h">
@@ -138,7 +166,7 @@
       <li><h3><a href="https://github.com/NeticYTOF/gateway">an ai gateway</a></h3><p>sends model traffic through cloudflare over three different relays, so one going down doesn't matter.</p></li>
       <li><h3>private ones</h3><p>an offline till for my family's shop, a text to cad pipeline, and something that turns piles of customer messages into a list of things to fix.</p></li>
     </ul>
-    <p class="hint">the nine-nine are guarding the door lock. poke one of them, or poke the building and get all of them.</p>
+    <p class="hint" data-short="tap the squad.">the nine-nine are guarding the door lock. poke one of them, or poke the building and get all of them.</p>
   </div>
 </section>
 
@@ -148,15 +176,17 @@
     <img src="./img/ocean.webp" alt="aarav from behind, looking out at the sea in a deadpool shirt" width="360" height="360" loading="lazy" decoding="async" />
     <i>dead or alive</i>
     <strong>AARAV</strong>
-    <em>฿ 2,141,000</em>
-    <figcaption>a thousand berries for every commit on this page</figcaption>
+    <em id="bounty">฿ 2,141,000</em>
+    <ul id="riddles" hidden></ul>
+    <figcaption>a thousand berries for every commit on this page, and a million for every secret you find.</figcaption>
+    <p class="tally"><span id="count">0 of 11 secrets</span><button type="button" id="hints" aria-expanded="false" aria-controls="riddles">hints</button></p>
   </figure>
   <div>
     <h2 id="about-h">me</h2>
     <p>i got into software because i wanted to automate things and then never stopped. i'm mostly self taught, and reading code by people better than me did more than any tutorial.</p>
     <p>one piece is genuinely one of the greatest motivators of all time. a kid in a straw hat says he'll be king of the pirates, everyone laughs, and he just keeps going.</p>
-    <p>when i'm not doing this i take photos on a canon 750d. i like the weight of it more than the megapixels. right now i'm learning go properly, and shader maths that doesn't make my laptop fan spin up.</p>
-    <p class="hint">poke the sea anywhere and he'll punch it. he wants the meat.</p>
+    <p class="more">when i'm not doing this i take photos on a canon 750d. i like the weight of it more than the megapixels. right now i'm learning go properly, and shader maths that doesn't make my laptop fan spin up.</p>
+    <p class="hint" data-short="tap the sea, he'll punch it.">poke the sea anywhere and he'll punch it. he wants the meat.</p>
   </div>
 </section>
 
@@ -171,6 +201,7 @@
   </div>
   <canvas id="dawn" aria-hidden="true"></canvas>
 </footer>
+<p id="news" role="status"></p>
 <script type="module" src="./js/home.js"></script>
 </body>
 </html>

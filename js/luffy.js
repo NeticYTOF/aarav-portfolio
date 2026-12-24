@@ -6,6 +6,10 @@ const FRONT = [
   '...VVSSSSSSVV...', '...VVSxSSxSVV...', '...VVSSxxSSVv...', '...VVSxSSxSVv...', '...YYYYYYYYYY...', '....BBBBBBBB....', '....BBBBBBBb....', '....BBb..BBb....', '....WWW..WWW....', '.....S....S.....', '.....S....S.....', '....OOO..OOO....',
 ]
 export const LUFFY = { w: 16, h: 26 }
+// gear five: white hair, white clothes, a scarf made of cloud. every luffy on the page changes together
+const WHITE = { ...INK, F: '#ffffff', V: '#ffffff', v: '#d9d2ee', B: '#ffffff', b: '#d9d2ee', Y: '#8a4fd0' }
+const JOY = FRONT.map((row, j) => j < 6 || j > 9 ? row : j === 6 ? row.replaceAll('K', 'F') : row.replace(/^\.*K+/, (m) => m.replaceAll('K', 'F')).replace(/K+\.*$/, (m) => m.replaceAll('K', 'F')))
+export const gear = { on: false, set(v) { gear.on = v; dispatchEvent(new Event('gear')) } }
 const stamp = (r, art, x, y, ink = INK) => art.forEach((row, j) => { for (let i = 0; i < row.length; i++) if (row[i] !== '.') r(x + i, y + j, 1, 1, ink[row[i]]) })
 
 export function limb(r, x0, y0, x1, y1, w = 2) {
@@ -18,7 +22,10 @@ export function fist(r, x, y) { r(x - 3, y - 3, 7, 6, INK.S); r(x - 3, y + 2, 7,
 export function luffy(r, x, y, left = null, right = null) {
   x |= 0; y |= 0
   if (left) limb(r, x + 2, y + 15, left[0], left[1]); else { r(x + 1, y + 15, 2, 7, INK.S); r(x + 1, y + 21, 2, 1, INK.s) }
-  stamp(r, FRONT, x, y)
+  if (gear.on) {
+    stamp(r, JOY, x, y, WHITE)
+    for (const [a, b, w, h] of [[-3, 9, 3, 5], [16, 9, 3, 5], [-2, 13, 20, 2], [-4, 6, 2, 4], [18, 6, 2, 4]]) { r(x + a, y + b, w, h, '#ffffff'); r(x + a, y + b + h - 1, w, 1, '#cfc4ea') }
+  } else stamp(r, FRONT, x, y)
   if (right) limb(r, x + 12, y + 15, right[0], right[1]); else { r(x + 13, y + 15, 2, 7, INK.S); r(x + 13, y + 21, 2, 1, INK.s) }
 }
 
@@ -140,7 +147,8 @@ export function dangle(button) {
   const c = button.querySelector('canvas'), arm = button.querySelector('span'), g = c.getContext('2d'), still = matchMedia('(prefers-reduced-motion: reduce)')
   c.width = 22; c.height = 30
   const r = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x | 0, y | 0, w, h) }
-  luffy(r, 1, 4, null, [16, 0]); r(16, 0, 2, 5, INK.S)
+  const me = () => { g.clearRect(0, 0, 22, 30); luffy(r, 1, 4, null, [16, 0]); r(16, 0, 2, 5, INK.S) }
+  me(); addEventListener('gear', me)
   let last = scrollY, tilt = 0, speed = 0, on = false
   const place = () => {
     const p = Math.min(1, scrollY / Math.max(1, document.documentElement.scrollHeight - innerHeight))
